@@ -1,41 +1,32 @@
-name: Laravel Fast Deployment Pipeline
+name: Laravel App Autodeploy
 
 on:
   push:
-    branches: [ "raihan" ]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+    branches:
+      - raihan   # Trigger deploy only when pushing to development branch
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
-      - name: Get latest code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-        
-      - name: Sync files to cPanel via FTP
+      - name: Checkout latest code
+        uses: actions/checkout@v3
+
+      - name: Upload to cPanel via FTP
+        id: deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # port: 22
-          # local_path: './*'
-          server-dir: /home2/ztgdcznj/kesariya.codespare.in/
-          timeout: 190000
-          # sftpArgs: '-o StrictHostKeyChecking=no'
-          # security: loose
+          local-dir: ./
+          server-dir: ./
           exclude: |
             **/.git*
-            **/.git*/**
-            tests/**
-            .github/**
-            phpunit.xml
-            README.md
-            .env.example
-            vite.config.js
+            **/.github/**
+            **/node_modules/**
+            **/tests/**
+            **/vendor/**
+            .env
+            .ftp-deploy-sync-state.json
