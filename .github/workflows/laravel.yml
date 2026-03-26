@@ -24,7 +24,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          port: 22
+          local_path: './*'
           server-dir: /home2/ztgdcznj/kesariya.codespare.in/
+          sftpArgs: '-o StrictHostKeyChecking=no'
           security: loose
           exclude: |
             **/.git*
