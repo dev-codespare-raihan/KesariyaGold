@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 2
         
       - name: Sync files to cPanel via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -28,7 +28,6 @@ jobs:
           local_path: './*'
           server-dir: /home2/ztgdcznj/kesariya.codespare.in/
           sftpArgs: '-o StrictHostKeyChecking=no'
-          security: loose
           exclude: |
             **/.git*
             **/.git*/**
