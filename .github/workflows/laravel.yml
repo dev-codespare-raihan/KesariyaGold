@@ -1,38 +1,40 @@
-name: Laravel App Autodeploy
+name: Laravel Production Deploy
 
 on:
   push:
     branches:
-      - raihan   # Deploy only when pushing to this branch
+      - raihan   # Use main for production
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout latest code
-        uses: actions/checkout@v3
-
-      - name: Deploy to cPanel via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21                       # ✅ Hardcode for reliability (cPanel default)
-          protocol: ftp                  # ✅ Explicit protocol
-          passive: true                  # ✅ FIX: Required for GitHub Actions
-          timeout: 60000                 # ✅ Prevent timeout issues
-          local-dir: ./
-          server-dir: ./                 # ⚠️ Change if needed (see below)
-          log-level: verbose             # ✅ Debugging help
-          exclude: |
-            **/.git*
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/vendor/**
-            storage/logs/**
-            storage/framework/**
-            .env
-            .ftp-deploy-sync-state.json
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /home2/ztgdcznj/kg.codespare.in
+
+            # Pull latest code
+            git pull origin main
+
+            # Install dependencies
+            composer install --no-dev --optimize-autoloader
+
+            # Laravel optimizations
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            # Storage link (only once, but safe to run)
+            php artisan storage:link || true
+
+            # Set permissions
+            chmod -R 775 storage bootstrap/cache
+
+            # Restart queue (if using queues)
+            php artisan queue:restart || true
