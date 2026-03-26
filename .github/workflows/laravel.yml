@@ -1,4 +1,4 @@
-name: Laravel SSH Deploy
+name: Laravel SSH Deploy updated
 
 on:
   push:
