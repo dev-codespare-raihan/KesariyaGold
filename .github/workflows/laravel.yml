@@ -1,4 +1,4 @@
-name: Laravel SSH Deploy updated
+name: Laravel SSH Deploy okay
 
 on:
   push:
@@ -17,5 +17,5 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.SSH_HOST }}
           REMOTE_USER: ${{ secrets.SSH_USER }}
-          TARGET: "/home2/ztgdcznj/kesariya.codespare.in"
+          TARGET: "/home2/ztgdcznj/kesariya.codespare.in/"
           EXCLUDE: "/.git/, /.github/, /tests/, /node_modules/, /vendor/, .env*"
