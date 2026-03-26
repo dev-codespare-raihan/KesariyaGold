@@ -3,7 +3,7 @@ name: Laravel App Autodeploy
 on:
   push:
     branches:
-      - raihan   # Trigger deploy only when pushing to development branch
+      - raihan   # Deploy only when pushing to this branch
 
 jobs:
   deploy:
@@ -13,21 +13,26 @@ jobs:
       - name: Checkout latest code
         uses: actions/checkout@v3
 
-      - name: Upload to cPanel via FTP
-        id: deploy
+      - name: Deploy to cPanel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
+          port: 21                       # ✅ Hardcode for reliability (cPanel default)
+          protocol: ftp                  # ✅ Explicit protocol
+          passive: true                  # ✅ FIX: Required for GitHub Actions
+          timeout: 60000                 # ✅ Prevent timeout issues
           local-dir: ./
-          server-dir: ./
+          server-dir: ./                 # ⚠️ Change if needed (see below)
+          log-level: verbose             # ✅ Debugging help
           exclude: |
             **/.git*
             **/.github/**
             **/node_modules/**
             **/tests/**
             **/vendor/**
+            storage/logs/**
+            storage/framework/**
             .env
             .ftp-deploy-sync-state.json
