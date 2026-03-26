@@ -20,7 +20,7 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::get('dashboard', function(){
-        return view('basic.dashboard.Main');
+        return view('Basic.Dashboard.Main');
     })->name('dashboard');
 
     Route::get('BookingManage', [BookingController::class, 'BookingManage'])->name('BookingManage');
