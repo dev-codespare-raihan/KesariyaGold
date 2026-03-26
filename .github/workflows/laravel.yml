@@ -1,21 +1,47 @@
-name: Laravel SSH Deploy
+name: Deploy Laravel to cPanel via SSH
 
 on:
   push:
-    branches: [ "raihan" ]
+    branches:
+      - raihan
+  # Allows you to run the workflow manually from the Actions tab in GitHub
+  workflow_dispatch:
+
+env:
+  BRANCH: "raihan"
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Get latest code
-        uses: actions/checkout@v4
 
-      - name: Sync to cPanel
-        uses: easingthemes/ssh-deploy@main
+    steps:
+      - name: Deploy via SSH and Run Commands
+        uses: appleboy/ssh-action@master
         with:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          REMOTE_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_USER: ${{ secrets.SSH_USER }}
-          TARGET: "/home2/ztgdcznj/kesariya.codespare.in/"
-          EXCLUDE: "/.git/, /.github/, /tests/, /node_modules/, /vendor/, .env*"
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          timeout: 60s
+
+          # The remote script to execute on the cPanel server
+          script: |
+            set -e
+
+            # 😭 Defining php version to 8.4, cause cPanel does not respect SSH
+            # php() {
+            #   /opt/cpanel/ea-php84/root/usr/bin/php "$@"
+            # }
+
+            echo "😎 Fun begins here, updating the code..."
+            cd ${{ secrets.APP_DIRECTORY }}
+            git fetch origin
+            git checkout ${{ env.BRANCH }}
+            git pull origin ${{env.BRANCH}}
+
+            echo "✅ Deployment completed successfully!"
+
+            # Show deployment info
+            echo "📊 Deployment Information:"
+            echo "   Branch: ${{ env.BRANCH }}"
+            echo "   Commit: $(git rev-parse --short HEAD)"
+            echo "   Date: $(date)"
