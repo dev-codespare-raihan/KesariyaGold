@@ -17,9 +17,9 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.SSH_HOST }}
           REMOTE_USER: ${{ secrets.SSH_USER }}
-          REMOTE_PORT: ${{ secrets.SSH_PORT }} # Set this to 21098 in Secrets
+          REMOTE_PORT: 22 # Set this to 21098 in Secrets
           TARGET: "/home2/ztgdcznj/kesariya.codespare.in/"
           EXCLUDE: "/.git/, /.github/, /tests/, /node_modules/, /vendor/, .env*"
           # This tells SSH how to connect to Ninzahost
-          SSH_ARGS: "-p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no"
+          SSH_ARGS: "-p 22 -o StrictHostKeyChecking=no -o ConnectTimeout=60"
           ARGS: "-avz --delete"
