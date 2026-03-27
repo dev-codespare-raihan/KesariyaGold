@@ -1,40 +1,38 @@
-name: Laravel Production Deploy
+name: Laravel Git-FTP Deploy
 
 on:
   push:
-    branches:
-      - raihan   # Use main for production
+    branches: [ "raihan" ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          script: |
-            cd /home2/ztgdcznj/kg.codespare.in
+          # CRITICAL: git-ftp needs your full commit history to know what changed
+          fetch-depth: 0 
 
-            # Pull latest code
-            git pull origin main
+      - name: 🛠️ Install Git-FTP on GitHub Runner
+        run: sudo apt-get update && sudo apt-get install -y git-ftp
 
-            # Install dependencies
-            composer install --no-dev --optimize-autoloader
-
-            # Laravel optimizations
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-
-            # Storage link (only once, but safe to run)
-            php artisan storage:link || true
-
-            # Set permissions
-            chmod -R 775 storage bootstrap/cache
-
-            # Restart queue (if using queues)
-            php artisan queue:restart || true
+      - name: 🚀 Deploy via Git-FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          echo "Starting Git-FTP Deployment..."
+          
+          # We tell git-ftp to ignore the files listed in our ignore file
+          git config git-ftp.syncroot .
+          
+          # The pipeline tries to 'push' (upload only changed files). 
+          # If the server doesn't have the tracking file yet, it catches the error and runs 'init' instead.
+          git ftp push --user "$FTP_USER" --passwd "$FTP_PASSWORD" ftp://$FTP_SERVER/ --insecure || \
+          git ftp init --user "$FTP_USER" --passwd "$FTP_PASSWORD" ftp://$FTP_SERVER/ --insecure
