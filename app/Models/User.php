@@ -141,6 +141,10 @@ class User extends Authenticatable
         return $this->hasOne(Booking::class);
     }
 
+    public function account(){
+        return $this->hasOne(Account::class);
+    }
+
     /* Helper Methods */
     /**
      * Check if the user is fully active in the network.
@@ -151,14 +155,14 @@ class User extends Authenticatable
         // 1. Check if the relationships are already loaded in memory (prevents N+1 database queries)
         if ($this->relationLoaded('investments') && $this->relationLoaded('booking')) {
             $hasActiveInvestment = $this->investments->where('status', 'active')->isNotEmpty();
-            $hasActiveBooking = $this->booking && $this->booking->status === 'active';
+            $hasActiveBooking = $this->bookings && $this->bookings->status === 'active';
             
             return $hasActiveInvestment || $hasActiveBooking;
         }
 
         // 2. Fallback to direct database query if not pre-loaded
         $hasActiveInvestment = $this->investments()->where('status', 'active')->exists();
-        $hasActiveBooking = $this->booking()->where('status', 'active')->exists();
+        $hasActiveBooking = $this->bookings()->where('status', 'active')->exists();
 
         return $hasActiveInvestment || $hasActiveBooking;
     }

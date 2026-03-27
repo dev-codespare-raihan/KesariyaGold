@@ -31,6 +31,12 @@ class BookingController extends Controller
                 return redirect()->route('BookingManage')->with('notify', ['type' => 'error', 'message' => 'You already have an active booking. try to upgrade the existing booking to investment !']);
             }
 
+            // NEW: Prevent booking if they already have an Active Investment!
+            $hasActiveInvestment = $user->investments()->where('status', 'active')->exists();
+            if ($hasActiveInvestment) {
+                return redirect()->route('BookingManage')->with('notify', ['type' => 'error', 'message' => 'You already have an active investment! You do not need a network booking.']);
+            }
+
             Booking::create([
                 'user_id' => $user->id,
                 'amount' => 1000,
