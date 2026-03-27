@@ -1,4 +1,4 @@
-name: Deploy Laravel to cPanel via
+name: Deploy Laravel to cPanel via SSH
 
 on:
   push:
