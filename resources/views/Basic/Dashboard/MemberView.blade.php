@@ -84,6 +84,36 @@
         border-color: #1f2937;
     }
 
+    /* NEW: The CSS Ribbon for Booking Only */
+    .booking-ribbon {
+        position: absolute;
+        top: -1px;
+        right: -1px;
+        width: 90px;
+        height: 90px;
+        overflow: hidden;
+        border-radius: 0 0.5rem 0 0;
+        z-index: 5;
+    }
+
+    .booking-ribbon::after {
+        content: "Booking Only";
+        position: absolute;
+        display: block;
+        width: 140px;
+        padding: 4px 0;
+        background-color: #ff0000; /* Warning Orange */
+        color: #fff;
+        font-size: 0.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-align: center;
+        right: -32px;
+        top: 22px;
+        transform: rotate(45deg);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
     /* Expand/Collapse Button */
     .node-toggle {
         position: absolute;
@@ -154,19 +184,23 @@ document.addEventListener("DOMContentLoaded", function() {
         const avatar = node.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(node.name) + '&background=random';
         
         // Format money
-        const invest = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(node.invest_amount || 0);
-        const income = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(node.income || 0);
+        const invest = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'INR' }).format(node.invest_amount || 0);
+        const income = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'INR' }).format(node.income || 0);
         
         // Status Badge
         const statusBadge = node.status === 'active' 
             ? '<span class="badge bg-success">Active</span>' 
             : '<span class="badge bg-danger">Inactive</span>';
 
+        // NEW: Conditionally add the ribbon HTML
+        const ribbonHtml = node.is_only_booked ? '<div class="booking-ribbon"></div>' : '';
+
         let html = `
             <li data-id="${node.id}">
                 <div class="node-card">
-                    <img src="${avatar}" class="avatar rounded-circle border border-gray-200 mb-2" style="width: 50px; height: 50px; object-fit: cover;" alt="${node.name}">
+                    ${ribbonHtml}<img src="${avatar}" class="avatar rounded-circle border border-gray-200 mb-2" style="width: 50px; height: 50px; object-fit: cover;" alt="${node.name}">
                     <h5 class="fs-6 fw-bold mb-1">${node.name}</h5>
+                    <h5 class="fs-6 fw-bold mb-1">${node.code}</h5>
                     <div class="mb-2">${statusBadge} <span class="badge bg-gray-200 text-gray-800">Lvl ${node.level || 0}</span></div>
                     
                     <div class="d-flex justify-content-between border-top border-gray-100 pt-2 mt-2 text-start">
@@ -252,5 +286,5 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
-</script>
+</script>   
 @endsection

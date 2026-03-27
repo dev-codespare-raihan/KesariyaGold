@@ -93,6 +93,19 @@ class MemberViewController extends Controller
      */
     private function formatNodeData($user, $level)
     {
+        // 1. Get the sum of real investments first
+        $investAmount = $user->investments()->sum('amount') ?? 0;
+        $isOnlyBooked = false;
+
+        // 2. THE FIX: If investments are 0, check for a booking!
+        if ($investAmount == 0 && $user->bookings) {
+            // Replace the 0 with the booking amount (e.g., 1000)
+            $investAmount = $user->bookings->amount; 
+            
+            // Set this to true so the Orange "Booking Only" ribbon still shows up on the UI!
+            $isOnlyBooked = true; 
+        }
+
         // Check if this user has any children of their own (for the '+' button)
         $hasChildren = UserNetwork::where('ancestor_id', $user->id)
             ->where('level', 1)
@@ -101,14 +114,17 @@ class MemberViewController extends Controller
         return [
             'id' => $user->id,
             'name' => $user->name,
+            'code'=> $user->referral_code,
             'level' => $level,
             // Fallback to 0 if the withSum query returned null
-            'invest_amount' => $user->investments()->sum('amount') ?? 0, 
+            'invest_amount' => $investAmount, 
             'income' => $user->income ?? 0,
             // Assuming you have a status column. Adjust if needed.
-            'status' => $user->status ?? 'active', 
+            'status' => $user->hasActivePackage() ? 'active' : 'inactive', 
             'has_children' => $hasChildren,
             // We do NOT load children here. The JS handles it via lazy loading!
+            // Passes the flag to Javascript to trigger the CSS Ribbon
+            'is_only_booked' => $isOnlyBooked,
         ];
     }
 }
