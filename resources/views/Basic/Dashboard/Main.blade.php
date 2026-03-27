@@ -29,7 +29,7 @@
                     <span class="badge bg-danger text-white fs-6 border">{{ $bookingDaysRemaining }} Days Left</span>
                 </div>
                 <p class="mb-0 text-dark">You are currently holding a ₹1,000 Network Position. This secures your referrals, but generates no ROI. It will expire on <b>{{ \Carbon\Carbon::parse($activeBooking->expires_at)->format('d M Y') }}</b>. If you do not upgrade to a full investment by then, your account will be blocked and your downline will be lost.</p>
-                <a href="{{ route('investments.create') }}" class="btn btn-sm btn-dark mt-2">Upgrade to Full Package Now</a>
+                <a href="{{ route('BookingManage') }}" class="btn btn-sm btn-dark mt-2">Upgrade to Full Package Now</a>
             </div>
         </div>
     @endif
