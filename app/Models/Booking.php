@@ -9,7 +9,7 @@ class Booking extends Model
 {
     use HasFactory;
     protected $table = "bookings";
-    protected $fillable = ['user_id', 'amount', 'trnx_id', 'status', 'expires_at', 'upgraded_investment_id'];
+    protected $fillable = ['user_id', 'amount', 'trnx_id', 'status', 'expires_at', 'upgraded_investment_id', 'payment_screenshot'];
 
     protected static function booted(): void
     {

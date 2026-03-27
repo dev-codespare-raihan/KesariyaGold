@@ -19,6 +19,8 @@ class Investment extends Model
         'end_date',
         'status',
         'tnx_id',
+        'receipt_image',
+        'payment_screenshot',
     ];
 
     protected static function booted(){

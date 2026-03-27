@@ -20,8 +20,10 @@ return new class extends Migration
             $table->decimal('daily_rate', 10, 5)->nullable();
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->enum('status', ['stop','pending', 'active', 'completed'])->default('pending');
+            $table->enum('status', ['reject', 'stop','pending', 'active', 'completed'])->default('pending');
             $table->string('tnx_id', 100);
+            $table->string('receipt_image')->nullable();
+            $table->string('payment_screenshot')->nullable();
             $table->timestamps();
         });
     }

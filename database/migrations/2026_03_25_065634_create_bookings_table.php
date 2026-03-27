@@ -17,9 +17,10 @@ return new class extends Migration
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->decimal('amount', 10, 2)->default(1000);
             $table->string('trnx_id')->nullable();
-            $table->enum('status', ['pending','active', 'upgraded', 'expired'])->default('active');
+            $table->enum('status', ['reject','pending','active', 'upgraded', 'expired'])->default('active');
             $table->date('expires_at')->nullable(); // The 90-day deadline
             $table->string('upgraded_investment_id')->nullable();
+            $table->string('payment_screenshot')->nullable();
             $table->timestamps();
         });
     }

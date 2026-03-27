@@ -33,7 +33,9 @@ class InvestmentController extends Controller
     public function StoreInvestment(Request $request){
         $request->validate([
             'amount' => 'required|numeric|min:10000',
-            'tranx_id' => 'required|string'
+            'tranx_id' => 'required|string',
+            'receipt_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'payment_screenshot' => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
 
@@ -41,11 +43,23 @@ class InvestmentController extends Controller
 
         try {
             $user = auth()->user();
+
+            $receiptPath = $request->hasFile('receipt_image') 
+            ? $request->file('receipt_image')->store('proofs/receipts', 'public') 
+            : null;
+
+            $screenshotPath = $request->hasFile('payment_screenshot') 
+                ? $request->file('payment_screenshot')->store('proofs/screenshots', 'public') 
+                : null;
+
             $investment = Investment::create([
                 'user_id' => $user->id,
                 'amount' => $request->amount,
-                'tnx_id' => $request->tranx_id
+                'tnx_id' => $request->tranx_id,
+                'receipt_image' => $receiptPath,
+                'payment_screenshot' => $screenshotPath,
             ]);
+            
             $referral_commission_service = app(ReferralCommissionService::class);
             $referral_commission_service->generateReferral($user, $investment);
             // $this->generateReferral($user, $investment);
