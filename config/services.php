@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'github' => [
+        'token' => env('GITHUB_ACCESS_TOKEN'),
+        'owner' => env('GITHUB_REPO_OWNER'),
+        'repo'  => env('GITHUB_REPO_NAME'),
+    ],
+
 ];
