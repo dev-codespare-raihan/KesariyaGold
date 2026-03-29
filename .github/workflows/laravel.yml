@@ -34,6 +34,12 @@ jobs:
 
             echo "😎 Fun begins here, updating the code..."
             cd /home2/ztgdcznj/kg.codespare.in
+            
+            # --- THE FIX IS HERE ---
+            # Discard any local changes made directly on the cPanel server
+            git reset --hard HEAD
+            # -----------------------
+            
             git fetch origin
             git checkout ${{ env.BRANCH }}
             git pull origin ${{env.BRANCH}}
