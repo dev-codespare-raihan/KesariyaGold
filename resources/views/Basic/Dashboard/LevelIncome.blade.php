@@ -94,7 +94,7 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow components-section">
+    <div class="card border-0 shadow components-section mb-3">
         <div class="table-responsive">
             <table class="table align-items-center table-flush">
                 <thead class="thead-light">

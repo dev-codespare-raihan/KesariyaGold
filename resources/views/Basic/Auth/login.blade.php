@@ -37,7 +37,7 @@
                                 @csrf
                                 <!-- Form -->
                                 <div class="form-group mb-4">
-                                    <label for="userid">Email Address / Kesariya ID</label>
+                                    <label for="userid">Kesariya ID / Email</label>
                                     <div class="input-group">
                                         <span class="input-group-text" id="basic-addon1">
                                             <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
@@ -48,7 +48,7 @@
                                             </svg>
                                         </span>
                                         <input class="form-control" name="userid"
-                                            placeholder="example@company.com / KG123456" id="userid">
+                                            placeholder="KG123456 or Email" id="userid">
                                     </div>
                                 </div>
                                 <!-- End of Form -->

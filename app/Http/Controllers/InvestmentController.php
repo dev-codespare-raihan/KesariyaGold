@@ -60,8 +60,8 @@ class InvestmentController extends Controller
                 'payment_screenshot' => $screenshotPath,
             ]);
             
-            $referral_commission_service = app(ReferralCommissionService::class);
-            $referral_commission_service->generateReferral($user, $investment);
+            // $referral_commission_service = app(ReferralCommissionService::class);
+            // $referral_commission_service->generateReferral($user, $investment);
             // $this->generateReferral($user, $investment);
             DB::commit();
             return redirect()->route('CreateInvestment')->with('notify', ['type' => 'success', 'message' => 'New Investment Created !']);

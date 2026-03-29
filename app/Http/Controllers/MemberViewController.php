@@ -94,7 +94,9 @@ class MemberViewController extends Controller
     private function formatNodeData($user, $level)
     {
         // 1. Get the sum of real investments first
-        $investAmount = $user->investments()->sum('amount') ?? 0;
+        $investAmount = $user->investments()
+                        ->where('status', 'active')
+                        ->sum('amount') ?? 0;
         $isOnlyBooked = false;
 
         // 2. THE FIX: If investments are 0, check for a booking!

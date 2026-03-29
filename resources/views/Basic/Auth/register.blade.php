@@ -108,8 +108,25 @@
                                 </div>
                                 <!-- End of Form -->
                                 <!-- Form -->
-                                <div class="form-group mb-4">
-                                    <label for="ref_code">Referral Code</label>
+                                @if ($sponsor)
+                                    <div class="form-group mb-4">
+                                    <label for="ref_code">Referral Code - <span class="text-danger">Sponsor By {{ $sponsor->name }}</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text" id="basic-addon1">
+                                            <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path clip-rule="evenodd" fill-rule="evenodd"
+                                                    d="M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z">
+                                                </path>
+                                            </svg>
+                                        </span>
+                                        <input type="text" class="form-control" name="ref_code" id="ref_code" value="{{ $sponsor->referral_code }}" readonly>
+                                    </div>
+                                </div>
+                                <!-- End of Form -->
+                                @else
+                                    <div class="form-group mb-4">
+                                    <label for="ref_code">Referral Code </label>
                                     <div class="input-group">
                                         <span class="input-group-text" id="basic-addon1">
                                             <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
@@ -122,7 +139,8 @@
                                         <input type="text" class="form-control" name="ref_code" id="ref_code">
                                     </div>
                                 </div>
-                                <!-- End of Form -->
+                                @endif
+                                
                                 <div class="d-grid">
                                     <button type="submit" class="btn btn-info">Sign up</button>
                                 </div>

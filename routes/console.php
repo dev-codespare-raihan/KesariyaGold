@@ -8,5 +8,5 @@ use Illuminate\Support\Facades\Schedule;
 //     $this->comment(Inspiring::quote());
 // })->purpose('Display an inspiring quote');
 
-Schedule::command('app:processDailyRoi')->dailyAt('01:00');
-Schedule::command('app:processReferralCommissions')->dailyAt('01:00');
+Schedule::command('app:processDailyRoi')->everyMinute();
+Schedule::command('app:processReferralCommissions')->everyMinute();

@@ -23,37 +23,37 @@ class Investment extends Model
         'payment_screenshot',
     ];
 
-    protected static function booted(){
-        static::creating(function ($investment) {
-            $investment->invest_id = self::generateUniqueInvestId();
-            $investment->status = 'pending';
-        });
-        static::updating(function ($investment) {
-            if ($investment->isDirty('status') && $investment->status === 'active') {
-                $plan = self::getPlan($investment->amount);
-                $investment->monthly_rate = $plan['monthly'];
-                $investment->daily_rate = $plan['daily'];
-                $investment->start_date = now();
-                $investment->end_date = now()->addMonths(30);
-            }
-        });
-    }
+    // protected static function booted(){
+    //     static::creating(function ($investment) {
+    //         $investment->invest_id = self::generateUniqueInvestId();
+    //         $investment->status = 'pending';
+    //     });
+    //     static::updating(function ($investment) {
+    //         if ($investment->isDirty('status') && $investment->status === 'active') {
+    //             $plan = self::getPlan($investment->amount);
+    //             $investment->monthly_rate = $plan['monthly'];
+    //             $investment->daily_rate = $plan['daily'];
+    //             $investment->start_date = now();
+    //             $investment->end_date = now()->addMonths(30);
+    //         }
+    //     });
+    // }
 
-    private static function getPlan($amount){
-        if ($amount < 100000) {
-            return ['monthly' => 3, 'daily' => 3 / 30];
-        } elseif ($amount < 500000) {
-            return ['monthly' => 4, 'daily' => 4 / 30];
-        }
-        return ['monthly' => 5, 'daily' => 5 / 30];
-    }
+    // private static function getPlan($amount){
+    //     if ($amount < 100000) {
+    //         return ['monthly' => 3, 'daily' => 3 / 30];
+    //     } elseif ($amount < 500000) {
+    //         return ['monthly' => 4, 'daily' => 4 / 30];
+    //     }
+    //     return ['monthly' => 5, 'daily' => 5 / 30];
+    // }
 
-    private static function generateUniqueInvestId(){
-        do {
-            $investId = 'INV-' . now()->format('Ymd') . '-' . random_int(10000, 99999); 
-        } while (self::where('invest_id', $investId)->exists());
-        return $investId;
-    }
+    // private static function generateUniqueInvestId(){
+    //     do {
+    //         $investId = 'INV-' . now()->format('Ymd') . '-' . random_int(10000, 99999); 
+    //     } while (self::where('invest_id', $investId)->exists());
+    //     return $investId;
+    // }
 
     /**
      * Get the user that owns the investment.

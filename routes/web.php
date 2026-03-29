@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -50,4 +52,32 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::put('ManageAccount', [SettingsController::class, 'ManageAccount'])->name('ManageAccount');
 
     Route::get('updateInvestmentStatus/{id}', [InvestmentController::class, 'updateInvestmentStatus'])->name('updateInvestmentStatus');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('Admin.')->group(function () {
+    
+    // Guest Routes (Login)
+    Route::get('/login', [AdminAuthController::class, 'display_admin_login_page'])->name('Login');
+    Route::post('/login', [AdminAuthController::class, 'admin_login_process'])->name('LoginProcess');
+
+    // Protected Routes (Require Admin Login)
+    Route::middleware('auth:admin')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        
+        // Placeholder for your new Admin Dashboard
+        Route::get('/AdminDashboard', function () {
+            return view('Admin.AdminDashboard.AdminMain');
+        })->name('AdminDashboard');
+
+        Route::get('/AdminDisplayAllBookings', [AdminBookingController::class, 'AdminDisplayAllBookings'])->name('AdminDisplayAllBookings');
+        Route::get('/AdminDisplayPendingBookings', [AdminBookingController::class, 'AdminDisplayPendingBookings'])->name('AdminDisplayPendingBookings');
+        Route::post('/PendingBookingApprove/{booking}', [AdminBookingController::class, 'PendingBookingApprove'])->name('PendingBookingApprove');
+        Route::post('/PendingBookingReject/{booking}', [AdminBookingController::class, 'PendingBookingReject'])->name('PendingBookingReject');
+
+    });
 });

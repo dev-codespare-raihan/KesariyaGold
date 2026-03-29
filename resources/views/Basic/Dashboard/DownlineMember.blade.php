@@ -86,7 +86,7 @@
                                 @if($member->level == 1)
                                     <span class="badge bg-success">Direct (Lvl 1)</span>
                                 @else
-                                    <span class="badge bg-gray-200 text-dark">Level {{ $member->level }}</span>
+                                    <span class="badge bg-primary text-dark">Level {{ $member->level }}</span>
                                 @endif
                             </td>
                             <td class="text-success fw-bold">

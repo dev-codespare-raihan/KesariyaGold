@@ -11,9 +11,15 @@ use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
-    public function display_register_page()
+    public function display_register_page(Request $request)
     {
-        return view('Basic.Auth.register');
+        $sponsor = null;
+        $refCode = $request->query('ref');
+        // If a referral code is in the URL, verify it exists in the database
+        if ($refCode) {
+            $sponsor = User::where('referral_code', $refCode)->first();
+        }
+        return view('Basic.Auth.register', ['sponsor'=>$sponsor]);
     }
 
     public function display_login_page()
