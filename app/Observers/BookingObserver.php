@@ -12,7 +12,9 @@ class BookingObserver
 
     public function created(Booking $booking): void
     {
-        //
+        if ($booking->wasRecentlyCreated && $booking->status === 'active'){
+            $booking->expires_at = today()->addDays(90);
+        }
     }
 
     public function updating(Booking $booking): void

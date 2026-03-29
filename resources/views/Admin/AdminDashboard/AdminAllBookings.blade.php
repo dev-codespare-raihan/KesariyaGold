@@ -67,7 +67,7 @@
                 @forelse($bookings as $booking)
                     <tr>
                         <td>
-                            <span class="fw-bold">#{{ $booking->id }}</span>
+                            <span class="fw-bold">#{{ $booking->user->referral_code }}</span>
                         </td>
 
                         <td>
