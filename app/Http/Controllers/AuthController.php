@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\WelcomeEmail;
 
 class AuthController extends Controller
 {
@@ -19,7 +21,7 @@ class AuthController extends Controller
         if ($refCode) {
             $sponsor = User::where('referral_code', $refCode)->first();
         }
-        return view('Basic.Auth.register', ['sponsor'=>$sponsor]);
+        return view('Basic.Auth.register', ['sponsor' => $sponsor]);
     }
 
     public function display_login_page()
@@ -58,6 +60,17 @@ class AuthController extends Controller
             if ($referrer != null) {
                 $referrer->increment('total_directs');
                 $this->buildNetwork($user, $referrer);
+            }
+
+            try {
+                // Sending Welcome mail to new Users
+                Mail::to($user->email)->send(new WelcomeEmail($user));
+            } catch (\Throwable $th) {
+                Log::error("Mail Sending Failed for {$user->email}: " . $th->getMessage());
+                return redirect()->route('display_register_page')->with('notify', [
+                    'type' => 'error',
+                    'message' => 'Mail Error: ' . $th->getMessage()
+                ]);
             }
 
             return redirect()->route('display_register_page')->with('notify', ['type' => 'success', 'message' => 'User Registered !']);

@@ -5,7 +5,8 @@
 @section('main')
     <main>
         <!-- Section -->
-        <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
+        <section class="min-vh-100 d-flex align-items-center justify-content-center py-4"
+            style="background: linear-gradient(135deg, #FFAB4C 0%, #FFF8E1 100%);">
             <div class="container">
                 <p class="text-center">
                     <a href="#" class="d-flex align-items-center justify-content-center">
@@ -21,8 +22,15 @@
                 <div class="row justify-content-center form-bg-image" data-background-lg="">
                     <div class="col-12 d-flex align-items-center justify-content-center">
                         <div class="bg-white shadow border-0 rounded border-light p-4 p-lg-5 w-100 fmxw-500">
+                            <div class="text-center mb-4">
+                                <span class="sidebar-icon">
+                                    <img src="{{ asset('app/assets/img/brand/dark.png') }}" height="60" width="60   "
+                                        alt="Volt Logo">
+                                </span>
+                                <h3 class="mt-1 ms-1 sidebar-text momo-signature-regular">Kesariya Gold</h3>
+                            </div>
                             <div class="text-center text-md-center mb-4 mt-md-0">
-                                <h1 class="mb-0 h3">Create Account </h1>
+                                <h3 class="mb-0 h5">Become a Member</h3>
                             </div>
                             @if ($errors->any())
                                 <div>
@@ -85,8 +93,8 @@
                                                 </path>
                                             </svg>
                                         </span>
-                                        <input type="mobile" class="form-control" name="mobile"
-                                            placeholder="123-456-7890" id="mobile">
+                                        <input type="mobile" class="form-control" name="mobile" placeholder="123-456-7890"
+                                            id="mobile">
                                     </div>
                                 </div>
                                 <!-- End of Form -->
@@ -110,37 +118,39 @@
                                 <!-- Form -->
                                 @if ($sponsor)
                                     <div class="form-group mb-4">
-                                    <label for="ref_code">Referral Code - <span class="text-danger">Sponsor By {{ $sponsor->name }}</span></label>
-                                    <div class="input-group">
-                                        <span class="input-group-text" id="basic-addon1">
-                                            <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path clip-rule="evenodd" fill-rule="evenodd"
-                                                    d="M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z">
-                                                </path>
-                                            </svg>
-                                        </span>
-                                        <input type="text" class="form-control" name="ref_code" id="ref_code" value="{{ $sponsor->referral_code }}" readonly>
+                                        <label for="ref_code">Referral Code - <span class="text-danger">Sponsor By
+                                                {{ $sponsor->name }}</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="basic-addon1">
+                                                <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                                        d="M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z">
+                                                    </path>
+                                                </svg>
+                                            </span>
+                                            <input type="text" class="form-control" name="ref_code" id="ref_code"
+                                                value="{{ $sponsor->referral_code }}" readonly>
+                                        </div>
                                     </div>
-                                </div>
-                                <!-- End of Form -->
+                                    <!-- End of Form -->
                                 @else
                                     <div class="form-group mb-4">
-                                    <label for="ref_code">Referral Code </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text" id="basic-addon1">
-                                            <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path clip-rule="evenodd" fill-rule="evenodd"
-                                                    d="M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z">
-                                                </path>
-                                            </svg>
-                                        </span>
-                                        <input type="text" class="form-control" name="ref_code" id="ref_code">
+                                        <label for="ref_code">Referral Code </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="basic-addon1">
+                                                <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                                        d="M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z">
+                                                    </path>
+                                                </svg>
+                                            </span>
+                                            <input type="text" class="form-control" name="ref_code" id="ref_code">
+                                        </div>
                                     </div>
-                                </div>
                                 @endif
-                                
+
                                 <div class="d-grid">
                                     <button type="submit" class="btn btn-info">Sign up</button>
                                 </div>
@@ -151,6 +161,15 @@
                                     <a href="{{ route('display_login_page') }}" class="fw-bold">Login here</a>
                                 </span>
                             </div>
+                            <span class="badge bg-gray-200 text-gray-800 border d-inline-flex align-items-center px-2 py-1 shadow-sm mt-3">
+                                <svg class="icon icon-xxs me-1 text-success" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Version {{ $appVersion }}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -179,13 +198,13 @@
 
             @if (session('notify'))
                 const notifyData = @json(session('notify'));
-                
+
                 // Dynamically call notyf.success(), notyf.error(), etc.
                 notyf.open({
                     type: notifyData.type,
                     message: notifyData.message
                 });
             @endif
-        });
+            });
     </script>
 @endsection

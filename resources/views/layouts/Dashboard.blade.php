@@ -149,7 +149,7 @@
                                     </path>
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Gold Purchase</span>
+                            <span class="sidebar-text">Investment</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
@@ -164,12 +164,12 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('InvestmentOverview') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('InvestmentOverview') }}">
-                                    <span class="sidebar-text">Purchase Overview</span>
+                                    <span class="sidebar-text">Investment Overview</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('CreateInvestment') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('CreateInvestment') }}">
-                                    <span class="sidebar-text">Purchase Gold</span>
+                                    <span class="sidebar-text">Create Investment</span>
                                 </a>
                             </li>
                         </ul>
