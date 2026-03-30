@@ -381,8 +381,7 @@
 
                     <p class="mb-3 mb-md-0 text-center text-md-start">
                         ©<span class="current-year">{{ date('Y') }}</span> -
-                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">Developed by
-                            CodeSpare.in</a>
+                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">&nbsp; Kesariya Gold. developed and maintain by codespare.in</a>
                     </p>
 
                     <span

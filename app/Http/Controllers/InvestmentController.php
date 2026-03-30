@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Investment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -43,6 +44,15 @@ class InvestmentController extends Controller
 
         try {
             $user = auth()->user();
+
+            $activeBooking = Booking::where('user_id', $user->id)
+            ->where('status', 'active')
+            ->first();
+
+            if ($activeBooking) {
+                return redirect()->route('CreateInvestment')
+                ->with('notify',['type'=>'error', 'message'=>'You have an active Booking! Please upgrade your booking to a full Investment.']);
+            }
 
             $receiptPath = $request->hasFile('receipt_image') 
             ? $request->file('receipt_image')->store('proofs/receipts', 'public') 

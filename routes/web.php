@@ -79,6 +79,9 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('/PendingBookingApprove/{booking}', [AdminBookingController::class, 'PendingBookingApprove'])->name('PendingBookingApprove');
         Route::post('/PendingBookingReject/{booking}', [AdminBookingController::class, 'PendingBookingReject'])->name('PendingBookingReject');
         Route::get('/AdminCreateNewBooking', [AdminBookingController::class, 'AdminCreateNewBooking'])->name('AdminCreateNewBooking');
+        Route::post('/AdminNewBookingStore', [AdminBookingController::class, 'AdminNewBookingStore'])->name('AdminNewBookingStore');
+        Route::get('/AdminBookingUpgrade', [AdminBookingController::class, 'AdminBookingUpgrade'])->name('AdminBookingUpgrade');
+        Route::post('/AdminBookingUpgradeProcess', [AdminBookingController::class, 'AdminBookingUpgradeProcess'])->name('AdminBookingUpgradeProcess');
 
     });
 });

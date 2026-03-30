@@ -78,7 +78,7 @@
                                     </div>
                                     <div>
                                         <span class="d-block h6 mb-0">{{ $member->name }}</span>
-                                        <span class="d-block small text-muted">{{ $member->email }} • ID: #{{ $member->id }}</span>
+                                        <span class="d-block small text-muted">{{ $member->email }} • ID: #{{ $member->referral_code }}</span>
                                     </div>
                                 </div>
                             </td>

@@ -14,7 +14,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+    @yield('style')
     <style>
+        
         .momo-signature-regular {
             font-family: "Momo Signature", cursive;
             font-weight: 400;
@@ -121,9 +123,8 @@
                             <span class="sidebar-icon">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path clip-rule="evenodd" fill-rule="evenodd"
-                                        d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM6 5.75A.75.75 0 0 1 6.75 5h6.5a.75.75 0 0 1 0 1.5h-2.127c.4.5.683 1.096.807 1.75h1.32a.75.75 0 0 1 0 1.5h-1.32a4.003 4.003 0 0 1-3.404 3.216l1.754 1.754a.75.75 0 0 1-1.06 1.06l-3-3a.75.75 0 0 1 .53-1.28H8c1.12 0 2.067-.736 2.386-1.75H6.75a.75.75 0 0 1 0-1.5h3.636A2.501 2.501 0 0 0 8 6.5H6.75A.75.75 0 0 1 6 5.75Z">
-                                    </path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd" d="M18 5.25a2.25 2.25 0 0 0-2.012-2.238A2.25 2.25 0 0 0 13.75 1h-1.5a2.25 2.25 0 0 0-2.238 2.012c-.875.092-1.6.686-1.884 1.488H11A2.5 2.5 0 0 1 13.5 7v7h2.25A2.25 2.25 0 0 0 18 11.75v-6.5ZM12.25 2.5a.75.75 0 0 0-.75.75v.25h3v-.25a.75.75 0 0 0-.75-.75h-1.5Z"></path>
+  <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H3Zm6.874 4.166a.75.75 0 1 0-1.248-.832l-2.493 3.739-.853-.853a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.154-.114l3-4.5Z"></path>
                                 </svg>
                             </span>
                             <span class="sidebar-text">Bookings</span>
@@ -149,9 +150,14 @@
                                     <span class="sidebar-text">All Bookings</span>
                                 </a>
                             </li>
-                            <li class="nav-item {{ request()->routeIs('CreateInvestment') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('CreateInvestment') }}">
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminCreateNewBooking') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminCreateNewBooking') }}">
                                     <span class="sidebar-text">New Booking</span>
+                                </a>
+                            </li>
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminBookingUpgrade') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminBookingUpgrade') }}">
+                                    <span class="sidebar-text">Booking Upgrade</span>
                                 </a>
                             </li>
                         </ul>

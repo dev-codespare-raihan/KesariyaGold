@@ -134,7 +134,7 @@ class User extends Authenticatable
      */
     public function salaries()
     {
-        return $this->hasMany(UserSalary::class);
+        return $this->hasOne(UserSalary::class);
     }
 
     public function bookings(){

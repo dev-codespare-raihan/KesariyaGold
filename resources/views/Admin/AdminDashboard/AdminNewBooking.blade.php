@@ -28,7 +28,7 @@
             <div class="card card-body border-0 shadow mb-4">
                 <h2 class="h5 mb-4">Booking Details</h2>
                 
-                <form method="POST" action="#">
+                <form method="POST" action="{{ route("Admin.AdminNewBookingStore") }}">
                     @csrf
                     
                     <div class="mb-4">
@@ -66,14 +66,6 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="notes" class="form-label fw-bold">Internal Notes (Optional)</label>
-                        <textarea class="form-control @error('notes') is-invalid @enderror" id="notes" name="notes" rows="3" placeholder="e.g. Received cash at Basirhat office on March 29th.">{{ old('notes') }}</textarea>
-                        @error('notes')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
                     </div>
 
                     <div class="mt-3">

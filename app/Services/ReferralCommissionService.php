@@ -44,9 +44,9 @@ class ReferralCommissionService
             }
 
             // THE GATEKEEPER: If the upline doesn't have an active package/booking, skip them entirely!
-            if (!$parent->hasActivePackage()) {
-                continue; 
-            }
+            // if (!$parent->hasActivePackage()) {
+            //     continue; 
+            // }
 
             // Check level unlock eligibility
             $maxLevel = $this->getUnlockedLevels($parent);
