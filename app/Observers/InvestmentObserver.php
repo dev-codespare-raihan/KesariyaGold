@@ -24,6 +24,10 @@ class InvestmentObserver
             $investment->start_date = now();
             $investment->end_date = now()->addMonths(30);
         }
+
+        if ($investment->status === 'pending') {
+            Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'pending'));
+        }
     }
 
     public function created(Investment $investment): void
@@ -31,9 +35,6 @@ class InvestmentObserver
         if ($investment->status === 'active') {
             $this->triggerCommissionsAndSalaries($investment);
             Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'active'));
-        }
-        if ($investment->status === 'pending') {
-            Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'pending'));
         }
     }
 
