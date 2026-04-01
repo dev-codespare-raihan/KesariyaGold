@@ -134,7 +134,7 @@
                                 </path>
                             </svg>
                         </span>
-                        <span class="sidebar-text">Bookings</span>
+                        <span class="sidebar-text">Gold Booking</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -381,7 +381,7 @@
 
                     <p class="mb-3 mb-md-0 text-center text-md-start">
                         ©<span class="current-year">{{ date('Y') }}</span> -
-                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">&nbsp; Kesariya Gold. developed and maintain by codespare.in</a>
+                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">&nbsp; Kesariya Gold.</a>
                     </p>
 
                     <span

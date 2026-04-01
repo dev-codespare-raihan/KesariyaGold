@@ -7,14 +7,12 @@ use App\Models\UserNetwork;
 use App\Services\ReferralCommissionService;
 use App\Services\SalaryAchievementService;
 use Illuminate\Support\Facades\Log;
+use App\Mail\InvestmentNotificationMail;
+use Illuminate\Support\Facades\Mail;
 
 class InvestmentObserver
 {
-    /**
-     * 1. CREATING: Fires BEFORE a new investment is inserted.
-     * Perfect for setting IDs, rates, and dates.
-     */
-    public function creating(Investment $investment): void 
+    public function creating(Investment $investment): void
     {
         $investment->invest_id = self::generateUniqueInvestId();
 
@@ -28,22 +26,19 @@ class InvestmentObserver
         }
     }
 
-    /**
-     * 2. CREATED: Fires AFTER the new investment is saved.
-     * The DB now has the record, so services can safely query it!
-     */
-    public function created(Investment $investment): void 
+    public function created(Investment $investment): void
     {
         if ($investment->status === 'active') {
             $this->triggerCommissionsAndSalaries($investment);
+            Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'active'));
+        }
+        if ($investment->status === 'pending') {
+            $this->triggerCommissionsAndSalaries($investment);
+            Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'pending'));
         }
     }
 
-    /**
-     * 3. UPDATING: Fires BEFORE an existing investment is updated.
-     * Perfect for changing rates and dates when the status changes.
-     */
-    public function updating(Investment $investment): void 
+    public function updating(Investment $investment): void
     {
         if ($investment->isDirty('status') && $investment->status === 'active') {
             $plan = self::getPlan($investment->amount);
@@ -54,37 +49,26 @@ class InvestmentObserver
         }
     }
 
-    /**
-     * 4. UPDATED: Fires AFTER the existing investment is updated.
-     * The DB officially sees it as 'active', so we fire the services!
-     */
-    public function updated(Investment $investment): void 
+    public function updated(Investment $investment): void
     {
         if ($investment->wasChanged('status') && $investment->status === 'active') {
             $this->triggerCommissionsAndSalaries($investment);
         }
+
+        if (in_array($investment->status, ['active', 'completed', 'reject', 'stop'])) {
+            Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, $investment->status));
+        }
     }
 
-    /**
-     * ==========================================
-     * HELPER METHODS
-     * ==========================================
-     */
-
-    /**
-     * DRY (Don't Repeat Yourself) method to handle side-effects safely.
-     */
     private function triggerCommissionsAndSalaries(Investment $investment): void
     {
         Log::info("Triggering Commissions & Salaries for Investment: {$investment->invest_id}");
 
         $salaryService = app(SalaryAchievementService::class);
         $referral_commission_service = app(ReferralCommissionService::class);
-        
-        // 1. Generate Referral Commission
+
         $referral_commission_service->generateReferral($investment->user, $investment);
 
-        // 2. Process Salary / Rank Upgrades for Uplines
         $uplines = UserNetwork::with('ancestor')
             ->where('descendant_id', $investment->user_id)
             ->get();
@@ -109,7 +93,7 @@ class InvestmentObserver
     private static function generateUniqueInvestId()
     {
         do {
-            $investId = 'INV-' . now()->format('Ymd') . '-' . random_int(10000, 99999); 
+            $investId = 'INV-' . now()->format('Ymd') . '-' . random_int(10000, 99999);
         } while (Investment::where('invest_id', $investId)->exists());
         return $investId;
     }

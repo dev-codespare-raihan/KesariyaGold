@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
+use App\Http\Controllers\Admin\AdminInvestmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -60,16 +61,11 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('admin')->name('Admin.')->group(function () {
-    
-    // Guest Routes (Login)
     Route::get('/login', [AdminAuthController::class, 'display_admin_login_page'])->name('Login');
     Route::post('/login', [AdminAuthController::class, 'admin_login_process'])->name('LoginProcess');
-
-    // Protected Routes (Require Admin Login)
     Route::middleware('auth:admin')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         
-        // Placeholder for your new Admin Dashboard
         Route::get('/AdminDashboard', function () {
             return view('Admin.AdminDashboard.AdminMain');
         })->name('AdminDashboard');
@@ -83,5 +79,13 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::get('/AdminBookingUpgrade', [AdminBookingController::class, 'AdminBookingUpgrade'])->name('AdminBookingUpgrade');
         Route::post('/AdminBookingUpgradeProcess', [AdminBookingController::class, 'AdminBookingUpgradeProcess'])->name('AdminBookingUpgradeProcess');
 
+        Route::get('/AdminAllInvestments', [AdminInvestmentController::class, 'AdminAllInvestments'])->name('AdminAllInvestments');
+        Route::get('/{investment}/AdminSpecificInvestment', [AdminInvestmentController::class, 'AdminSpecificInvestment'])->name('AdminSpecificInvestment');
+        Route::post('/{investment}/AdminSpecificInvestmentStatusUpdate', [AdminInvestmentController::class, 'AdminSpecificInvestmentStatusUpdate'])->name('AdminSpecificInvestmentStatusUpdate');
+        Route::get('/AdminPendingInvestments', [AdminInvestmentController::class, 'AdminPendingInvestments'])->name('AdminPendingInvestments');
+        Route::post('/{investment}/AdminPendingInvestmentApprove', [AdminInvestmentController::class, 'AdminPendingInvestmentApprove'])->name('AdminPendingInvestmentApprove');
+        Route::post('/{investment}/AdminPendingInvestmentReject', [AdminInvestmentController::class, 'AdminPendingInvestmentReject'])->name('AdminPendingInvestmentReject');
+        Route::get('/AdminNewInvestment', [AdminInvestmentController::class, 'AdminNewInvestment'])->name('AdminNewInvestment');
+        Route::post('/AdminNewInvestmentStore', [AdminInvestmentController::class, 'AdminNewInvestmentStore'])->name('AdminNewInvestmentStore');
     });
 });

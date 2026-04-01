@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Investment;
 use App\Models\InvestmentWallet;
+use App\Models\UserSalary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\CommissionWallet;
@@ -15,9 +17,7 @@ class DashboardController extends Controller
     public function ManageDashboard()
     {
         $user = auth()->user();
-        
-        // 1. Eager Load Core Relationships to prevent N+1 Queries
-        $user->load(['investments', 'bookings', 'account', 'salaries.salaryRank']);
+                $user->load(['investments', 'bookings', 'account', 'salaries.salaryRank']);
 
         // 2. State & Warning Logic
         $hasActivePackage = $user->hasActivePackage();
@@ -37,12 +37,16 @@ class DashboardController extends Controller
         $missingAccount = !$user->account || (empty($user->account->account_number) && empty($user->account->crypto_wallet_address));
 
         // 3. Fetch Wallet Balances safely (create if they don't exist yet)
-        $roiWallet = InvestmentWallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0]);
-        $commissionWallet = CommissionWallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0]);
+        $roiWallet = InvestmentWallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0, 'locked_balance' => 0]);
+        $commissionWallet = CommissionWallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0, 'locked_balance' => 0]);
         $salaryWallet = SalaryWallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0]);
 
         // 4. Calculate Growth & Achievements
         $totalDirects = $user->total_directs;
+
+        // Calculating Total Investments
+        $totalInvestments = Investment::where('user_id', $user->id)
+        ->where('status', 'active')->sum('amount') ?? 0;
         
         // Calculate total downline business volume instantly using the network table
         $totalTeamBusiness = UserNetwork::where('ancestor_id', $user->id)
@@ -76,6 +80,7 @@ class DashboardController extends Controller
             'salaryWallet',
             'totalDirects',
             'totalTeamBusiness',
+            'totalInvestments',
             // 'lifetimeWithdrawn',
             'announcements'
         ));

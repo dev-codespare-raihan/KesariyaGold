@@ -39,9 +39,7 @@ class BookingObserver
     public function updated(Booking $booking): void
     {
         if ($booking->wasChanged('status')) {
-            
             $status = $booking->status;
-
             // Trigger the correct email based on the new status
             if (in_array($status, ['active', 'upgraded', 'expired'])) {
                 Mail::to($booking->user->email)->send(new BookingNotificationMail($booking->user, $booking, $status));

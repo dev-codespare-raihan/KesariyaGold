@@ -18,11 +18,8 @@ class ProcessReferralCommissions extends Command
     public function handle()
     {
         $this->info('Starting Daily Referral Commission Processing...');
-
-        // 1. Add `with('investment')` to eagerly load the relationships and prevent database strain
         ReferralCommission::with('investment')
             ->where('status', 'active')
-            // 2. NEW: Only fetch commissions if the receiving user is NOT blocked
             ->whereHas('user', function ($query) {
                 $query->where('is_blocked', false)
                 ->where(function ($q) {
@@ -35,50 +32,43 @@ class ProcessReferralCommissions extends Command
             DB::beginTransaction();
 
             try {
-                $today = today(); // Midnight of the current day
+                $today = today();
 
                 foreach ($commissions as $comm) {
-                    
-                    // --- 0. INVESTMENT STATUS CHECK (UPDATED) ---
                     if (!$comm->investment) {
-                        // 1. The investment was deleted entirely. Stop paying forever.
                         ReferralCommission::where('id', $comm->id)->update(['status' => 'completed']);
                         continue;
                     }
 
                     if ($comm->investment->status === 'stop') {
-                        // 2. The investment is temporarily paused. 
-                        // Skip today's payout, but DO NOT mark the commission as completed. 
-                        // The cron job will check it again tomorrow!
+                        continue;
+                    }
+
+                    if ($comm->investment->status === 'reject') {
                         continue;
                     }
 
                     if ($comm->investment->status === 'pending') {
-                        // 2. The investment is temporarily paused. 
-                        // Skip today's payout, but DO NOT mark the commission as completed. 
-                        // The cron job will check it again tomorrow!
                         continue;
                     }
 
                     if ($comm->investment->status !== 'active') {
-                        // 3. The investment is permanently dead (e.g., 'completed' or 'cancelled'). 
-                        // Stop paying forever.
                         ReferralCommission::where('id', $comm->id)->update(['status' => 'completed']);
                         continue;
                     }
 
-                    // --- 1. EXPIRATION CHECK ---
+                    // Expiration Check
                     if (now()->greaterThanOrEqualTo($comm->end_date) || $comm->paid_amount >= $comm->total_amount) {
                         ReferralCommission::where('id', $comm->id)->update(['status' => 'completed']);
                         continue; 
                     }
 
-                    // --- 2. DOUBLE-PAYMENT SAFEGUARD ---
+                    // Prevent Double Payment
                     if ($comm->last_paid_at && Carbon::parse($comm->last_paid_at)->isSameDay($today)) {
                         continue; 
                     }
 
-                    // --- 3. PRECISION PAYOUT CALCULATION ---
+                    // Payout Calculations
                     $remainingBalance = $comm->total_amount - $comm->paid_amount;
                     $payout = min($comm->daily_amount, $remainingBalance);
 
@@ -87,7 +77,6 @@ class ProcessReferralCommissions extends Command
                         continue;
                     }
 
-                    // --- 4. UPDATE THE COMMISSION RECORD ---
                     $newPaidAmount = $comm->paid_amount + $payout;
                     $isCompleted = ($newPaidAmount >= $comm->total_amount);
 
@@ -97,7 +86,6 @@ class ProcessReferralCommissions extends Command
                         'status'       => $isCompleted ? 'completed' : 'active',
                     ]);
 
-                    // --- 5. ADD TO USER'S WALLET ---
                     $wallet = CommissionWallet::firstOrCreate(
                         ['user_id' => $comm->user_id],
                         ['balance' => 0, 'locked_balance' => 0]
@@ -122,7 +110,6 @@ class ProcessReferralCommissions extends Command
 
             } catch (\Exception $e) {
                 DB::rollBack();
-                // Adding $e->getMessage() here makes debugging much easier if it fails!
                 $this->error("A chunk failed: " . $e->getMessage());
             }
         });

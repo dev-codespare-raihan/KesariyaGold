@@ -163,7 +163,7 @@
                         <div class="progress-bar bg-info" role="progressbar" style="width: {{ $progressPercentage }}%;"
                             aria-valuenow="{{ $progressPercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
-
+                    
                     <div class="row text-center mt-4">
                         <div class="col-4">
                             <div class="text-gray-500 mb-1">Total Duration</div>

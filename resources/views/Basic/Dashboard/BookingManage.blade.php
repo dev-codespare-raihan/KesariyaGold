@@ -127,6 +127,10 @@
                                     <td>
                                         @if($booking->status === 'active')
                                             <span class="badge bg-warning text-dark">Pending Upgrade</span>
+                                            @elseif($booking->status === 'pending')
+                                            <span class="badge bg-warning">Pending</span>
+                                             @elseif($booking->status === 'reject')
+                                            <span class="badge bg-danger">Rejected</span>
                                         @elseif($booking->status === 'upgraded')
                                             <span class="badge bg-success">Upgraded</span>
                                         @elseif($booking->status === 'expired')

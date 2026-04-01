@@ -71,11 +71,94 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="me-3">
-                            <div class="icon-shape icon-shape-primary rounded">
+                            <div class="icon-shape icon-shape-success rounded">
                                 <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
-                                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+                                    <path
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
+                                    </path>
+
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="h6 text-gray-400 mb-0">ROI Wallet (Lifetime)</h2>
+                            <h3 class="fw-extrabold mb-1">₹{{ number_format($roiWallet->locked_balance, 2) }}</h3>
+                            <div class="small text-muted">Auto-Withdrawal:
+                                {{ $roiWallet->next_payment_date ? \Carbon\Carbon::parse($roiWallet->next_payment_date)->format('d M') : 'N/A' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-4 mb-4 mb-xl-0">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <div class="icon-shape icon-shape-success rounded">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
+                                    </path>
+
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="h6 text-gray-400 mb-0">Commissions Wallet (Lifetime)</h2>
+                            <h3 class="fw-extrabold mb-1">₹{{ number_format($commissionWallet->locked_balance, 2) }}</h3>
+                            <div class="small text-muted">Auto-Withdrawal:
+                                {{ $commissionWallet->next_payment_date ? \Carbon\Carbon::parse($commissionWallet->next_payment_date)->format('d M') : 'N/A' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <div class="icon-shape icon-shape-success rounded">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
+                                    </path>
+
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="h6 text-gray-400 mb-0">Total Active Investments</h2>
+                            <h3 class="fw-extrabold mb-1">₹{{ number_format($totalInvestments, 2) }}</h3>
+                            <div class="small text-muted">Auto-Withdrawal:
+                                {{ $salaryWallet->next_payment_date ? \Carbon\Carbon::parse($salaryWallet->next_payment_date)->format('d M') : 'N/A' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12 col-sm-6 col-xl-4 mb-4 mb-xl-0">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <div class="icon-shape icon-shape-success   rounded">
+                                <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
+                                    </path>
                                 </svg>
                             </div>
                         </div>
@@ -100,13 +183,13 @@
                                 <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
-                                        d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z">
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
                                     </path>
                                 </svg>
                             </div>
                         </div>
                         <div>
-                            <h2 class="h6 text-gray-400 mb-0">Referral Commissions</h2>
+                            <h2 class="h6 text-gray-400 mb-0">Commissions Wallet</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($commissionWallet->balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
                                 {{ $commissionWallet->next_payment_date ? \Carbon\Carbon::parse($commissionWallet->next_payment_date)->format('d M') : 'N/A' }}
@@ -122,17 +205,17 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="me-3">
-                            <div class="icon-shape icon-shape-warning rounded">
+                            <div class="icon-shape icon-shape-success rounded">
                                 <svg class="icon" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
-                                        clip-rule="evenodd"></path>
+                                    <path
+                                        d="M1 4.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 2H3.25A2.25 2.25 0 0 0 1 4.25ZM1 7.25a3.733 3.733 0 0 1 2.25-.75h13.5c.844 0 1.623.279 2.25.75A2.25 2.25 0 0 0 16.75 5H3.25A2.25 2.25 0 0 0 1 7.25ZM7 8a1 1 0 0 1 1 1 2 2 0 1 0 4 0 1 1 0 0 1 1-1h3.75A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5A2.25 2.25 0 0 1 3.25 8H7Z">
+                                    </path>
                                 </svg>
                             </div>
                         </div>
                         <div>
-                            <h2 class="h6 text-gray-400 mb-0">Salary Wallet</h2>
+                            <h2 class="h6 text-gray-400 mb-0">Estimated Salary</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($salaryWallet->balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
                                 {{ $salaryWallet->next_payment_date ? \Carbon\Carbon::parse($salaryWallet->next_payment_date)->format('d M') : 'N/A' }}
@@ -238,6 +321,6 @@
                     </ul>
                 </div>
             </div>
-        </div>
+        </div> 
     </div>
 @endsection

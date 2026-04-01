@@ -13,10 +13,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
+        rel="stylesheet" />
     @yield('style')
     <style>
-        
         .momo-signature-regular {
             font-family: "Momo Signature", cursive;
             font-weight: 400;
@@ -123,8 +123,12 @@
                             <span class="sidebar-icon">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path clip-rule="evenodd" fill-rule="evenodd" d="M18 5.25a2.25 2.25 0 0 0-2.012-2.238A2.25 2.25 0 0 0 13.75 1h-1.5a2.25 2.25 0 0 0-2.238 2.012c-.875.092-1.6.686-1.884 1.488H11A2.5 2.5 0 0 1 13.5 7v7h2.25A2.25 2.25 0 0 0 18 11.75v-6.5ZM12.25 2.5a.75.75 0 0 0-.75.75v.25h3v-.25a.75.75 0 0 0-.75-.75h-1.5Z"></path>
-  <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H3Zm6.874 4.166a.75.75 0 1 0-1.248-.832l-2.493 3.739-.853-.853a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.154-.114l3-4.5Z"></path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M18 5.25a2.25 2.25 0 0 0-2.012-2.238A2.25 2.25 0 0 0 13.75 1h-1.5a2.25 2.25 0 0 0-2.238 2.012c-.875.092-1.6.686-1.884 1.488H11A2.5 2.5 0 0 1 13.5 7v7h2.25A2.25 2.25 0 0 0 18 11.75v-6.5ZM12.25 2.5a.75.75 0 0 0-.75.75v.25h3v-.25a.75.75 0 0 0-.75-.75h-1.5Z">
+                                    </path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M3 6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H3Zm6.874 4.166a.75.75 0 1 0-1.248-.832l-2.493 3.739-.853-.853a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.154-.114l3-4.5Z">
+                                    </path>
                                 </svg>
                             </span>
                             <span class="sidebar-text">Bookings</span>
@@ -140,17 +144,20 @@
                     </span>
                     <div class="multi-level collapse " role="list" id="submenu-bookings" aria-expanded="false">
                         <ul class="flex-column nav">
-                            <li class="nav-item {{ request()->routeIs('Admin.AdminDisplayPendingBookings') ? 'active' : '' }}">
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminDisplayPendingBookings') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminDisplayPendingBookings') }}">
                                     <span class="sidebar-text">Pending Bookings</span>
                                 </a>
                             </li>
-                            <li class="nav-item {{ request()->routeIs('Admin.AdminDisplayAllBookings') ? 'active' : '' }}">
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminDisplayAllBookings') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminDisplayAllBookings') }}">
                                     <span class="sidebar-text">All Bookings</span>
                                 </a>
                             </li>
-                            <li class="nav-item {{ request()->routeIs('Admin.AdminCreateNewBooking') ? 'active' : '' }}">
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminCreateNewBooking') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminCreateNewBooking') }}">
                                     <span class="sidebar-text">New Booking</span>
                                 </a>
@@ -158,6 +165,55 @@
                             <li class="nav-item {{ request()->routeIs('Admin.AdminBookingUpgrade') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminBookingUpgrade') }}">
                                     <span class="sidebar-text">Booking Upgrade</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link  collapsed  d-flex justify-content-between align-items-center"
+                        data-bs-toggle="collapse" data-bs-target="#submenu-investments">
+                        <span>
+                            <span class="sidebar-icon">
+                                <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M18 5.25a2.25 2.25 0 0 0-2.012-2.238A2.25 2.25 0 0 0 13.75 1h-1.5a2.25 2.25 0 0 0-2.238 2.012c-.875.092-1.6.686-1.884 1.488H11A2.5 2.5 0 0 1 13.5 7v7h2.25A2.25 2.25 0 0 0 18 11.75v-6.5ZM12.25 2.5a.75.75 0 0 0-.75.75v.25h3v-.25a.75.75 0 0 0-.75-.75h-1.5Z">
+                                    </path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M3 6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H3Zm6.874 4.166a.75.75 0 1 0-1.248-.832l-2.493 3.739-.853-.853a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.154-.114l3-4.5Z">
+                                    </path>
+                                </svg>
+                            </span>
+                            <span class="sidebar-text">Investments</span>
+                        </span>
+                        <span class="link-arrow">
+                            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                    </span>
+                    <div class="multi-level collapse " role="list" id="submenu-investments" aria-expanded="false">
+                        <ul class="flex-column nav">
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminPendingInvestments') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminPendingInvestments') }}">
+                                    <span class="sidebar-text">Pending Investments</span>
+                                </a>
+                            </li>
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminAllInvestments') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminAllInvestments') }}">
+                                    <span class="sidebar-text">All Investments</span>
+                                </a>
+                            </li>
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminNewInvestment') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminNewInvestment') }}">
+                                    <span class="sidebar-text">New Investment</span>
                                 </a>
                             </li>
                         </ul>
@@ -222,9 +278,6 @@
                                 </div>
                             </a>
                             <div class="dropdown-menu dashboard-dropdown dropdown-menu-end mt-2 py-1">
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <h5>{{ auth()->user()->referral_code }}</h5>
-                                </a>
                                 <a class="dropdown-item d-flex align-items-center" href="{{ route('SettingsManage') }}">
                                     <svg class="dropdown-icon text-gray-400 me-2" fill="currentColor"
                                         viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -262,8 +315,7 @@
 
                     <p class="mb-3 mb-md-0 text-center text-md-start">
                         ©<span class="current-year">{{ date('Y') }}</span> -
-                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">Developed by
-                            CodeSpare.in</a>
+                        <a class="text-primary fw-normal" href="https://codespare.in" target="_blank">Kesariya Gold.</a>
                     </p>
 
                     <span
