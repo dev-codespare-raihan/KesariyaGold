@@ -21,13 +21,21 @@
             .email-body { padding: 20px; }
             .email-wrapper { padding: 20px 10px; }
         }
+        .momo-signature-regular {
+            font-family: "Momo Signature", cursive;
+            font-weight: 400;
+            font-style: normal;
+        }
     </style>
 </head>
 <body>
     <div class="email-wrapper">
         <div class="email-container">
             <div class="email-header">
-                <img src="{{ asset('assets/img/logo.png') }}" alt="Kesariya Gold Logo">
+                <span class="sidebar-icon">
+                    <img src="{{ asset('app/assets/img/brand/dark.png') }}" height="60" width="60" alt="Kesariya Logo">
+                </span>
+                <h2 class="mt-1 ms-1 sidebar-text momo-signature-regular">Kesariya Gold</h2>
             </div>
 
             <div class="email-body">

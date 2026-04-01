@@ -33,7 +33,6 @@ class InvestmentObserver
             Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'active'));
         }
         if ($investment->status === 'pending') {
-            $this->triggerCommissionsAndSalaries($investment);
             Mail::to($investment->user->email)->send(new InvestmentNotificationMail($investment->user, $investment, 'pending'));
         }
     }

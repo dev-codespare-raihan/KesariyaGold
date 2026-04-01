@@ -103,11 +103,15 @@
                                     <td>{{ $investment->monthly_rate }}</td>
                                     <td>
                                         @if($investment->status === 'active')
-                                            <span class="text-warning">Active</span>
+                                            <span class="text-success">Active</span>
                                         @elseif($investment->status === 'pending')
-                                            <span class="text-danger">Pending</span>
+                                            <span class="text-warning">Pending</span>
+                                        @elseif($investment->status === 'completed')
+                                            <span class="text-info">Completed</span>
+                                        @elseif($investment->status === 'reject')
+                                            <span class="text-danger">Reject</span>
                                         @else
-                                            <span class="text-success">Completed</span>
+                                            <span class="text-danger">Stopped</span>
                                         @endif
                                     </td>
                                     <td>
