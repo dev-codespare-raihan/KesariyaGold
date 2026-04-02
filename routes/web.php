@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Admin\AdminInvestmentController;
+use App\Http\Controllers\Admin\AdminWithdrawal;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\ReferralOverviewController;
 use App\Http\Controllers\SalaryOverviewController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SingleInvesetmentOverviewController;
+use App\Http\Controllers\WithdrawalController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\CheckIfActive;
 
@@ -30,7 +32,7 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::get('BookingManage', [BookingController::class, 'BookingManage'])->name('BookingManage');
     Route::post('StoreBooking', [BookingController::class, 'StoreBooking'])->name('StoreBooking');
     Route::post('UpgradeBookingToInvestment', [BookingController::class, 'UpgradeBookingToInvestment'])->name('UpgradeBookingToInvestment');
-    Route::get('UpdateBooking/{id}', [BookingController::class, 'UpdateBooking'])->name('UpdateBooking');
+    // Route::get('UpdateBooking/{id}', [BookingController::class, 'UpdateBooking'])->name('UpdateBooking');
 
     Route::get('CreateInvestment', [InvestmentController::class, 'CreateInvestment'])->name('CreateInvestment');
     Route::post('StoreInvestment', [InvestmentController::class, 'StoreInvestment'])->name('StoreInvestment');
@@ -52,14 +54,12 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::put('ManagePassword', [SettingsController::class, 'ManagePassword'])->name('ManagePassword');
     Route::put('ManageAccount', [SettingsController::class, 'ManageAccount'])->name('ManageAccount');
 
-    Route::get('updateInvestmentStatus/{id}', [InvestmentController::class, 'updateInvestmentStatus'])->name('updateInvestmentStatus');
+    Route::get('ManageWithdrawal', [WithdrawalController::class, 'ManageWithdrawal'])->name('ManageWithdrawal');
+
+    // Route::get('updateInvestmentStatus/{id}', [InvestmentController::class, 'updateInvestmentStatus'])->name('updateInvestmentStatus');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Admin Routes
-|--------------------------------------------------------------------------
-*/
+// Admin Routes
 Route::prefix('admin')->name('Admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'display_admin_login_page'])->name('Login');
     Route::post('/login', [AdminAuthController::class, 'admin_login_process'])->name('LoginProcess');
@@ -87,5 +87,12 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('/{investment}/AdminPendingInvestmentReject', [AdminInvestmentController::class, 'AdminPendingInvestmentReject'])->name('AdminPendingInvestmentReject');
         Route::get('/AdminNewInvestment', [AdminInvestmentController::class, 'AdminNewInvestment'])->name('AdminNewInvestment');
         Route::post('/AdminNewInvestmentStore', [AdminInvestmentController::class, 'AdminNewInvestmentStore'])->name('AdminNewInvestmentStore');
+
+        Route::get('AdminWithdrawProcess', [AdminWithdrawal::class, 'AdminWithdrawProcess'])->name('AdminWithdrawProcess');
+        Route::post('AdminGenerateWithdraw', [AdminWithdrawal::class, 'massGenerate'])->name('AdminGenerateWithdraw');    
+        Route::post('AdminBulkApprove', [AdminWithdrawal::class, 'AdminBulkApprove'])->name('AdminBulkApprove');    
+        Route::post('AdminBulkReject', [AdminWithdrawal::class, 'AdminBulkReject'])->name('AdminBulkReject'); 
+        Route::get('AdminWithdrawalHistory', [AdminWithdrawal::class, 'AdminWithdrawalHistory'])->name('AdminWithdrawalHistory'); 
+        Route::get('AdminGenerateWithdrawalPDF', [AdminWithdrawal::class, 'exportPdf'])->name('AdminGenerateWithdrawalPDF');    
     });
 });
