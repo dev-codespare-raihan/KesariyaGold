@@ -47,8 +47,8 @@ class AppServiceProvider extends ServiceProvider
 
                     // FETCHING THE LATEST COMMIT ON THE MAIN BRANCH
                     $response = Http::withToken($token)
-                        ->withHeaders(['User-Agent' => 'Kesariya-App'])
-                        ->get("https://api.github.com/repos/{$owner}/{$repo}/commits/main");
+                        ->withHeaders(['User-Agent' => 'Kesariya-Gold'])
+                        ->get("https://api.github.com/repos/{$owner}/{$repo}/commits/raihan");
 
                     if ($response->successful()) {
                         // Grab the first 7 characters of the commit hash (e.g., 'a1b2c3d')
