@@ -27,12 +27,12 @@ jobs:
           script: |
             set -e
 
-            # 😭 Defining php version to 8.4, cause cPanel does not respect SSH
+            # Defining php version to 8.4, cause cPanel does not respect SSH
             php() {
               /opt/cpanel/ea-php84/root/usr/bin/php "$@"
             }
 
-            echo "😎 Fun begins here, updating the code..."
+            echo "Fun begins here, updating the code..."
             cd /home2/ztgdcznj/kesariyagold.in
             
             # --- THE FIX IS HERE ---
