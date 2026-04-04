@@ -33,7 +33,7 @@ jobs:
             }
 
             echo "😎 Fun begins here, updating the code..."
-            cd /home2/ztgdcznj/kg.codespare.in
+            cd /home2/ztgdcznj/kesariyagold.in
             
             # --- THE FIX IS HERE ---
             # Discard any local changes made directly on the cPanel server
