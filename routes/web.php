@@ -22,7 +22,7 @@ use App\Http\Middleware\CheckIfActive;
 
 Route::get('register', [AuthController::class, 'display_register_page'])->name('display_register_page');
 Route::post('register/store', [AuthController::class, 'store_user'])->name('store_user');
-Route::get('login', [AuthController::class, 'display_login_page'])->name('display_login_page');
+Route::get('', [AuthController::class, 'display_login_page'])->name('display_login_page');
 Route::post('login/process', [AuthController::class, 'login_process'])->name('login_process');
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
