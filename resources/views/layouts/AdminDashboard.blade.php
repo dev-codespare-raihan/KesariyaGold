@@ -279,11 +279,11 @@
                     </span>
                     <div class="multi-level collapse " role="list" id="submenu-legecy" aria-expanded="false">
                         <ul class="flex-column nav">
-                            <li class="nav-item ">
+                            {{-- <li class="nav-item ">
                                 <a class="nav-link" href="#">
                                     <span class="sidebar-text">Booking Creation</span>
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item {{ request()->routeIs('Admin.AdminLagacyInvestment') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminLagacyInvestment') }}">
                                     <span class="sidebar-text">Investment Creation</span>
