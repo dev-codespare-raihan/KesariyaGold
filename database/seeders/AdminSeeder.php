@@ -16,7 +16,7 @@ class AdminSeeder extends Seeder
     {
         Admin::create([
             'name' => 'Kesariya Admin',
-            'email' => 'admin@gmail.com', // Use your desired email
+            'email' => 'admin@kesariyagold.in', // Use your desired email
             'password' => Hash::make('123456!'), // Change this immediately!
         ]);
     }

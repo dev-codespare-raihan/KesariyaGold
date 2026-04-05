@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Admin\AdminInvestmentController;
+use App\Http\Controllers\Admin\AdminLegacyImport;
 use App\Http\Controllers\Admin\AdminWithdrawal;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
@@ -94,5 +95,8 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('AdminBulkReject', [AdminWithdrawal::class, 'AdminBulkReject'])->name('AdminBulkReject'); 
         Route::get('AdminWithdrawalHistory', [AdminWithdrawal::class, 'AdminWithdrawalHistory'])->name('AdminWithdrawalHistory'); 
         Route::get('AdminGenerateWithdrawalPDF', [AdminWithdrawal::class, 'exportPdf'])->name('AdminGenerateWithdrawalPDF');    
+
+        Route::get('AdminLagacyInvestment', [AdminLegacyImport::class, 'AdminLagacyInvestment'])->name('AdminLagacyInvestment');
+        Route::post('AdminLagacyInvestmentStore', [AdminLegacyImport::class, 'AdminLagacyInvestmentStore'])->name('AdminLagacyInvestmentStore');
     });
 });

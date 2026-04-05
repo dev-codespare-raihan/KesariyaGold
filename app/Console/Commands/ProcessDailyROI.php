@@ -23,7 +23,6 @@ class ProcessDailyROI extends Command
         ->update(['status' => 'completed']);
         
         Investment::where('status', 'active')
-        // 2. NEW: Only fetch commissions if the receiving user is NOT blocked
         ->whereHas('user', function ($query) {
             $query->where('is_blocked', false);
         })

@@ -204,14 +204,12 @@
                                     <span class="sidebar-text">Pending Investments</span>
                                 </a>
                             </li>
-                            <li
-                                class="nav-item {{ request()->routeIs('Admin.AdminAllInvestments') ? 'active' : '' }}">
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminAllInvestments') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminAllInvestments') }}">
                                     <span class="sidebar-text">All Investments</span>
                                 </a>
                             </li>
-                            <li
-                                class="nav-item {{ request()->routeIs('Admin.AdminNewInvestment') ? 'active' : '' }}">
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminNewInvestment') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminNewInvestment') }}">
                                     <span class="sidebar-text">New Investment</span>
                                 </a>
@@ -219,14 +217,16 @@
                         </ul>
                     </div>
                 </li>
-                 <li class="nav-item">
+                <li class="nav-item">
                     <span class="nav-link  collapsed  d-flex justify-content-between align-items-center"
                         data-bs-toggle="collapse" data-bs-target="#submenu-settlements">
                         <span>
                             <span class="sidebar-icon">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path clip-rule="evenodd" fill-rule="evenodd" d="M1 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4Zm12 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm13-1a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM1.75 14.5a.75.75 0 0 0 0 1.5c4.417 0 8.693.603 12.749 1.73 1.111.309 2.251-.512 2.251-1.696v-.784a.75.75 0 0 0-1.5 0v.784a.272.272 0 0 1-.35.25A49.043 49.043 0 0 0 1.75 14.5Z"></path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M1 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4Zm12 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm13-1a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM1.75 14.5a.75.75 0 0 0 0 1.5c4.417 0 8.693.603 12.749 1.73 1.111.309 2.251-.512 2.251-1.696v-.784a.75.75 0 0 0-1.5 0v.784a.272.272 0 0 1-.35.25A49.043 49.043 0 0 0 1.75 14.5Z">
+                                    </path>
                                 </svg>
                             </span>
                             <span class="sidebar-text">Settlements</span>
@@ -242,8 +242,7 @@
                     </span>
                     <div class="multi-level collapse " role="list" id="submenu-settlements" aria-expanded="false">
                         <ul class="flex-column nav">
-                            <li
-                                class="nav-item {{ request()->routeIs('Admin.AdminWithdrawProcess') ? 'active' : '' }}">
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminWithdrawProcess') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminWithdrawProcess') }}">
                                     <span class="sidebar-text">ROI & Commision</span>
                                 </a>
@@ -252,6 +251,42 @@
                                 class="nav-item {{ request()->routeIs('Admin.AdminWithdrawalHistory') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminWithdrawalHistory') }}">
                                     <span class="sidebar-text">Withdrawal History</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link  collapsed  d-flex justify-content-between align-items-center"
+                        data-bs-toggle="collapse" data-bs-target="#submenu-legecy">
+                        <span>
+                            <span class="sidebar-icon">
+                                <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path clip-rule="evenodd" fill-rule="evenodd" d="M8 1a.75.75 0 0 1 .75.75V6h-1.5V1.75A.75.75 0 0 1 8 1Zm-.75 5v3.296l-.943-1.048a.75.75 0 1 0-1.114 1.004l2.25 2.5a.75.75 0 0 0 1.114 0l2.25-2.5a.75.75 0 0 0-1.114-1.004L8.75 9.296V6h2A2.25 2.25 0 0 1 13 8.25v4.5A2.25 2.25 0 0 1 10.75 15h-5.5A2.25 2.25 0 0 1 3 12.75v-4.5A2.25 2.25 0 0 1 5.25 6h2ZM7 16.75v-.25h3.75a3.75 3.75 0 0 0 3.75-3.75V10h.25A2.25 2.25 0 0 1 17 12.25v4.5A2.25 2.25 0 0 1 14.75 19h-5.5A2.25 2.25 0 0 1 7 16.75Z"></path>
+                                </svg>
+                            </span>
+                            <span class="sidebar-text">Legacy Import </span>
+                        </span>
+                        <span class="link-arrow">
+                            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                    </span>
+                    <div class="multi-level collapse " role="list" id="submenu-legecy" aria-expanded="false">
+                        <ul class="flex-column nav">
+                            <li class="nav-item ">
+                                <a class="nav-link" href="#">
+                                    <span class="sidebar-text">Booking Creation</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    <span class="sidebar-text">Investment Creation</span>
                                 </a>
                             </li>
                         </ul>
