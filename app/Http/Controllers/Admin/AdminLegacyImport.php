@@ -9,8 +9,9 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Symfony\Component\Routing\Matcher\RedirectableUrlMatcher;
-
+use App\Models\UserNetwork;
+use App\Services\ReferralCommissionService;
+use App\Services\SalaryAchievementService;
 
 class AdminLegacyImport extends Controller
 {
@@ -83,6 +84,26 @@ class AdminLegacyImport extends Controller
                 ]);
 
             });
+
+            if ($status === 'active') {
+                // Resolve the services from Laravel's container
+                $salaryService = app(SalaryAchievementService::class);
+                $referralCommissionService = app(ReferralCommissionService::class);
+
+                // Distribute direct referral commission
+                $referralCommissionService->generateReferral($user, $investment);
+
+                // Traverse the network to update ranks/salaries
+                $uplines = UserNetwork::with('ancestor')
+                    ->where('descendant_id', $user->id)
+                    ->get();
+
+                foreach ($uplines as $upline) {
+                    if ($upline->ancestor && !$upline->ancestor->is_blocked) {
+                        $salaryService->checkRankUpgrades($upline->ancestor);
+                    }
+                }
+            }
 
             DB::commit();
             return redirect()->route('Admin.AdminLagacyInvestment')->with('notify', [
