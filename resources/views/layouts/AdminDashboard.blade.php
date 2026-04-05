@@ -284,8 +284,8 @@
                                     <span class="sidebar-text">Booking Creation</span>
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
+                            <li class="nav-item {{ request()->routeIs('Admin.AdminLagacyInvestment') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminLagacyInvestment') }}">
                                     <span class="sidebar-text">Investment Creation</span>
                                 </a>
                             </li>
