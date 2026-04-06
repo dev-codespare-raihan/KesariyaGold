@@ -70,7 +70,7 @@ class SalaryOverviewController extends Controller
             : 100;
 
         return view('Basic.Dashboard.SalaryOverview', compact(
-            'currentRank', 'nextRank', 
+            'currentRank', 'nextRank',
             'powerLegVolume', 'weakerLegsVolume', 
             'maxPowerAllowed', 'maxWeakerRequired',
             'validPowerLeg', 'validWeakerLegs',

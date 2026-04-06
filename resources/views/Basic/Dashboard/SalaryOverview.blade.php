@@ -22,6 +22,7 @@
                     {{ $currentRank ? \Illuminate\Support\Number::currency($currentRank->monthly_income, 'INR') : '₹0.00' }} / mo
                 </h3>
                 <p class="small text-gray-400 mt-2">Paid for 12 months</p>
+                <p>Next Salary Settlement Date - {{ auth()->user()->activeSalary ? \Carbon\Carbon::parse(auth()->user()->activeSalary->next_payout_date)->format('d M, Y') : 'Not Qualified Yet' }}</p>
             </div>
         </div>
     </div>

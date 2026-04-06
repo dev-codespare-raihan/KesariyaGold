@@ -266,7 +266,10 @@
                                     <h4 class="h5 mb-0 fw-bold">{{ $user->salaries->salaryRank->name }}</h4>
                                     <span
                                         class="small text-success">₹{{ number_format($user->salaries->salaryRank->monthly_income, 0) }}
-                                        / Month Unlocked!</span>
+                                        / Month Unlocked!</span><br>
+                                    <span class="small text-info">
+                                        Upcoming Salary - {{ auth()->user()->activeSalary ? \Carbon\Carbon::parse(auth()->user()->activeSalary->next_payout_date)->format('d M, Y') : 'Not Qualified Yet' }}
+                                    </span>
                                 </div>
                             </div>
                         @else

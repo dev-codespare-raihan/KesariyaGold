@@ -137,6 +137,11 @@ class User extends Authenticatable
         return $this->hasOne(UserSalary::class);
     }
 
+    public function activeSalary()
+    {
+        return $this->hasOne(UserSalary::class)->where('status', 'active');
+    }
+
     public function bookings(){
         return $this->hasOne(Booking::class);
     }
