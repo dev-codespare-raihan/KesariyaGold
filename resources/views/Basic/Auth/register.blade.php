@@ -176,7 +176,66 @@
             </div>
         </section>
     </main>
+@if(session('user'))
+    @php 
+        $user = (object) session('user');
+    @endphp
 
+    <div class="modal fade" id="welcomeModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius: 1rem;">
+                
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center px-4 pt-0 pb-4">
+                    <div class="text-center mb-4">
+                                <span class="sidebar-icon">
+                                    <img src="{{ asset('app/assets/img/brand/dark.png') }}" height="60" width="60   "
+                                        alt="Volt Logo">
+                                </span>
+                                <h3 class="mt-1 ms-1 sidebar-text momo-signature-regular">Kesariya Gold</h3>
+                    </div>
+                    <h3 class="text-info fw-bolder mb-2">Registration Successful!</h3>
+                    <p class="text-muted mb-4 px-2">Welcome to the Kesariya Gold family. Your journey towards financial growth and prosperity begins today.</p>
+                    
+                    <div class="bg-light p-4 rounded-3 mb-4 text-start border shadow-sm">
+                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                            <span class="text-muted fw-semibold">Account Name:</span>
+                            <span class="fw-bold text-dark">{{ $user->name }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="text-muted fw-semibold">Mobile Number:</span>
+                            <span class="fw-bold text-dark">+91 {{ $user->mobile }}</span>
+                        </div>
+                        <div class="text-center">
+                            <label class="fw-bold text-uppercase text-muted small mb-2 tracking-wide">Your Kesariya ID</label>
+                            <input type="text" class="form-control text-center fw-bolder text-success bg-white shadow-none" value="{{ $user->referral_code }}" readonly style="font-size: 1.5rem; letter-spacing: 2px; border: 2px dashed #198754;">
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning py-2 small fw-semibold d-flex align-items-center justify-content-center gap-2 mb-4 border-0" style="background-color: #fff3cd; color: #856404;">
+                        <svg class="icon icon-xs" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Please screenshot or write down your Referral Code!
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ route('display_login_page') }}" class="btn btn-success fw-bold py-2 shadow-sm text-uppercase">Login Now</a>
+                        <button type="button" class="btn btn-outline-dark text-muted fw-semibold" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var welcomeModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+            welcomeModal.show();
+        });
+    </script>
+@endif
     {{-- Notification code --}}
     <script>
         document.addEventListener('DOMContentLoaded', function () {

@@ -72,8 +72,10 @@ class AuthController extends Controller
                     'message' => 'Mail Error: ' . $th->getMessage()
                 ]);
             }
-
-            return redirect()->route('display_register_page')->with('notify', ['type' => 'success', 'message' => 'User Registered !']);
+            return redirect()->route('display_register_page')->with([
+                'notify' => ['type' => 'success', 'message' => 'User Registered !'],
+                'user' => $user
+            ]);
         } catch (\Throwable $th) {
             return redirect()->route('display_register_page')->with('notify', ['type' => 'error', 'message' => 'Server Error !']);
         }
