@@ -49,6 +49,7 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
 
     Route::get('ReferralOverview', [ReferralOverviewController::class, 'ReferralOverview'])->name('ReferralOverview');
     Route::get('SalaryOverview', [SalaryOverviewController::class, 'SalaryOverview'])->name('SalaryOverview');
+    Route::get('SalaryContracts', [SalaryOverviewController::class, 'SalaryContracts'])->name('SalaryContracts');
 
     Route::get('SettingsManage', [SettingsController::class, 'SettingsManage'])->name('SettingsManage');
     Route::put('ManageProfile', [SettingsController::class, 'ManageProfile'])->name('ManageProfile');

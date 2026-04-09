@@ -255,6 +255,11 @@
                                     <span class="sidebar-text">Salary Overview</span>
                                 </a>
                             </li>
+                            <li class="nav-item {{ request()->routeIs('SalaryContracts') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('SalaryContracts') }}">
+                                    <span class="sidebar-text">Salary Contracts</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -271,7 +276,7 @@
 
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Sattlements</span>
+                            <span class="sidebar-text">Settlements</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"

@@ -37,4 +37,12 @@ class UserSalary extends Model
     {
         return $this->belongsTo(SalaryRank::class);
     }
+
+    /**
+     * Get the transactions associated with this specific salary contract.
+     */
+    public function salaryTransactions()
+    {
+        return $this->hasMany(SalaryTransaction::class)->orderBy('created_at', 'desc');
+    }
 }

@@ -77,4 +77,18 @@ class SalaryOverviewController extends Controller
             'totalValidVolume', 'targetVolume', 'progressPercentage'
         ));
     }
+
+    /**
+     * Display the user's salary history and transaction ledger.
+     */
+    public function SalaryContracts()
+    {
+        // Eager load the rank details and the transaction history
+        $salaries = UserSalary::with(['salaryRank', 'salaryTransactions'])
+            ->where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc') // Show the newest (active) at the top
+            ->get();
+
+        return view('Basic.Dashboard.SalaryContracts', compact('salaries'));
+    }
 }

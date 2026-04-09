@@ -85,7 +85,7 @@
                             <h2 class="h6 text-gray-400 mb-0">ROI Wallet (Lifetime)</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($roiWallet->locked_balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $roiWallet->next_payment_date ? \Carbon\Carbon::parse($roiWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -112,7 +112,7 @@
                             <h2 class="h6 text-gray-400 mb-0">Commissions Wallet (Lifetime)</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($commissionWallet->locked_balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $commissionWallet->next_payment_date ? \Carbon\Carbon::parse($commissionWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -139,7 +139,7 @@
                             <h2 class="h6 text-gray-400 mb-0">Total Active Investments</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($totalInvestments, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $salaryWallet->next_payment_date ? \Carbon\Carbon::parse($salaryWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -166,7 +166,7 @@
                             <h2 class="h6 text-gray-400 mb-0">ROI Wallet</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($roiWallet->balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $roiWallet->next_payment_date ? \Carbon\Carbon::parse($roiWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -192,7 +192,7 @@
                             <h2 class="h6 text-gray-400 mb-0">Commissions Wallet</h2>
                             <h3 class="fw-extrabold mb-1">₹{{ number_format($commissionWallet->balance, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $commissionWallet->next_payment_date ? \Carbon\Carbon::parse($commissionWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -215,10 +215,10 @@
                             </div>
                         </div>
                         <div>
-                            <h2 class="h6 text-gray-400 mb-0">Estimated Salary</h2>
-                            <h3 class="fw-extrabold mb-1">₹{{ number_format($salaryWallet->balance, 2) }}</h3>
+                            <h2 class="h6 text-gray-400 mb-0">Salary Achhived (Lifetime)</h2>
+                            <h3 class="fw-extrabold mb-1">₹{{ number_format($salaryWallet->total_earned, 2) }}</h3>
                             <div class="small text-muted">Auto-Withdrawal:
-                                {{ $salaryWallet->next_payment_date ? \Carbon\Carbon::parse($salaryWallet->next_payment_date)->format('d M') : 'N/A' }}
+                                N/A
                             </div>
                         </div>
                     </div>
@@ -252,7 +252,7 @@
                     <div class="bg-gray-50 p-3 rounded border">
                         <h3 class="h6 mb-2">Current Leadership Rank</h3>
 
-                        @if($user->salaries && $user->salaries->status === 'active')
+                        @if($user->activeSalary)
                             <div class="d-flex align-items-center">
                                 <div class="icon-shape icon-shape-success rounded-circle me-3">
                                     <svg class="icon icon-xs" fill="currentColor" viewBox="0 0 20 20"
@@ -263,12 +263,12 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <h4 class="h5 mb-0 fw-bold">{{ $user->salaries->salaryRank->name }}</h4>
-                                    <span
-                                        class="small text-success">₹{{ number_format($user->salaries->salaryRank->monthly_income, 0) }}
-                                        / Month Unlocked!</span><br>
+                                    <h4 class="h5 mb-0 fw-bold">{{ $user->activeSalary->salaryRank->name }}</h4>
+                                    <span class="small text-success">
+                                        ₹{{ number_format($user->activeSalary->salaryRank->monthly_income, 0) }} / Month Unlocked!
+                                    </span><br>
                                     <span class="small text-info">
-                                        Upcoming Salary - {{ auth()->user()->activeSalary ? \Carbon\Carbon::parse(auth()->user()->activeSalary->next_payout_date)->format('d M, Y') : 'Not Qualified Yet' }}
+                                        Upcoming Salary - {{ \Carbon\Carbon::parse($user->activeSalary->next_payout_date)->format('d M, Y') }}
                                     </span>
                                 </div>
                             </div>

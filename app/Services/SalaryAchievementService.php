@@ -63,6 +63,36 @@ class SalaryAchievementService
     }
 
     // THE FIX: Removed strict type-hinting for $newRank to prevent the PHP0406 error
+    // private function awardRank(User $user, $newRank)
+    // {
+    //     $currentHighest = UserSalary::where('user_id', $user->id)
+    //         ->whereIn('status', ['active', 'completed'])
+    //         ->join('salary_ranks', 'user_salaries.salary_rank_id', '=', 'salary_ranks.id')
+    //         ->max('salary_ranks.target_volume');
+
+    //     // Check if they already have this rank or higher
+    //     if ($currentHighest >= $newRank->target_volume) {
+    //         return false; 
+    //     }
+
+    //     Log::info("Upgrading User {$user->id} to Rank: {$newRank->name}");
+
+    //     // Upgrade them!
+    //     UserSalary::where('user_id', $user->id)
+    //         ->where('status', 'active')
+    //         ->update(['status' => 'upgraded']);
+
+    //     UserSalary::create([
+    //         'user_id' => $user->id,
+    //         'salary_rank_id' => $newRank->id, // Safe to access ID whether it's an object or model
+    //         'months_paid' => 0,
+    //         'next_payout_date' => today()->addMonth(),
+    //         'status' => 'active'
+    //     ]);
+
+    //     return true;
+    // }
+
     private function awardRank(User $user, $newRank)
     {
         $currentHighest = UserSalary::where('user_id', $user->id)
@@ -77,16 +107,28 @@ class SalaryAchievementService
 
         Log::info("Upgrading User {$user->id} to Rank: {$newRank->name}");
 
-        // Upgrade them!
-        UserSalary::where('user_id', $user->id)
+        // 1. MUST do this BEFORE the update: Fetch the currently active salary
+        $activeSalary = UserSalary::where('user_id', $user->id)
             ->where('status', 'active')
-            ->update(['status' => 'upgraded']);
+            ->first();
 
+        // 2. Determine the carry-over date
+        // If they have an active salary, grab its date. Otherwise, default to next month.
+        $nextPayoutDate = $activeSalary && $activeSalary->next_payout_date 
+            ? $activeSalary->next_payout_date 
+            : today()->addMonth();
+
+        // 3. Retire the old salary rank
+        if ($activeSalary) {
+            $activeSalary->update(['status' => 'upgraded']);
+        }
+
+        // 4. Issue the new salary rank with the preserved date
         UserSalary::create([
             'user_id' => $user->id,
-            'salary_rank_id' => $newRank->id, // Safe to access ID whether it's an object or model
+            'salary_rank_id' => $newRank->id, 
             'months_paid' => 0,
-            'next_payout_date' => today()->addMonth(),
+            'next_payout_date' => $nextPayoutDate,
             'status' => 'active'
         ]);
 
