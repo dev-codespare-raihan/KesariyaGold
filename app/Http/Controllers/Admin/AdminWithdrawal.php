@@ -10,22 +10,23 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminWithdrawal extends Controller
 {
     public function AdminWithdrawProcess(Request $request)
     {
         $query = Withdrawal::with('user')->where('status', 'pending')
-        ->whereHas('user', function ($query){
-            $query->where('is_blocked', false);
-        });
+            ->whereHas('user', function ($query) {
+                $query->where('is_blocked', false);
+            });
 
         if ($request->filled('search')) {
             $search = $request->search;
             $query->whereHas('user', function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('referral_code', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('referral_code', 'like', "%{$search}%");
             });
         }
         if ($request->filled('start_date')) {
@@ -34,90 +35,194 @@ class AdminWithdrawal extends Controller
         if ($request->filled('end_date')) {
             $query->whereDate('created_at', '<=', $request->end_date);
         }
-        $withdrawals = $query->oldest()->paginate(20);
-        $withdrawals->appends($request->all()); 
+        $withdrawals = $query->oldest()->paginate(50);
+        $withdrawals->appends($request->all());
         $alreadyRunToday = Withdrawal::whereDate('created_at', now()->toDateString())->exists();
         return view('Admin.AdminDashboard.AdminWithdrawProcess', compact('withdrawals', 'alreadyRunToday'));
     }
 
-    public function massGenerate(Request $request){
-            // 1. Database-backed Daily Lock check
-            if (Withdrawal::whereDate('created_at', now()->toDateString())->exists()) {
-                return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'error', 'message' => 'Mass withdrawals have already been generated today.']);
-            }
+    public function massGenerate(Request $request)
+    {
+        // 1. Database-backed Daily Lock check
+        if (Withdrawal::whereDate('created_at', now()->toDateString())->exists()) {
+            return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'error', 'message' => 'Mass withdrawals have already been generated today.']);
+        }
 
-            // 2. Fetch and process users in chunks directly
-            $query = User::with(['investment_wallet', 'commissionWallet'])
-                ->where('is_blocked', false)
-                ->whereHas('investment_wallet', function ($q) { $q->where('balance', '>', 0); })
-                ->orWhereHas('commissionWallet', function ($q) { $q->where('balance', '>', 0); });
+        // 2. Fetch and process users in chunks directly
+        $query = User::with(['investment_wallet', 'commissionWallet'])
+            ->where('is_blocked', false)
+            ->whereHas('investment_wallet', function ($q) {
+                $q->where('balance', '>', 0); })
+            ->orWhereHas('commissionWallet', function ($q) {
+                $q->where('balance', '>', 0); });
 
-            $query->chunkById(500, function ($users) {
-                $withdrawalsData = [];
-                $investmentWalletIds = [];
-                $commissionWalletIds = [];
-                $emailsToSend = [];
-                $now = now();
+        $query->chunkById(500, function ($users) {
+            $withdrawalsData = [];
+            $investmentWalletIds = [];
+            $commissionWalletIds = [];
+            $emailsToSend = [];
+            $now = now();
 
-                foreach ($users as $user) {
-                    $invBal = $user->investment_wallet ? $user->investment_wallet->balance : 0;
-                    $comBal = $user->commissionWallet ? $user->commissionWallet->balance : 0;
-                    $totalGross = $invBal + $comBal;
+            foreach ($users as $user) {
+                $invBal = $user->investment_wallet ? $user->investment_wallet->balance : 0;
+                $comBal = $user->commissionWallet ? $user->commissionWallet->balance : 0;
+                $totalGross = $invBal + $comBal;
 
-                    if ($totalGross > 0) {
-                        $fee = round($totalGross * 0.10, 2);
+                if ($totalGross > 0) {
+                    $fee = round($totalGross * 0.10, 2);
 
-                        $withdrawalsData[] = [
-                            'user_id'           => $user->id,
-                            'investment_amount' => $invBal,
-                            'commission_amount' => $comBal,
-                            'gross_amount'      => $totalGross,
-                            'admin_fee'         => $fee,
-                            'net_payable'       => $totalGross - $fee,
-                            'status'            => 'pending',
-                            'created_at'        => $now,
-                            'updated_at'        => $now,
-                        ];
+                    $withdrawalsData[] = [
+                        'user_id' => $user->id,
+                        'investment_amount' => $invBal,
+                        'commission_amount' => $comBal,
+                        'gross_amount' => $totalGross,
+                        'admin_fee' => $fee,
+                        'net_payable' => $totalGross - $fee,
+                        'status' => 'pending',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
 
-                        if ($invBal > 0) $investmentWalletIds[] = $user->investment_wallet->id;
-                        if ($comBal > 0) $commissionWalletIds[] = $user->commissionWallet->id;
+                    if ($invBal > 0)
+                        $investmentWalletIds[] = $user->investment_wallet->id;
+                    if ($comBal > 0)
+                        $commissionWalletIds[] = $user->commissionWallet->id;
 
-                        $emailsToSend[] = [
+                    $emailsToSend[] = [
                         'user' => $user,
                         'gross' => $totalGross,
                         'fee' => $fee,
-                        'net' => $totalGross-$fee
+                        'net' => $totalGross - $fee
                     ];
-                    }
                 }
+            }
 
-                // 3. Execute the bulk database transactions instantly
-                DB::transaction(function () use ($withdrawalsData, $investmentWalletIds, $commissionWalletIds) {
-                    if (!empty($withdrawalsData)) Withdrawal::insert($withdrawalsData);
-                    if (!empty($investmentWalletIds)) DB::table('investment_wallets')->whereIn('id', $investmentWalletIds)->update(['balance' => 0]);
-                    if (!empty($commissionWalletIds)) DB::table('commission_wallets')->whereIn('id', $commissionWalletIds)->update(['balance' => 0]);
-                });
-
-                try {
-                    foreach ($emailsToSend as $mailData) {
-                    Mail::to($mailData['user']->email)
-                        ->queue(new WithdrawalNotificationMail(
-                            $mailData['user'], $mailData['gross'], $mailData['fee'], $mailData['net'], 'pending'
-                        ));
-                }
-                } catch (\Throwable $th) {
-                    return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'warning', 'message' => 'All accounts settled and payouts generated successfully! But Mail Not Sent']);
-                }
+            // 3. Execute the bulk database transactions instantly
+            DB::transaction(function () use ($withdrawalsData, $investmentWalletIds, $commissionWalletIds) {
+                if (!empty($withdrawalsData))
+                    Withdrawal::insert($withdrawalsData);
+                if (!empty($investmentWalletIds))
+                    DB::table('investment_wallets')->whereIn('id', $investmentWalletIds)->update(['balance' => 0]);
+                if (!empty($commissionWalletIds))
+                    DB::table('commission_wallets')->whereIn('id', $commissionWalletIds)->update(['balance' => 0]);
             });
 
-            return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'success', 'message' => 'All accounts settled and payouts generated successfully!']);
+            try {
+                foreach ($emailsToSend as $mailData) {
+                    Mail::to($mailData['user']->email)
+                        ->queue(new WithdrawalNotificationMail(
+                            $mailData['user'],
+                            $mailData['gross'],
+                            $mailData['fee'],
+                            $mailData['net'],
+                            'pending'
+                        ));
+                }
+            } catch (\Throwable $th) {
+                return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'warning', 'message' => 'All accounts settled and payouts generated successfully! But Mail Not Sent']);
+            }
+        });
+
+        return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'success', 'message' => 'All accounts settled and payouts generated successfully!']);
+    }
+
+    public function exportCsv(Request $request)
+    {
+        $response = new StreamedResponse(function () {
+            $handle = fopen('php://output', 'w');
+
+            // 1. Map the CSV Headers directly to your HTML Table structure
+            // We split "Bank Details" and "User Info" into distinct columns for Excel sorting compatibility.
+            fputcsv($handle, [
+                '#', 
+                'User Name', 
+                'User ID (Ref Code)', 
+                'Bank Name', 
+                'Account Number', 
+                'IFSC Code', 
+                'ROI Wallet Amount', 
+                'Commission Wallet Amount', 
+                'Gross Total', 
+                'Fee (10%)', 
+                'Net Payable', 
+                'Status'
+            ]);
+
+            // Initialize counters for the footer row
+            $index = 1;
+            $totalGross = 0;
+            $totalFee = 0;
+            $totalNet = 0;
+
+            // 2. Memory-Safe Chunking to prevent 500 Server Errors on 1000+ records
+            Withdrawal::with(['user', 'user.account'])
+                ->whereHas('user', function ($q) {
+                    $q->where('is_blocked', false);
+                })
+                ->where('status', 'pending')
+                ->oldest()
+                ->chunk(500, function ($withdrawals) use ($handle, &$index, &$totalGross, &$totalFee, &$totalNet) {
+                    foreach ($withdrawals as $w) {
+                        
+                        // Safely extract relationships just like your Blade file
+                        $userName = $w->user->name ?? 'Deleted';
+                        $userId = $w->user->referral_code ?? 'N/A';
+                        
+                        $bankName = $w->user->account->bank_name ?? 'N/A';
+                        $accNum = $w->user->account->account_number ?? 'N/A';
+                        $ifsc = $w->user->account->ifsc_code ?? 'N/A';
+
+                        // 3. Write the row data. 
+                        // Note: Using number_format with empty thousands separator ('') so Excel can still run math formulas on the cells.
+                        fputcsv($handle, [
+                            $index++,
+                            $userName,
+                            $userId,
+                            $bankName,
+                            $accNum,
+                            $ifsc,
+                            number_format($w->investment_amount, 2, '.', ''),
+                            number_format($w->commission_amount, 2, '.', ''),
+                            number_format($w->gross_amount, 2, '.', ''),
+                            '-' . number_format($w->admin_fee, 2, '.', ''),
+                            number_format($w->net_payable, 2, '.', ''),
+                            'Pending'
+                        ]);
+
+                        // Accumulate the totals for the footer
+                        $totalGross += $w->gross_amount;
+                        $totalFee += $w->admin_fee;
+                        $totalNet += $w->net_payable;
+                    }
+                });
+
+            // 4. Create the HTML Table Footer (Grand Totals)
+            fputcsv($handle, []); // Adds a blank spacer row for readability
+            fputcsv($handle, [
+                '', '', '', '', '', '', '', 
+                'GRAND TOTALS:', 
+                number_format($totalGross, 2, '.', ''), 
+                '-' . number_format($totalFee, 2, '.', ''), 
+                number_format($totalNet, 2, '.', ''), 
+                ''
+            ]);
+
+            fclose($handle);
+        });
+
+        // 5. Force the browser to download it as a spreadsheet
+        $fileName = 'Master_Withdrawal_Report_' . now()->format('Y-m-d') . '.csv';
+        $response->headers->set('Content-Type', 'text/csv');
+        $response->headers->set('Content-Disposition', 'attachment; filename="' . $fileName . '"');
+
+        return $response;
     }
 
     public function exportPdf(Request $request)
     {
         // 1. Fetch pending withdrawals and eager-load the user's bank details
         $withdrawals = Withdrawal::with(['user', 'user.account'])
-            ->whereHas('user', function($q){
+            ->whereHas('user', function ($q) {
                 $q->where('is_blocked', false);
             })
             ->where('status', 'pending')
@@ -131,10 +236,10 @@ class AdminWithdrawal extends Controller
 
         // 3. Load the view in LANDSCAPE mode so all columns fit perfectly
         $pdf = Pdf::loadView(
-            'Admin.AdminDashboard.PDF.AdminWithdrawlReport', 
+            'Admin.AdminDashboard.PDF.AdminWithdrawlReport',
             compact('withdrawals', 'totalGross', 'totalFee', 'totalNet')
         )->setPaper('a4', 'landscape');
-        
+
         // 4. Download
         return $pdf->download('Master_Withdrawal_Report_' . now()->format('Y-m-d') . '.pdf');
     }
@@ -143,17 +248,26 @@ class AdminWithdrawal extends Controller
     {
         // 1. Strict Validation: Must be an array of valid IDs
         $request->validate([
-            'withdrawal_ids'   => 'required|array',
+            'withdrawal_ids' => 'required|array',
             'withdrawal_ids.*' => 'integer|exists:withdrawals,id'
         ]);
 
         try {
-            $withdrawals = Withdrawal::with('user')
-                ->whereIn('id', $request->withdrawal_ids)
+            // 1. Temporarily boost memory and timeout for DOMPDF
+            ini_set('max_execution_time', 300); // 5 minutes
+            ini_set('memory_limit', '512M');    // 512 Megabytes
+
+            // 2. Fetch pending withdrawals and eager-load the user's bank details
+            $withdrawals = Withdrawal::with(['user', 'user.account'])
+                ->whereHas('user', function ($q) {
+                    $q->where('is_blocked', false);
+                })
                 ->where('status', 'pending')
+                ->oldest()
                 ->get();
 
-            if ($withdrawals->isEmpty()) return redirect()->route('Admin.AdminWithdrawProcess');
+            if ($withdrawals->isEmpty())
+                return redirect()->route('Admin.AdminWithdrawProcess');
 
             DB::transaction(function () use ($withdrawals) {
                 Withdrawal::whereIn('id', $withdrawals->pluck('id'))->update(['status' => 'approved', 'updated_at' => now()]);
@@ -169,19 +283,19 @@ class AdminWithdrawal extends Controller
                 }
             } catch (\Throwable $th) {
                 return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'success', 
-                'message' => count($request->withdrawal_ids) . ' payouts approved successfully. But mail not sent !'
-            ]);
+                    'type' => 'success',
+                    'message' => count($request->withdrawal_ids) . ' payouts approved successfully. But mail not sent !'
+                ]);
             }
 
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'success', 
+                'type' => 'success',
                 'message' => count($request->withdrawal_ids) . ' payouts approved successfully.'
             ]);
 
         } catch (\Exception $e) {
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'error', 
+                'type' => 'error',
                 'message' => 'An error occurred during approval. Please check system logs.'
             ]);
         }
@@ -190,13 +304,13 @@ class AdminWithdrawal extends Controller
     public function AdminBulkReject(Request $request)
     {
         $request->validate([
-            'withdrawal_ids'   => 'required|array',
+            'withdrawal_ids' => 'required|array',
             'withdrawal_ids.*' => 'integer'
         ]);
 
         try {
             DB::transaction(function () use ($request) {
-                
+
                 // 1. Fetch the exact models with locking
                 $withdrawals = Withdrawal::with('user')
                     ->whereIn('id', $request->withdrawal_ids)
@@ -205,7 +319,7 @@ class AdminWithdrawal extends Controller
                     ->get();
 
                 if ($withdrawals->isEmpty()) {
-                    return; 
+                    return;
                 }
 
                 Withdrawal::whereIn('id', $withdrawals->pluck('id'))
@@ -216,15 +330,15 @@ class AdminWithdrawal extends Controller
 
                 // 3. Loop only to safely process the wallet refunds
                 foreach ($withdrawals as $withdrawal) {
-                    
+
                     // Failsafe check: Ensure the user and their wallets actually exist
                     if ($withdrawal->user) {
-                        
+
                         // Refund ROI Wallet
                         if ($withdrawal->investment_amount > 0 && $withdrawal->user->investment_wallet) {
                             $withdrawal->user->investment_wallet()->increment('balance', $withdrawal->investment_amount);
                         }
-                        
+
                         // Refund Commission Wallet
                         if ($withdrawal->commission_amount > 0 && $withdrawal->user->commissionWallet) {
                             $withdrawal->user->commissionWallet()->increment('balance', $withdrawal->commission_amount);
@@ -243,26 +357,27 @@ class AdminWithdrawal extends Controller
                     }
                 } catch (\Throwable $th) {
                     return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                        'type' => 'warning', 
+                        'type' => 'warning',
                         'message' => 'Selected payouts rejected and fully refunded. But mail not sent'
                     ]);
                 }
             });
 
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'success', 
+                'type' => 'success',
                 'message' => 'Selected payouts rejected and fully refunded.'
             ]);
 
         } catch (\Exception $e) {
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'error', 
-                'message' => 'Error during refund: ' . $e->getMessage() 
+                'type' => 'error',
+                'message' => 'Error during refund: ' . $e->getMessage()
             ]);
         }
     }
 
-    public function AdminWithdrawalHistory(Request $request){
+    public function AdminWithdrawalHistory(Request $request)
+    {
         // 1. Base Query: Eager load bank details and restrict to requested statuses
         $query = Withdrawal::with(['user.account'])
             ->whereIn('status', ['approved', 'reject']);
@@ -277,8 +392,8 @@ class AdminWithdrawal extends Controller
             $search = $request->search;
             $query->whereHas('user', function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('referral_code', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('referral_code', 'like', "%{$search}%");
             });
         }
 

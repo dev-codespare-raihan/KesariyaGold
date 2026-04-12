@@ -15,6 +15,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
         rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     @yield('style')
     <style>
         .momo-signature-regular {
@@ -51,6 +52,63 @@
         .volt-pagination .page-link:hover {
             background-color: #f8f9fa;
             color: #1F2937;
+        }
+
+
+
+        /* Premium Solid Gold Button */
+        .btn-premium-gold {
+            background-color: #D28C00;
+            color: #2A1600 !important;
+            /* Deep espresso text */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(210, 140, 0, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium-gold:hover,
+        .btn-premium-gold:focus {
+            background-color: #BF7E00;
+            /* Slightly deeper on hover */
+            color: #1A0D00 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(210, 140, 0, 0.55);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-premium-gold:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(210, 140, 0, 0.3);
+        }
+
+        /* Optional: Adds the same metallic shine sweep on hover to the button */
+        .btn-premium-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-20deg);
+            transition: all 0.5s;
+        }
+
+        .btn-premium-gold:hover::after {
+            animation: btn-shine 1.5s ease-out;
+        }
+
+        @keyframes btn-shine {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
         }
     </style>
 </head>
@@ -253,6 +311,18 @@
                                     <span class="sidebar-text">Withdrawal History</span>
                                 </a>
                             </li>
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminSalarySettlement') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminSalarySettlement') }}">
+                                    <span class="sidebar-text">Salary Ledger</span>
+                                </a>
+                            </li>
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminSalarySettlementHistory') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('Admin.AdminSalarySettlementHistory') }}">
+                                    <span class="sidebar-text">Salary History</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -263,7 +333,9 @@
                             <span class="sidebar-icon">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path clip-rule="evenodd" fill-rule="evenodd" d="M8 1a.75.75 0 0 1 .75.75V6h-1.5V1.75A.75.75 0 0 1 8 1Zm-.75 5v3.296l-.943-1.048a.75.75 0 1 0-1.114 1.004l2.25 2.5a.75.75 0 0 0 1.114 0l2.25-2.5a.75.75 0 0 0-1.114-1.004L8.75 9.296V6h2A2.25 2.25 0 0 1 13 8.25v4.5A2.25 2.25 0 0 1 10.75 15h-5.5A2.25 2.25 0 0 1 3 12.75v-4.5A2.25 2.25 0 0 1 5.25 6h2ZM7 16.75v-.25h3.75a3.75 3.75 0 0 0 3.75-3.75V10h.25A2.25 2.25 0 0 1 17 12.25v4.5A2.25 2.25 0 0 1 14.75 19h-5.5A2.25 2.25 0 0 1 7 16.75Z"></path>
+                                    <path clip-rule="evenodd" fill-rule="evenodd"
+                                        d="M8 1a.75.75 0 0 1 .75.75V6h-1.5V1.75A.75.75 0 0 1 8 1Zm-.75 5v3.296l-.943-1.048a.75.75 0 1 0-1.114 1.004l2.25 2.5a.75.75 0 0 0 1.114 0l2.25-2.5a.75.75 0 0 0-1.114-1.004L8.75 9.296V6h2A2.25 2.25 0 0 1 13 8.25v4.5A2.25 2.25 0 0 1 10.75 15h-5.5A2.25 2.25 0 0 1 3 12.75v-4.5A2.25 2.25 0 0 1 5.25 6h2ZM7 16.75v-.25h3.75a3.75 3.75 0 0 0 3.75-3.75V10h.25A2.25 2.25 0 0 1 17 12.25v4.5A2.25 2.25 0 0 1 14.75 19h-5.5A2.25 2.25 0 0 1 7 16.75Z">
+                                    </path>
                                 </svg>
                             </span>
                             <span class="sidebar-text">Legacy Import </span>
@@ -284,7 +356,8 @@
                                     <span class="sidebar-text">Booking Creation</span>
                                 </a>
                             </li> --}}
-                            <li class="nav-item {{ request()->routeIs('Admin.AdminLagacyInvestment') ? 'active' : '' }}">
+                            <li
+                                class="nav-item {{ request()->routeIs('Admin.AdminLagacyInvestment') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminLagacyInvestment') }}">
                                     <span class="sidebar-text">Investment Creation</span>
                                 </a>
@@ -410,6 +483,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const notyf = new Notyf({
+                duration: 5000,
                 position: { x: 'right', y: 'top' },
                 types: [
                     {

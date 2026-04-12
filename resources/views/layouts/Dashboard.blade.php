@@ -433,6 +433,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const notyf = new Notyf({
+                duration: 5000,
                 position: { x: 'right', y: 'top' },
                 types: [
                     {

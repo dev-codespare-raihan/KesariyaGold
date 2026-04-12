@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Admin\AdminInvestmentController;
 use App\Http\Controllers\Admin\AdminLegacyImport;
+use App\Http\Controllers\Admin\AdminSalarySettlementController;
 use App\Http\Controllers\Admin\AdminWithdrawal;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
@@ -95,9 +96,14 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('AdminBulkApprove', [AdminWithdrawal::class, 'AdminBulkApprove'])->name('AdminBulkApprove');    
         Route::post('AdminBulkReject', [AdminWithdrawal::class, 'AdminBulkReject'])->name('AdminBulkReject'); 
         Route::get('AdminWithdrawalHistory', [AdminWithdrawal::class, 'AdminWithdrawalHistory'])->name('AdminWithdrawalHistory'); 
-        Route::get('AdminGenerateWithdrawalPDF', [AdminWithdrawal::class, 'exportPdf'])->name('AdminGenerateWithdrawalPDF');    
+        Route::get('AdminGenerateWithdrawalPDF', [AdminWithdrawal::class, 'exportCsv'])->name('AdminGenerateWithdrawalPDF');    
 
         Route::get('AdminLagacyInvestment', [AdminLegacyImport::class, 'AdminLagacyInvestment'])->name('AdminLagacyInvestment');
         Route::post('AdminLagacyInvestmentStore', [AdminLegacyImport::class, 'AdminLagacyInvestmentStore'])->name('AdminLagacyInvestmentStore');
+
+        Route::get('AdminSalarySettlement', [AdminSalarySettlementController::class, 'AdminSalarySettlement'])->name('AdminSalarySettlement');
+        Route::post('AdminSalarySettlement/sweep', [AdminSalarySettlementController::class, 'sweepWallets'])->name('AdminSalarySettlementSweep');
+        Route::post('AdminSalarySettlement/bulk', [AdminSalarySettlementController::class, 'bulkAction'])->name('AdminSalarySettlementBulk');
+        Route::get('/AdminSalarySettlement/history', [AdminSalarySettlementController::class, 'AdminSalarySettlementHistory'])->name('AdminSalarySettlementHistory');
     });
 });
