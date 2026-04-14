@@ -58,6 +58,7 @@ Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::put('ManageAccount', [SettingsController::class, 'ManageAccount'])->name('ManageAccount');
 
     Route::get('ManageWithdrawal', [WithdrawalController::class, 'ManageWithdrawal'])->name('ManageWithdrawal');
+    Route::get('ManageSalarySettlements', [WithdrawalController::class, 'salarySettlementsHistory'])->name('ManageSalarySettlements');
 
     // Route::get('updateInvestmentStatus/{id}', [InvestmentController::class, 'updateInvestmentStatus'])->name('updateInvestmentStatus');
 });

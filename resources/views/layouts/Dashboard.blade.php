@@ -295,6 +295,11 @@
                                     <span class="sidebar-text">Withdraw Settlements</span>
                                 </a>
                             </li>
+                            <li class="nav-item {{ request()->routeIs('ManageSalarySettlements') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('ManageSalarySettlements') }}">
+                                    <span class="sidebar-text">Salary Settlements</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
