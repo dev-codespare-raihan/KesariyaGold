@@ -138,6 +138,7 @@ class AdminWithdrawal extends Controller
                 'User Name', 
                 'User ID (Ref Code)', 
                 'Bank Name', 
+                'Holder Name',
                 'Account Number', 
                 'IFSC Code', 
                 'ROI Wallet Amount', 
@@ -169,6 +170,7 @@ class AdminWithdrawal extends Controller
                         $userId = $w->user->referral_code ?? 'N/A';
                         
                         $bankName = $w->user->account->bank_name ?? 'N/A';
+                        $holderName = $w->user->account->account_holder_name ?? 'N/A';
                         $accNum = $w->user->account->account_number ?? 'N/A';
                         $ifsc = $w->user->account->ifsc_code ?? 'N/A';
 
@@ -179,6 +181,7 @@ class AdminWithdrawal extends Controller
                             $userName,
                             $userId,
                             $bankName,
+                            $holderName,
                             $accNum,
                             $ifsc,
                             number_format($w->investment_amount, 2, '.', ''),

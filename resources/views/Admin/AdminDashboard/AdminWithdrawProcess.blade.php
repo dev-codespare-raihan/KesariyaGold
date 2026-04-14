@@ -110,6 +110,7 @@
                                 </td>
                                 <td>
                                     <span class="small d-block text-muted">Bank: <span class="fw-bold text-dark">{{ $withdrawal->user->account->bank_name ?? 'N/A' }}</span></span>
+                                    <span class="small d-block text-muted">Holder: <span class="fw-bold text-dark">{{ $withdrawal->user->account->account_holder_name ?? 'N/A' }}</span></span>
                                     <span class="small d-block text-muted">A/C: <span class="fw-bold text-dark">{{ $withdrawal->user->account->account_number ?? 'N/A' }}</span></span>
                                     <span class="small d-block text-muted">IFSC: <span class="fw-bold text-dark">{{ $withdrawal->user->account->ifsc_code ?? 'N/A' }}</span></span>
                                 </td>

@@ -12,7 +12,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Contract Details</li>
             </ol>
         </nav>
-        <h2 class="h4">Contract: #{{ $investment->tnx_id }}</h2>
+        <h2 class="h4">Contract: #{{ $investment->invest_id }}</h2>
         <p class="mb-0">Detailed view of the 30-month Gold ROI contract.</p>
     </div>
     <div class="btn-toolbar mb-2 mb-md-0">
@@ -146,9 +146,13 @@
                     <div><span class="h6 mb-0">Joined Date</span></div>
                     <div><span class="small text-gray-800">{{ $investment->user->created_at ??  'N/A' }}</span></div>
                 </li>
-                <li class="list-group-item d-flex align-items-center justify-content-between px-0">
+                <li class="list-group-item d-flex align-items-center justify-content-between px-0 border-bottom">
                     <div><span class="h6 mb-0">Contact</span></div>
                     <div><span class="small text-gray-800">{{ $investment->user->mobile ?? 'Not Provided' }}</span></div>
+                </li>
+                <li class="list-group-item d-flex align-items-center justify-content-between px-0">
+                    <div><span class="h6 mb-0">Tranx ID</span></div>
+                    <div><span class="small text-gray-800">{{ $investment->tnx_id ?? 'Not Provided' }}</span></div>
                 </li>
             </ul>
         </div>

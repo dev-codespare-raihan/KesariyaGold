@@ -159,7 +159,7 @@
                                         @endif
                                     </td>
                                     <td>
-                                        @if($booking->status === 'active')
+                                        @if($booking->status === 'active' || $booking->status === 'expired')
                                             <button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center"
                                                 data-bs-toggle="modal" data-bs-target="#upgradeModal">
                                                 <svg class="icon icon-xxs me-1" fill="none" stroke="currentColor"

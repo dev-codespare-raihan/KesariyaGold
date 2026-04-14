@@ -114,7 +114,7 @@
             <thead class="thead-light">
                 <tr>
                     <th class="border-0 rounded-start">User Info</th>
-                    <th class="border-0">Trx ID</th>
+                    <th class="border-0">Investment ID</th>
                     <th class="border-0">Amount</th>
                     <th class="border-0">ROI Earned</th>
                     <th class="border-0">Start Date</th>
@@ -134,7 +134,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td><span class="fw-normal">{{ $inv->tnx_id }}</span></td>
+                        <td><span class="fw-normal">{{ $inv->invest_id }}</span></td>
                         <td><span class="fw-bold text-success">₹{{ number_format($inv->amount) }}</span></td>
                         <td><span class="fw-normal">₹{{ number_format($inv->earnings->sum('amount')) }}</span></td>
                         <td><span class="fw-normal">{{ $inv->start_date ? $inv->start_date : 'N/A' }}</span></td>
