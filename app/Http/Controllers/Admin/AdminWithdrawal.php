@@ -246,47 +246,46 @@ class AdminWithdrawal extends Controller
 
     public function AdminBulkApprove(Request $request)
     {
-        // 1. Strict Validation: Must be an array of valid IDs
+        // 1. Strict Validation
         $request->validate([
             'withdrawal_ids' => 'required|array',
             'withdrawal_ids.*' => 'integer|exists:withdrawals,id'
         ]);
 
         try {
-            // 1. Temporarily boost memory and timeout for DOMPDF
-            ini_set('max_execution_time', 300); // 5 minutes
-            ini_set('memory_limit', '512M');    // 512 Megabytes
+            DB::transaction(function () use ($request) {
+                // 2. Fetch EXACTLY what was selected and LOCK the rows to prevent race conditions
+                $withdrawals = Withdrawal::with('user')
+                    ->whereIn('id', $request->withdrawal_ids)
+                    ->where('status', 'pending')
+                    ->lockForUpdate()
+                    ->get();
 
-            // 2. Fetch pending withdrawals and eager-load the user's bank details
-            $withdrawals = Withdrawal::with(['user', 'user.account'])
-                ->whereHas('user', function ($q) {
-                    $q->where('is_blocked', false);
-                })
-                ->where('status', 'pending')
-                ->oldest()
-                ->get();
+                if ($withdrawals->isEmpty()) {
+                    return;
+                }
 
-            if ($withdrawals->isEmpty())
-                return redirect()->route('Admin.AdminWithdrawProcess');
+                // 3. Bulk Update the statuses
+                Withdrawal::whereIn('id', $withdrawals->pluck('id'))->update([
+                    'status' => 'approved', 
+                    'updated_at' => now()
+                ]);
 
-            DB::transaction(function () use ($withdrawals) {
-                Withdrawal::whereIn('id', $withdrawals->pluck('id'))->update(['status' => 'approved', 'updated_at' => now()]);
-            });
-
-            try {
+                // 4. Safely queue the notification emails
                 foreach ($withdrawals as $withdrawal) {
-                    if ($withdrawal->user) {
+                    if ($withdrawal->user && $withdrawal->user->email) {
                         Mail::to($withdrawal->user->email)->queue(
-                            new WithdrawalNotificationMail($withdrawal->user, $withdrawal->gross_amount, $withdrawal->admin_fee, $withdrawal->net_payable, 'approved')
+                            new WithdrawalNotificationMail(
+                                $withdrawal->user, 
+                                $withdrawal->gross_amount, 
+                                $withdrawal->admin_fee, 
+                                $withdrawal->net_payable, 
+                                'approved'
+                            )
                         );
                     }
                 }
-            } catch (\Throwable $th) {
-                return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                    'type' => 'success',
-                    'message' => count($request->withdrawal_ids) . ' payouts approved successfully. But mail not sent !'
-                ]);
-            }
+            });
 
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
                 'type' => 'success',
@@ -296,7 +295,7 @@ class AdminWithdrawal extends Controller
         } catch (\Exception $e) {
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
                 'type' => 'error',
-                'message' => 'An error occurred during approval. Please check system logs.'
+                'message' => 'An error occurred during approval: ' . $e->getMessage()
             ]);
         }
     }
@@ -375,6 +374,138 @@ class AdminWithdrawal extends Controller
             ]);
         }
     }
+
+    // public function AdminBulkApprove(Request $request)
+    // {
+    //     // 1. Strict Validation: Must be an array of valid IDs
+    //     $request->validate([
+    //         'withdrawal_ids' => 'required|array',
+    //         'withdrawal_ids.*' => 'integer|exists:withdrawals,id'
+    //     ]);
+
+    //     try {
+    //         // 1. Temporarily boost memory and timeout for DOMPDF
+    //         ini_set('max_execution_time', 300); // 5 minutes
+    //         ini_set('memory_limit', '512M');    // 512 Megabytes
+
+    //         // 2. Fetch pending withdrawals and eager-load the user's bank details
+    //         $withdrawals = Withdrawal::with(['user', 'user.account'])
+    //             ->whereHas('user', function ($q) {
+    //                 $q->where('is_blocked', false);
+    //             })
+    //             ->where('status', 'pending')
+    //             ->oldest()
+    //             ->get();
+
+    //         if ($withdrawals->isEmpty())
+    //             return redirect()->route('Admin.AdminWithdrawProcess');
+
+    //         DB::transaction(function () use ($withdrawals) {
+    //             Withdrawal::whereIn('id', $withdrawals->pluck('id'))->update(['status' => 'approved', 'updated_at' => now()]);
+    //         });
+
+    //         try {
+    //             foreach ($withdrawals as $withdrawal) {
+    //                 if ($withdrawal->user) {
+    //                     Mail::to($withdrawal->user->email)->queue(
+    //                         new WithdrawalNotificationMail($withdrawal->user, $withdrawal->gross_amount, $withdrawal->admin_fee, $withdrawal->net_payable, 'approved')
+    //                     );
+    //                 }
+    //             }
+    //         } catch (\Throwable $th) {
+    //             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //                 'type' => 'success',
+    //                 'message' => count($request->withdrawal_ids) . ' payouts approved successfully. But mail not sent !'
+    //             ]);
+    //         }
+
+    //         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //             'type' => 'success',
+    //             'message' => count($request->withdrawal_ids) . ' payouts approved successfully.'
+    //         ]);
+
+    //     } catch (\Exception $e) {
+    //         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //             'type' => 'error',
+    //             'message' => 'An error occurred during approval. Please check system logs.'
+    //         ]);
+    //     }
+    // }
+
+    // public function AdminBulkReject(Request $request)
+    // {
+    //     $request->validate([
+    //         'withdrawal_ids' => 'required|array',
+    //         'withdrawal_ids.*' => 'integer'
+    //     ]);
+
+    //     try {
+    //         DB::transaction(function () use ($request) {
+
+    //             // 1. Fetch the exact models with locking
+    //             $withdrawals = Withdrawal::with('user')
+    //                 ->whereIn('id', $request->withdrawal_ids)
+    //                 ->where('status', 'pending')
+    //                 ->lockForUpdate()
+    //                 ->get();
+
+    //             if ($withdrawals->isEmpty()) {
+    //                 return;
+    //             }
+
+    //             Withdrawal::whereIn('id', $withdrawals->pluck('id'))
+    //                 ->update([
+    //                     'status' => 'reject',
+    //                     'updated_at' => now()
+    //                 ]);
+
+    //             // 3. Loop only to safely process the wallet refunds
+    //             foreach ($withdrawals as $withdrawal) {
+
+    //                 // Failsafe check: Ensure the user and their wallets actually exist
+    //                 if ($withdrawal->user) {
+
+    //                     // Refund ROI Wallet
+    //                     if ($withdrawal->investment_amount > 0 && $withdrawal->user->investment_wallet) {
+    //                         $withdrawal->user->investment_wallet()->increment('balance', $withdrawal->investment_amount);
+    //                     }
+
+    //                     // Refund Commission Wallet
+    //                     if ($withdrawal->commission_amount > 0 && $withdrawal->user->commissionWallet) {
+    //                         $withdrawal->user->commissionWallet()->increment('balance', $withdrawal->commission_amount);
+    //                     }
+    //                 }
+    //             }
+
+    //             try {
+    //                 // Inside your existing foreach loop in bulkReject:
+    //                 foreach ($withdrawals as $withdrawal) {
+    //                     if ($withdrawal->user) {
+    //                         Mail::to($withdrawal->user->email)->queue(
+    //                             new WithdrawalNotificationMail($withdrawal->user, $withdrawal->gross_amount, $withdrawal->admin_fee, $withdrawal->net_payable, 'reject')
+    //                         );
+    //                     }
+    //                 }
+    //             } catch (\Throwable $th) {
+    //                 return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //                     'type' => 'warning',
+    //                     'message' => 'Selected payouts rejected and fully refunded. But mail not sent'
+    //                 ]);
+    //             }
+    //         });
+
+    //         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //             'type' => 'success',
+    //             'message' => 'Selected payouts rejected and fully refunded.'
+    //         ]);
+
+    //     } catch (\Exception $e) {
+    //         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //             'type' => 'error',
+    //             'message' => 'Error during refund: ' . $e->getMessage()
+    //         ]);
+    //     }
+    // }
 
     public function AdminWithdrawalHistory(Request $request)
     {

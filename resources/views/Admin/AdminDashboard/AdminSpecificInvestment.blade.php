@@ -61,7 +61,7 @@
                 <div class="col-sm-6">
                     <div class="text-muted small mb-1">Contract End Date (Estimated)</div>
                     <div class="h6 fw-bold">
-                        {{ $investment->start_date ?? 'N/A' }}
+                        {{ $investment->end_date ?? 'N/A' }}
                     </div>
                 </div>
             </div>

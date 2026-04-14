@@ -35,7 +35,7 @@ class AdminSalarySettlementController extends Controller
     public function sweepWallets()
     {
         $dayOfMonth = now()->day;
-        if ($dayOfMonth < 1 || $dayOfMonth > 10) {
+        if ($dayOfMonth < 1 || $dayOfMonth > 15) {
             return redirect()->route('Admin.AdminSalarySettlement')->with('notify',['type' => 'warning','message'=>'Salary sweeps are only allowed between the 1st and 10th of the month.']);
         }
 

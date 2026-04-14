@@ -4,252 +4,212 @@
 @endsection
 
 @section('content')
-    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
-        <div class="d-block mb-4 mb-md-0">
-            <h2 class="h4">Pending Payouts</h2>
-            <p class="mb-0">Generate, filter, and bulk-process pending bank transfers.</p>
-            <a href="{{ route('Admin.AdminGenerateWithdrawalPDF') }}" id="generate-btn" class="btn btn-sm btn-danger d-inline-flex align-items-center shadow-sm m-2">
-                <svg class="icon icon-xs me-2" id="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 3.5A1.5 1.5 0 0 1 4.5 2h6.879a1.5 1.5 0 0 1 1.06.44l4.122 4.12A1.5 1.5 0 0 1 17 7.622V16.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 16.5v-13Z"></path>
-                </svg>
-                <span id="btn-text">Generate PDF Report</span>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4 gap-3">
+    <div class="d-block mb-4 mb-md-0">
+        <h2 class="h4 fw-bolder text-dark mb-0">Pending Payouts</h2>
+        <p class="text-muted small mb-0">Generate, filter, and bulk-process pending bank transfers.</p>
+        
+        <div class="mt-3">
+            <a href="{{ route('Admin.AdminGenerateWithdrawalPDF') }}" class="btn btn-sm btn-success d-inline-flex align-items-center shadow-sm me-2">
+                <i class="fas fa-file-csv me-2"></i> Export Mass CSV
             </a>
-        </div>
-
-        <div class="btn-toolbar mb-2 mb-md-0 gap-2">
-            @if($alreadyRunToday)
-                <div class="d-flex align-items-center bg-success text-white px-3 py-2 rounded shadow-sm">
-                    <svg class="icon icon-xs me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span class="fw-bold fs-6">Settled for Today</span>
-                </div>
-            @else
-                <form id="generate-form" action="{{ route('Admin.AdminGenerateWithdraw') }}" method="POST">
-                    @csrf
-                    <button type="submit" id="generate-btn"
-                        class="btn btn-sm btn-danger d-inline-flex align-items-center shadow-sm"
-                        onclick="return confirm('WARNING: This will sweep all wallets. Proceed?');">
-                        <svg class="icon icon-xs me-2" id="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        <span id="btn-text">Settle All Accounts</span>
-                    </button>
-                </form>
-            @endif
         </div>
     </div>
 
-    <div class="card card-body border-0 shadow mb-4">
-        <form action="{{ url()->current() }}" method="GET">
-            <div class="row align-items-end">
-                <div class="col-12 col-md-4 mb-3 mb-md-0">
-                    <label class="form-label small fw-bold">Search User</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><svg class="icon icon-xs" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg></span>
-                        <input type="text" name="search" class="form-control" placeholder="Name, Email, or Referral ID"
-                            value="{{ request('search') }}">
-                    </div>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        @if($alreadyRunToday)
+            <div class="d-flex align-items-center bg-success text-white px-4 py-2 rounded shadow-sm">
+                <i class="fas fa-check-circle me-2"></i>
+                <span class="fw-bold fs-6">Settled for Today</span>
+            </div>
+        @else
+            <form id="generate-form" action="{{ route('Admin.AdminGenerateWithdraw') }}" method="POST">
+                @csrf
+                <button type="submit" id="generate-btn" class="btn btn-warning text-dark fw-bold d-inline-flex align-items-center shadow-sm px-4" onclick="return confirm('WARNING: This will sweep all user wallets and generate pending payouts. Proceed?');">
+                    <i class="fas fa-broom me-2" id="btn-icon"></i>
+                    <span id="btn-text">Settle All Accounts</span>
+                </button>
+            </form>
+        @endif
+    </div>
+</div>
+
+<div class="card border-0 shadow mb-4">
+    <div class="card-body p-4">
+        <form action="{{ url()->current() }}" method="GET" class="row align-items-end g-3">
+            <div class="col-12 col-md-4">
+                <label class="form-label small fw-bold text-muted mb-1">Search User</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Name, Email, or Referral ID" value="{{ request('search') }}">
                 </div>
-                <div class="col-12 col-md-3 mb-3 mb-md-0">
-                    <label class="form-label small fw-bold">From Date</label>
-                    <input type="date" name="start_date" class="form-control" value="{{ request('start_date') }}">
-                </div>
-                <div class="col-12 col-md-3 mb-3 mb-md-0">
-                    <label class="form-label small fw-bold">To Date</label>
-                    <input type="date" name="end_date" class="form-control" value="{{ request('end_date') }}">
-                </div>
-                <div class="col-12 col-md-2 d-flex gap-2">
-                    <button type="submit" class="btn btn-info">Filter</button>
-                    @if(request()->hasAny(['search', 'start_date', 'end_date']))
-                        <a href="{{ url()->current() }}" class="btn btn-outline-gray-400">Clear</a>
-                    @endif
-                </div>
+            </div>
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-bold text-muted mb-1">From Date</label>
+                <input type="date" name="start_date" class="form-control" value="{{ request('start_date') }}">
+            </div>
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-bold text-muted mb-1">To Date</label>
+                <input type="date" name="end_date" class="form-control" value="{{ request('end_date') }}">
+            </div>
+            <div class="col-12 col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-dark w-100 shadow-sm"><i class="fas fa-filter me-2"></i> Filter</button>
+                @if(request()->hasAny(['search', 'start_date', 'end_date']))
+                    <a href="{{ url()->current() }}" class="btn btn-outline-gray-400 w-100">Clear</a>
+                @endif
             </div>
         </form>
     </div>
+</div>
 
-    <form id="bulk-action-form" method="POST">
-        @csrf
+<form id="bulk-action-form" method="POST">
+    @csrf
 
-        <div id="bulk-actions-container"
-            class="card card-body bg-gray-50 border-gray-200 border border-bottom-0 shadow-sm d-none rounded-top px-3 py-2 my-2"
-            style="margin-bottom: -1px; z-index: 10; position: relative;">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="fw-bold text-dark"><span id="selected-count" class="text-primary fs-5">0</span> rows
-                    selected</span>
-                <div class="d-flex gap-2">
-                    <button type="submit" formaction="{{ route('Admin.AdminBulkApprove') }}" class="btn btn-sm btn-success shadow-sm"
-                        onclick="return confirm('Approve all selected payouts?');">
-                        <svg class="icon icon-xxs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        Approve Selected
-                    </button>
-                    <button type="submit" formaction="{{ route('Admin.AdminBulkReject') }}" class="btn btn-sm btn-danger shadow-sm"
-                        onclick="return confirm('Reject and refund all selected payouts?');">
-                        <svg class="icon icon-xxs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                            </path>
-                        </svg>
-                        Reject Selected
-                    </button>
-                </div>
+    <div id="bulk-actions-container" class="card card-body bg-light border-0 shadow-sm d-none rounded-top px-4 py-3 mb-3 sticky-top" style="top: 10px; z-index: 100;">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-bold text-dark"><span id="selected-count" class="text-primary fs-5 me-1">0</span> rows selected</span>
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit" formaction="{{ route('Admin.AdminBulkApprove') }}" class="btn btn-sm btn-success shadow-sm px-3" onclick="return confirm('Approve all selected payouts? This will finalize the transaction.');">
+                    <i class="fas fa-check-circle me-1"></i> Approve Selected
+                </button>
+                <button type="submit" formaction="{{ route('Admin.AdminBulkReject') }}" class="btn btn-sm btn-danger shadow-sm px-3" onclick="return confirm('Reject and refund all selected payouts? The money will be returned to user wallets.');">
+                    <i class="fas fa-times-circle me-1"></i> Reject & Refund
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-centered table-hover table-nowrap mb-0 align-middle">
+                    <thead class="thead-light text-muted small text-uppercase fw-bold">
+                        <tr>
+                            <th class="ps-4 border-bottom" style="width: 40px;">
+                                <input type="checkbox" id="select-all" class="form-check-input shadow-none" style="cursor: pointer;">
+                            </th>
+                            <th class="border-bottom">User Info</th>
+                            <th class="border-bottom">Bank Info</th>
+                            <th class="border-bottom">Wallet Source</th>
+                            <th class="border-bottom">Gross Total</th>
+                            <th class="border-bottom text-danger">Fee (10%)</th>
+                            <th class="border-bottom text-success">Net Payable</th>
+                            <th class="border-bottom">W. Date</th>
+                            <th class="pe-4 border-bottom text-end">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($withdrawals as $withdrawal)
+                            <tr>
+                                <td class="ps-4">
+                                    <input type="checkbox" name="withdrawal_ids[]" value="{{ $withdrawal->id }}" class="form-check-input row-checkbox shadow-none" style="cursor: pointer;">
+                                </td>
+                                <td>
+                                    <span class="fw-bold d-block text-dark">{{ $withdrawal->user->name ?? 'Deleted User' }}</span>
+                                    <span class="small text-muted">{{ $withdrawal->user->referral_code ?? 'N/A' }}</span>
+                                </td>
+                                <td>
+                                    <span class="small d-block text-muted">Bank: <span class="fw-bold text-dark">{{ $withdrawal->user->account->bank_name ?? 'N/A' }}</span></span>
+                                    <span class="small d-block text-muted">A/C: <span class="fw-bold text-dark">{{ $withdrawal->user->account->account_number ?? 'N/A' }}</span></span>
+                                    <span class="small d-block text-muted">IFSC: <span class="fw-bold text-dark">{{ $withdrawal->user->account->ifsc_code ?? 'N/A' }}</span></span>
+                                </td>
+                                <td>
+                                    <div class="small">
+                                        @if($withdrawal->investment_amount > 0)
+                                            <span class="d-block text-dark">ROI: <span class="fw-bold">₹{{ number_format($withdrawal->investment_amount, 2) }}</span></span>
+                                        @endif
+                                        @if($withdrawal->commission_amount > 0)
+                                            <span class="d-block text-primary">Com: <span class="fw-bold">₹{{ number_format($withdrawal->commission_amount, 2) }}</span></span>
+                                        @endif
+                                    </div>
+                                </td>
+                                <td><span class="fw-normal text-dark">₹{{ number_format($withdrawal->gross_amount, 2) }}</span></td>
+                                <td><span class="fw-bold text-danger">-₹{{ number_format($withdrawal->admin_fee, 2) }}</span></td>
+                                <td><span class="fw-extrabold text-success fs-6">₹{{ number_format($withdrawal->net_payable, 2) }}</span></td>
+                                <td class="small text-muted fw-medium">
+                                   {{ $withdrawal->created_at->format('d M Y') }}
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="fas fa-clock me-1"></i> Pending</span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <div class="text-muted mb-3"><i class="fas fa-inbox fa-3x opacity-25"></i></div>
+                                    <h5 class="fw-bold text-dark">No Pending Payouts</h5>
+                                    <p class="text-muted mb-0">All withdrawals have been processed.</p>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="card card-body border-0 shadow table-wrapper table-responsive rounded-bottom mb-4">
-            <table class="table table-hover align-items-center">
-                <thead class="thead-light">
-                    <tr>
-                        <th class="border-0 rounded-start" style="width: 40px;">
-                            <input type="checkbox" id="select-all" class="form-check-input" style="cursor: pointer;">
-                        </th>
-                        <th class="border-0">User Info</th>
-                        <th class="border-0">Bank Info</th>
-                        <th class="border-0">Wallet Source</th>
-                        <th class="border-0">Gross Total</th>
-                        <th class="border-0 text-danger">Fee (10%)</th>
-                        <th class="border-0 text-success">Net Payable</th>
-                        <th class="border-0">W. Date</th>
-                        <th class="border-0 rounded-end text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($withdrawals as $withdrawal)
-                        <tr>
-                            <td>
-                                <input type="checkbox" name="withdrawal_ids[]" value="{{ $withdrawal->id }}"
-                                    class="form-check-input row-checkbox" style="cursor: pointer;">
-                            </td>
-                            <td>
-                                <div class="d-block">
-                                    <span
-                                        class="fw-bold d-block text-gray-900">{{ $withdrawal->user->name ?? 'Deleted User' }}</span>
-                                    <span class="small text-muted">{{ $withdrawal->user->referral_code ?? 'N/A' }}</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-block">
-                                    <span class="small d-block fw-bold">Bank Name : {{ $withdrawal->user->account->bank_name ?? 'N/A' }}</span>
-                                    <span class="small d-block fw-bold">Account No. : {{ $withdrawal->user->account->account_number ?? 'N/A' }}</span>
-                                    <span class="small d-block fw-bold">IFSC Code : {{ $withdrawal->user->account->ifsc_code ?? 'N/A' }}</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="small">
-                                    @if($withdrawal->investment_amount > 0)
-                                        <span class="d-block text-dark">ROI:
-                                            ₹{{ number_format($withdrawal->investment_amount, 2) }}</span>
-                                    @endif
-                                    @if($withdrawal->commission_amount > 0)
-                                        <span class="d-block text-tertiary">Com:
-                                            ₹{{ number_format($withdrawal->commission_amount, 2) }}</span>
-                                    @endif
-                                </div>
-                            </td>
-                            <td><span class="fw-normal">₹{{ number_format($withdrawal->gross_amount, 2) }}</span></td>
-                            <td><span class="fw-bold text-danger">-₹{{ number_format($withdrawal->admin_fee, 2) }}</span></td>
-                            <td><span
-                                    class="fw-extrabold text-success fs-6">₹{{ number_format($withdrawal->net_payable, 2) }}</span>
-                            </td>
-                            <td>
-                               {{ \Carbon\Carbon::parse($withdrawal->created_at)->format('d-m-Y') }}
-                            </td>
-                            <td class="text-center">
-                                <span class="badge bg-warning text-dark px-2 py-1">Pending</span>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
-                                <h5 class="fw-normal mt-2">No pending withdrawals found</h5>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-
-            <div class="mt-4">
+        @if($withdrawals->hasPages())
+            <div class="card-footer bg-white border-top py-3">
                 {{ $withdrawals->links('pagination::bootstrap-5') }}
             </div>
-        </div>
-    </form>
+        @endif
+    </div>
+</form>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const masterCheckbox = document.getElementById('select-all');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+        const bulkContainer = document.getElementById('bulk-actions-container');
+        const selectedCountText = document.getElementById('selected-count');
 
-            // --- 1. BULLETPROOF BULK CHECKBOX LOGIC ---
-            const masterCheckbox = document.getElementById('select-all');
-            const rowCheckboxes = document.querySelectorAll('.row-checkbox');
-            const bulkContainer = document.getElementById('bulk-actions-container');
-            const selectedCountText = document.getElementById('selected-count');
+        function updateBulkToolbar() {
+            const checkedBoxes = document.querySelectorAll('.row-checkbox:checked');
+            const count = checkedBoxes.length;
 
-            // Function to update UI based on selected checkboxes
-            function updateBulkToolbar() {
-                const checkedBoxes = document.querySelectorAll('.row-checkbox:checked');
-                const count = checkedBoxes.length;
-
-                if (count > 0) {
-                    bulkContainer.classList.remove('d-none');
-                    selectedCountText.innerText = count;
-                } else {
-                    bulkContainer.classList.add('d-none');
-                    masterCheckbox.checked = false; // Failsafe
-                }
+            if (count > 0) {
+                bulkContainer.classList.remove('d-none');
+                selectedCountText.innerText = count;
+            } else {
+                bulkContainer.classList.add('d-none');
+                masterCheckbox.checked = false; 
             }
+        }
 
-            // Master Checkbox Click
-            if (masterCheckbox) {
-                masterCheckbox.addEventListener('change', function () {
-                    rowCheckboxes.forEach(cb => cb.checked = this.checked);
-                    updateBulkToolbar();
-                });
-            }
-
-            // Individual Row Checkbox Click
-            rowCheckboxes.forEach(cb => {
-                cb.addEventListener('change', function () {
-                    // If a child is unchecked, uncheck the master
-                    if (!this.checked) {
-                        masterCheckbox.checked = false;
-                    }
-
-                    // If all children are checked, check the master
-                    const allChecked = document.querySelectorAll('.row-checkbox:checked').length === rowCheckboxes.length;
-                    if (allChecked && rowCheckboxes.length > 0) {
-                        masterCheckbox.checked = true;
-                    }
-
-                    updateBulkToolbar();
-                });
+        if (masterCheckbox) {
+            masterCheckbox.addEventListener('change', function () {
+                rowCheckboxes.forEach(cb => cb.checked = this.checked);
+                updateBulkToolbar();
             });
+        }
 
-            // --- 2. GENERATE BUTTON LOADING STATE ---
-            const generateForm = document.getElementById('generate-form');
-            if (generateForm) {
-                generateForm.addEventListener('submit', function () {
-                    const btn = document.getElementById('generate-btn');
-                    const text = document.getElementById('btn-text');
-                    const icon = document.getElementById('btn-icon');
+        rowCheckboxes.forEach(cb => {
+            cb.addEventListener('change', function () {
+                if (!this.checked) masterCheckbox.checked = false;
+                
+                const allChecked = document.querySelectorAll('.row-checkbox:checked').length === rowCheckboxes.length;
+                if (allChecked && rowCheckboxes.length > 0) masterCheckbox.checked = true;
 
-                    btn.classList.add('disabled');
-                    btn.style.pointerEvents = 'none';
-                    text.innerHTML = 'Sweeping Wallets...';
-                    if (icon) icon.style.display = 'none';
-                });
-            }
+                updateBulkToolbar();
+            });
         });
-    </script>
+
+        // Generate Button Loading State
+        const generateForm = document.getElementById('generate-form');
+        if (generateForm) {
+            generateForm.addEventListener('submit', function () {
+                const btn = document.getElementById('generate-btn');
+                const text = document.getElementById('btn-text');
+                const icon = document.getElementById('btn-icon');
+
+                btn.classList.add('disabled');
+                btn.style.pointerEvents = 'none';
+                text.innerHTML = 'Sweeping Wallets...';
+                if (icon) {
+                    icon.classList.remove('fa-broom');
+                    icon.classList.add('fa-spinner', 'fa-spin');
+                }
+            });
+        }
+    });
+</script>
 @endsection
