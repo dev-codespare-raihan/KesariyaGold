@@ -117,67 +117,80 @@
         <div class="col-lg-6 col-sm-12 mb-3">
             <div class="card border-0 shadow">
                 <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-centered table-nowrap mb-0 rounded">
-                            <thead class="thead-light">
+                    <div class="table-responsive shadow-sm rounded border border-gray-200"
+                        style="max-height: 350px; overflow-y: auto;">
+                        <table class="table table-centered table-hover table-nowrap mb-0 align-middle">
+                            <thead class="thead-light position-sticky top-0 bg-white shadow-sm" style="z-index: 1;">
                                 <tr>
-                                    <th class="border-0 rounded-start">Investment ID</th>
-                                    <th class="border-0">Amount</th>
-                                    <th class="border-0">Date</th>
+                                    <th class="border-bottom ps-4">Investment ID</th>
+                                    <th class="border-bottom">Amount</th>
+                                    <th class="border-bottom">Date Processed</th>
                                 </tr>
                             </thead>
+
                             <tbody>
-                                @if ($payouts)
-                                    @foreach ($payouts as $payout)
-                                        <tr>
-                                            <td>{{ $payout->investment->invest_id }}</td>
-                                            <td>{{ $payout->amount }}</td>
-                                            <td>{{ $payout->date }}</td>
-                                        </tr>
-                                    @endforeach
-                                @endif
+                                @forelse ($payouts as $payout)
+                                    <tr>
+                                        <td class="ps-4">
+                                            <span class="fw-bold text-dark">#{{ $payout->investment->invest_id }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-success fw-bolder">₹{{ number_format($payout->amount, 2) }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted small fw-medium">
+                                                {{ \Carbon\Carbon::parse($payout->date)->format('d M Y') }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">
+                                            <i class="fas fa-receipt fa-2x mb-3 opacity-25"></i>
+                                            <h6 class="fw-normal mb-0">No payouts generated yet.</h6>
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-            <div class="card-footer border-0 d-flex flex-column flex-lg-row align-items-center justify-content-between">
-                <nav aria-label="Page navigation" class="volt-pagination">
-                    {{ $payouts->links() }}
-                </nav>
-            </div>
         </div>
 
-        <div class="col-lg-6 col-sm-12 mb-3">
-            <div class="card border-0 shadow">
-                <div class="card-header border-bottom">
-                    <h2 class="fs-5 fw-bold mb-0">Investment Timeline</h2>
+        <div class="col-lg-6 col-sm-12 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-header border-bottom py-3">
+                    <h2 class="fs-5 fw-bold mb-0 text-dark">Investment Timeline</h2>
                 </div>
-                <div class="card-body">
-                    <div class="mb-3 d-flex justify-content-between align-items-center">
-                        <span class="fw-bold">Time Elapsed</span>
-                        <span class="fw-bold text-gray-500">{{ $progressPercentage }}%</span>
+                <div class="card-body d-flex flex-column justify-content-between p-4">
+
+                    <div class="d-flex justify-content-center w-100">
+                        <div id="timelineGaugeChart" style="min-height: 250px;"></div>
                     </div>
 
-                    <div class="progress mb-4" style="height: 12px;">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: {{ $progressPercentage }}%;"
-                            aria-valuenow="{{ $progressPercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    
-                    <div class="row text-center mt-4">
+                    <div class="row text-center mt-4 border-top pt-4">
+
+                        <div class="col-4 border-end border-gray-200">
+                            <div class="text-muted small fw-bold mb-1">Total Duration</div>
+                            <div class="fw-extrabold fs-5 text-dark">{{ $totalDays }} <span
+                                    class="fs-6 fw-normal text-muted">Days</span></div>
+                        </div>
+
+                        <div class="col-4 border-end border-gray-200">
+                            <div class="text-muted small fw-bold mb-1">Days Passed</div>
+                            <div class="fw-extrabold fs-5 text-success">{{ round($daysPassed) }} <span
+                                    class="fs-6 fw-normal text-muted">Days</span></div>
+                        </div>
+
                         <div class="col-4">
-                            <div class="text-gray-500 mb-1">Total Duration</div>
-                            <div class="fw-bold fs-5">{{ $totalDays }} Days</div>
+                            <div class="text-muted small fw-bold mb-1">Days Left</div>
+                            <div class="fw-extrabold fs-5 text-danger">{{ round($daysLeft) }} <span
+                                    class="fs-6 fw-normal text-muted">Days</span></div>
                         </div>
-                        <div class="col-4 border-start border-end">
-                            <div class="text-gray-500 mb-1">Days Passed</div>
-                            <div class="fw-bold fs-5 text-info">{{ round($daysPassed) }} Days</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="text-gray-500 mb-1">Days Left</div>
-                            <div class="fw-bold fs-5 text-danger">{{ round($daysLeft) }} Days</div>
-                        </div>
+
                     </div>
+
                 </div>
             </div>
         </div>
@@ -245,6 +258,86 @@
             };
 
             var chart = new ApexCharts(document.querySelector("#roi-donut-chart"), options);
+            chart.render();
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var progressValue = {{ $progressPercentage > 100 ? 100 : $progressPercentage }};
+
+            var options = {
+                series: [progressValue],
+                chart: {
+                    height: 280,
+                    type: 'radialBar',
+                    sparkline: {
+                        enabled: true
+                    }
+                },
+                plotOptions: {
+                    radialBar: {
+                        startAngle: -135,
+                        endAngle: 135,
+                        hollow: {
+                            margin: 15,
+                            size: '65%',
+                            background: 'transparent',
+                        },
+                        track: {
+                            background: '#e5e7eb', // Soft gray track
+                            strokeWidth: '100%',
+                            margin: 0,
+                            dropShadow: {
+                                enabled: true,
+                                top: 0,
+                                left: 0,
+                                blur: 3,
+                                opacity: 0.1
+                            }
+                        },
+                        dataLabels: {
+                            show: true,
+                            name: {
+                                offsetY: 20,
+                                show: true,
+                                color: '#6b7280',
+                                fontSize: '14px',
+                                fontWeight: 600,
+                            },
+                            value: {
+                                offsetY: -10,
+                                color: '#111827',
+                                fontSize: '28px',
+                                fontWeight: 800,
+                                show: true,
+                                formatter: function (val) {
+                                    return val + "%";
+                                }
+                            }
+                        }
+                    }
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'dark',
+                        type: 'horizontal',
+                        shadeIntensity: 0.5,
+                        gradientToColors: ['#FFD700'], // Bright Pure Gold
+                        inverseColors: true,
+                        opacityFrom: 1,
+                        opacityTo: 1,
+                        stops: [0, 100]
+                    }
+                },
+                stroke: {
+                    lineCap: 'round'
+                },
+                colors: ['#D4AF37'], // Rich Metallic Gold base
+                labels: ['Time Elapsed'],
+            };
+
+            var chart = new ApexCharts(document.querySelector("#timelineGaugeChart"), options);
             chart.render();
         });
     </script>

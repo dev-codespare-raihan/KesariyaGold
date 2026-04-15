@@ -229,70 +229,70 @@
 
     <div class="row">
         <div class="col-12 col-xl-8 mb-4">
-            <div class="card border-0 shadow components-section h-100">
-                <div class="card-header border-bottom">
-                    <h2 class="fs-5 fw-bold mb-0">Network Growth & Achievements</h2>
+    <div class="card border-0 shadow components-section h-100">
+        
+        <div class="card-header border-bottom py-3">
+            <h2 class="fs-5 fw-bold mb-0 text-dark">Network Growth & Achievements</h2>
+        </div>
+        
+        <div class="card-body p-4">
+            
+            <div class="row mb-4 align-items-center">
+                
+                <div class="col-12 col-md-4 py-3 border-bottom border-md-bottom-0 border-md-end border-gray-200">
+                    <div class="h6 text-muted fw-bold mb-1">Direct Referrals</div>
+                    <div class="h3 fw-extrabold text-dark mb-0 text-center">{{ $totalDirects }}</div>
                 </div>
-                <div class="card-body">
-                    <div class="row text-center mb-4">
-                        <div class="col-4 border-end">
-                            <div class="h6 text-muted mb-1">Direct Referrals</div>
-                            <div class="h3 fw-bold">{{ $totalDirects }}</div>
-                        </div>
-                        <div class="col-4 border-end">
-                            <div class="h6 text-muted mb-1">Total Team BV</div>
-                            <div class="h3 fw-bold text-success">₹{{ number_format($totalTeamBusiness, 0) }}</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="h6 text-muted mb-1">Total Withdrawn</div>
-                            {{-- <div class="h3 fw-bold text-primary">₹{{ number_format($lifetimeWithdrawn, 0) }}</div> --}}
-                        </div>
-                    </div>
-
-                    <div class="bg-gray-50 p-3 rounded border">
-                        <h3 class="h6 mb-2">Current Leadership Rank</h3>
-
-                        @if($user->activeSalary)
-                            <div class="d-flex align-items-center">
-                                <div class="icon-shape icon-shape-success rounded-circle me-3">
-                                    <svg class="icon icon-xs" fill="currentColor" viewBox="0 0 20 20"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd"
-                                            d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
-                                            clip-rule="evenodd"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="h5 mb-0 fw-bold">{{ $user->activeSalary->salaryRank->name }}</h4>
-                                    <span class="small text-success">
-                                        ₹{{ number_format($user->activeSalary->salaryRank->monthly_income, 0) }} / Month Unlocked!
-                                    </span><br>
-                                    <span class="small text-info">
-                                        Upcoming Salary - {{ \Carbon\Carbon::parse($user->activeSalary->next_payout_date)->format('d M, Y') }}
-                                    </span>
-                                </div>
-                            </div>
-                        @else
-                            <div class="d-flex align-items-center opacity-75">
-                                <div class="icon-shape icon-shape-gray-400 rounded-circle me-3">
-                                    <svg class="icon icon-xs" fill="currentColor" viewBox="0 0 20 20"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd"
-                                            d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z"
-                                            clip-rule="evenodd"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="h6 mb-0 text-muted">No Rank Achieved Yet</h4>
-                                    <span class="small text-muted">Build your 60:40 leg volume to unlock the Field Associate
-                                        salary.</span>
-                                </div>
-                            </div>
-                        @endif
-                    </div>
+                
+                <div class="col-12 col-md-4 py-3 border-bottom border-md-bottom-0 border-md-end border-gray-200">
+                    <div class="h6 text-muted fw-bold mb-1">Total Team BV</div>
+                    <div class="h3 fw-extrabold text-success mb-0 text-center">₹{{ number_format($totalTeamBusiness, 0) }}</div>
+                </div>
+                
+                <div class="col-12 col-md-4 py-3 border-bottom border-md-bottom-0 border-md-end border-gray-200">
+                    <div class="h6 text-muted fw-bold mb-1">Total Withdrawn</div>
+                    <div class="h3 fw-extrabold text-gray-400 mb-0 text-center">₹0</div>
                 </div>
             </div>
+
+            <div class="bg-gray-50 p-4 rounded border border-gray-200 shadow-sm">
+                <h3 class="h6 fw-bold text-dark mb-3">Current Leadership Rank</h3>
+
+                @if($user->activeSalary)
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                        <div class="icon-shape icon-shape-success rounded-circle shadow-sm">
+                            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-1 fw-bolder text-dark">{{ $user->activeSalary->salaryRank->name }}</h4>
+                            <span class="small fw-bold text-success d-block mb-1">
+                                <i class="fas fa-unlock-alt me-1"></i> ₹{{ number_format($user->activeSalary->salaryRank->monthly_income, 0) }} / Month Unlocked!
+                            </span>
+                            <span class="small fw-medium text-info d-block">
+                                <i class="fas fa-calendar-day me-1"></i> Upcoming Salary: {{ \Carbon\Carbon::parse($user->activeSalary->next_payout_date)->format('d M, Y') }}
+                            </span>
+                        </div>
+                    </div>
+                @else
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 opacity-75">
+                        <div class="icon-shape icon-shape-gray-400 rounded-circle shadow-sm">
+                            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="h6 mb-1 fw-bold text-muted">No Rank Achieved Yet</h4>
+                            <span class="small fw-medium text-muted d-block">Build your 60:40 leg volume to unlock the Field Associate salary.</span>
+                        </div>
+                    </div>
+                @endif
+                
+            </div>
         </div>
+    </div>
+</div>
 
         <div class="col-12 col-xl-4 mb-4">
             <div class="card border-0 shadow h-100">

@@ -29,6 +29,68 @@
 
     @if($nextRank)
     <div class="col-12 col-xl-8 mb-4">
+    <div class="card border-0 shadow h-100">
+        <div class="card-body p-4">
+            
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h5 class="mb-0 text-dark">Next Goal: <span class="text-primary fw-bold">{{ $nextRank->name }}</span></h5>
+                <span class="badge bg-primary fs-6">{{ \Illuminate\Support\Number::currency($nextRank->monthly_income, 'INR') }} / mo</span>
+            </div>
+            
+            <p class="text-muted small mb-4">You need <strong class="text-dark">{{ \Illuminate\Support\Number::currency($targetVolume, 'INR') }}</strong> in total valid volume using the 60:40 rule.</p>
+
+            <div class="mb-2 d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-dark">Total Valid Volume</span>
+                <span class="fw-bold text-success">{{ number_format($progressPercentage, 2) }}%</span>
+            </div>
+            <div class="progress mb-4 rounded-pill" style="height: 12px;">
+                <div class="progress-bar bg-success rounded-pill" role="progressbar" style="width: {{ $progressPercentage }}%;"></div>
+            </div>
+
+            <div class="row mt-4 border-top pt-4">
+                
+                <div class="col-12 col-md-6 text-center pb-4 pb-md-0 border-bottom border-md-bottom-0 border-md-end border-gray-200">
+                    <h6 class="fw-bold mb-1 text-dark">Power Leg (Max 60%)</h6>
+                    
+                    <div class="fs-4 fw-extrabold text-info text-break">{{ \Illuminate\Support\Number::currency($validPowerLeg, 'INR') }}</div>
+                    <div class="small text-muted mb-3">Valid towards rank</div>
+                    
+                    <div class="text-start bg-gray-50 p-3 rounded border border-gray-100">
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span class="text-muted">Actual Volume:</span>
+                            <strong class="text-dark">{{ \Illuminate\Support\Number::currency($powerLegVolume, 'INR') }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between small mb-0">
+                            <span class="text-muted">Max Allowed:</span>
+                            <strong class="text-dark">{{ \Illuminate\Support\Number::currency($maxPowerAllowed, 'INR') }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 text-center pt-4 pt-md-0">
+                    <h6 class="fw-bold mb-1 text-dark">Weaker Legs (Min 40%)</h6>
+                    
+                    <div class="fs-4 fw-extrabold text-warning text-break">{{ \Illuminate\Support\Number::currency($validWeakerLegs, 'INR') }}</div>
+                    <div class="small text-muted mb-3">Valid towards rank</div>
+                    
+                    <div class="text-start bg-gray-50 p-3 rounded border border-gray-100">
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span class="text-muted">Actual Volume:</span>
+                            <strong class="text-dark">{{ \Illuminate\Support\Number::currency($weakerLegsVolume, 'INR') }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between small mb-0">
+                            <span class="text-muted">Required:</span>
+                            <strong class="text-dark">{{ \Illuminate\Support\Number::currency($maxWeakerRequired, 'INR') }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+    {{-- <div class="col-12 col-xl-8 mb-4">
         <div class="card border-0 shadow h-100">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-2">
@@ -84,7 +146,7 @@
 
             </div>
         </div>
-    </div>
+    </div> --}}
     @else
     <div class="col-12 col-xl-8 mb-4">
         <div class="card border-0 shadow h-100 d-flex justify-content-center align-items-center">

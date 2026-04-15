@@ -32,7 +32,7 @@ class SingleInvesetmentOverviewController extends Controller
             
             if ($remainingRoi < 0) $remainingRoi = 0; // Prevent negative remaining
 
-            $payouts = $investment->earnings()->latest()->paginate(5);
+            $payouts = $investment->earnings()->latest()->get();
 
             return view('Basic.Dashboard.SingleInvesetmentOverview',
             ['investment' => $investment, 'expectedTotalRoi'=>$expectedTotalRoi, 
