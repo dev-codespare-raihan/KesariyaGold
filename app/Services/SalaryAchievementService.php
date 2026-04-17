@@ -62,37 +62,6 @@ class SalaryAchievementService
         return false;
     }
 
-    // THE FIX: Removed strict type-hinting for $newRank to prevent the PHP0406 error
-    // private function awardRank(User $user, $newRank)
-    // {
-    //     $currentHighest = UserSalary::where('user_id', $user->id)
-    //         ->whereIn('status', ['active', 'completed'])
-    //         ->join('salary_ranks', 'user_salaries.salary_rank_id', '=', 'salary_ranks.id')
-    //         ->max('salary_ranks.target_volume');
-
-    //     // Check if they already have this rank or higher
-    //     if ($currentHighest >= $newRank->target_volume) {
-    //         return false; 
-    //     }
-
-    //     Log::info("Upgrading User {$user->id} to Rank: {$newRank->name}");
-
-    //     // Upgrade them!
-    //     UserSalary::where('user_id', $user->id)
-    //         ->where('status', 'active')
-    //         ->update(['status' => 'upgraded']);
-
-    //     UserSalary::create([
-    //         'user_id' => $user->id,
-    //         'salary_rank_id' => $newRank->id, // Safe to access ID whether it's an object or model
-    //         'months_paid' => 0,
-    //         'next_payout_date' => today()->addMonth(),
-    //         'status' => 'active'
-    //     ]);
-
-    //     return true;
-    // }
-
     private function awardRank(User $user, $newRank)
     {
         $currentHighest = UserSalary::where('user_id', $user->id)
@@ -135,3 +104,36 @@ class SalaryAchievementService
         return true;
     }
 }
+
+
+
+// THE FIX: Removed strict type-hinting for $newRank to prevent the PHP0406 error
+    // private function awardRank(User $user, $newRank)
+    // {
+    //     $currentHighest = UserSalary::where('user_id', $user->id)
+    //         ->whereIn('status', ['active', 'completed'])
+    //         ->join('salary_ranks', 'user_salaries.salary_rank_id', '=', 'salary_ranks.id')
+    //         ->max('salary_ranks.target_volume');
+
+    //     // Check if they already have this rank or higher
+    //     if ($currentHighest >= $newRank->target_volume) {
+    //         return false; 
+    //     }
+
+    //     Log::info("Upgrading User {$user->id} to Rank: {$newRank->name}");
+
+    //     // Upgrade them!
+    //     UserSalary::where('user_id', $user->id)
+    //         ->where('status', 'active')
+    //         ->update(['status' => 'upgraded']);
+
+    //     UserSalary::create([
+    //         'user_id' => $user->id,
+    //         'salary_rank_id' => $newRank->id, // Safe to access ID whether it's an object or model
+    //         'months_paid' => 0,
+    //         'next_payout_date' => today()->addMonth(),
+    //         'status' => 'active'
+    //     ]);
+
+    //     return true;
+    // }

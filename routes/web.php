@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Admin\AdminInvestmentController;
 use App\Http\Controllers\Admin\AdminLegacyImport;
 use App\Http\Controllers\Admin\AdminSalarySettlementController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWithdrawal;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
@@ -106,5 +107,8 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('AdminSalarySettlement/sweep', [AdminSalarySettlementController::class, 'sweepWallets'])->name('AdminSalarySettlementSweep');
         Route::post('AdminSalarySettlement/bulk', [AdminSalarySettlementController::class, 'bulkAction'])->name('AdminSalarySettlementBulk');
         Route::get('/AdminSalarySettlement/history', [AdminSalarySettlementController::class, 'AdminSalarySettlementHistory'])->name('AdminSalarySettlementHistory');
+
+        Route::get('AdminGetAllUSers', [AdminUserController::class, 'AdminGetAllUSers'])->name('AdminGetAllUSers');
+        Route::get('/{id}/AdminSingleUserOverview', [AdminUserController::class, 'AdminSingleUserOverview'])->name('AdminSingleUserOverview');
     });
 });
