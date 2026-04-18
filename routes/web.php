@@ -110,5 +110,12 @@ Route::prefix('admin')->name('Admin.')->group(function () {
 
         Route::get('AdminGetAllUSers', [AdminUserController::class, 'AdminGetAllUSers'])->name('AdminGetAllUSers');
         Route::get('/{id}/AdminSingleUserOverview', [AdminUserController::class, 'AdminSingleUserOverview'])->name('AdminSingleUserOverview');
+        Route::post('{id}/AdminToggleUserBlockStatus/', [AdminUserController::class, 'AdminToggleUserBlockStatus'])->name('AdminToggleUserBlockStatus');
+        Route::post('{id}/AdminUpdateUserPassword/', [AdminUserController::class, 'AdminUpdateUserPassword'])->name('AdminUpdateUserPassword');
+        Route::get('{id}/AdminShowNetworkTree', [AdminUserController::class, 'AdminShowNetworkTree'])->name('AdminShowNetworkTree');
+
+        Route::get('users/{id}/network-tree', [AdminUserController::class, 'showNetworkTreeView'])->name('NetworkTree');
+        Route::get('users/{id}/tree-data', [AdminUserController::class, 'getTreeRootData'])->name('TreeData');
+        Route::get('users/{id}/tree-children', [AdminUserController::class, 'getTreeChildrenData']);
     });
 });
