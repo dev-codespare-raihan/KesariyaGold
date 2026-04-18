@@ -22,6 +22,7 @@
                     </div>
                     <h4 class="h3 fw-bolder">{{ $user->name }}</h4>
                     <h5 class="fw-normal text-muted mb-2">{{ $user->email }}</h5>
+                    <h5 class="fw-normal text-muted mb-2">{{ $user->mobile }}</h5>
                     <h5 class="fw-bold text-primary mb-3">ID: #{{ $user->referral_code }}</h5>
 
                     <span class="badge bg-{{ $statusColor }} text-uppercase px-3 py-2 rounded-pill shadow-sm mb-4">

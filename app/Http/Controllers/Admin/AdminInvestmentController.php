@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Investment;
 use App\Models\InvestmentWallet;
 use App\Models\User;
@@ -132,6 +133,20 @@ class AdminInvestmentController extends Controller
             'status' => 'required|in:pending,active'
         ]);
 
+        // THE CHECKER: Prevent new investment if an active or expired booking exists
+        $existingBooking = Booking::where('user_id', $request->user_id)
+            ->whereIn('status', ['active', 'expired'])
+            ->first();
+
+        if ($existingBooking) {
+            return redirect()->back()
+                ->withInput() // Keeps the data the admin already typed
+                ->with('notify', [
+                    'type' => 'error',
+                    'message' => "This user already has an {$existingBooking->status} booking. Please use the 'Upgrade Booking' feature instead of creating a new investment."
+                ]);
+        }
+
         try {
             $investment = Investment::create([
                 'user_id' => $request->user_id,
@@ -139,13 +154,17 @@ class AdminInvestmentController extends Controller
                 'tnx_id' => $request->transaction_id,
                 'status' => $request->status,
             ]);
+
             $investment->load('user');
+
             return redirect()->route('Admin.AdminNewInvestment')
                 ->with('notify', ['type' => 'success', 'message' => 'Investment manually created and user notified!']);
-        } catch (\Throwable $th) {
-            return redirect()->route('Admin.AdminNewInvestment')
-                ->with('notify', ['type' => 'error', 'message' => 'Server Error : Investment not create !']);
-        }
 
+        } catch (\Throwable $th) {
+
+            return redirect()->back()
+                ->withInput()
+                ->with('notify', ['type' => 'error', 'message' => 'Server Error: Investment could not be created!']);
+        }
     }
 }
