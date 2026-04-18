@@ -6,10 +6,10 @@
     <title>@yield('title', 'Kesariya - Premium FinTech Platform')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/img/Kesariya/apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/Kesariya/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/Kesariya/favicon-16x16.png') }}">
-    <link rel="shortcut icon" href="{{ asset('assets/img/Kesariya/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('app/assets/img/Kesariya/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('app/assets/img/Kesariya/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('app/assets/img/Kesariya/favicon-16x16.png') }}">
+    <link rel="shortcut icon" href="{{ asset('app/assets/img/Kesariya/favicon.ico') }}">
 
     <meta name="title" content="@yield('title', 'Kesariya - Premium FinTech Platform')">
     <meta name="description"
