@@ -14,6 +14,7 @@ use App\Http\Controllers\DownlineMemberController;
 use App\Http\Controllers\InvestmentController;
 use App\Http\Controllers\LevelIncomeController;
 use App\Http\Controllers\MemberViewController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ReferralOverviewController;
 use App\Http\Controllers\SalaryOverviewController;
 use App\Http\Controllers\SettingsController;
@@ -28,6 +29,10 @@ Route::post('register/store', [AuthController::class, 'store_user'])->name('stor
 Route::get('', [AuthController::class, 'display_login_page'])->name('display_login_page');
 Route::post('login/process', [AuthController::class, 'login_process'])->name('login_process');
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('forgotPassword', [PasswordResetController::class, 'PasswordResetForm'])->name('PasswordResetForm');
+Route::post('forgotPassword/sendemail', [PasswordResetController::class, 'sendResetLinkEmail'])->name('PasswordResetMail');
+Route::get('reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('reset/', [PasswordResetController::class, 'reset'])->name('reset');
 
 Route::middleware(['auth', CheckIfActive::class])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'ManageDashboard'])->name('dashboard');

@@ -60,9 +60,12 @@
                                     </div>
                                 </div>
                                 <!-- End of Form -->
-                                <!-- Form -->
                                 <div class="form-group mb-4">
-                                    <label for="password">Password</label>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="password" class="mb-0">Password</label>
+                                        <a href="{{ route('PasswordResetForm') }}" class="small fw-bold text-info">Forgot
+                                            Password?</a>
+                                    </div>
                                     <div class="input-group">
                                         <span class="input-group-text" id="basic-addon2">
                                             <svg class="icon icon-xs text-gray-600" fill="currentColor" viewBox="0 0 20 20"
@@ -73,10 +76,9 @@
                                             </svg>
                                         </span>
                                         <input type="password" placeholder="Password" name="password" class="form-control"
-                                            id="password">
+                                            id="password" required>
                                     </div>
                                 </div>
-                                <!-- End of Form -->
                                 <div class="d-grid">
                                     <button type="submit" class="btn btn-info">Sign in</button>
                                 </div>
@@ -87,7 +89,8 @@
                                     <a href="{{ route('display_register_page') }}" class="fw-bold">Create One</a>
                                 </span>
                             </div>
-                            <span class="badge bg-gray-200 text-gray-800 border d-inline-flex align-items-center px-2 py-1 shadow-sm mt-3">
+                            <span
+                                class="badge bg-gray-200 text-gray-800 border d-inline-flex align-items-center px-2 py-1 shadow-sm mt-3">
                                 <svg class="icon icon-xxs me-1 text-success" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path fill-rule="evenodd"
@@ -130,7 +133,7 @@
                     message: notifyData.message
                 });
             @endif
-        });
+            });
     </script>
 
 @endsection
