@@ -23,7 +23,7 @@
             <div class="card card-body border-0 shadow mb-4">
                 <h2 class="h5 mb-4">Investment Details</h2>
 
-                <form action="{{ route('Admin.AdminNewInvestmentStore') }}" method="POST">
+                <form action="{{ route('Admin.AdminNewInvestmentStore') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-4">
                         <label for="user_id" class="form-label fw-bold">Select Investor <span
@@ -61,6 +61,32 @@
                         </div>
                     </div>
 
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="receipt_image" class="form-label fw-bold">Receipt Image (Optional)</label>
+                            <input class="form-control" type="file" id="receipt_image" name="receipt_image" accept="image/*">
+                            <small class="text-muted d-block mb-2">Max size: 2MB. Format: JPG, PNG.</small>
+                            @error('receipt_image') <span class="text-danger d-block small mt-1">{{ $message }}</span> @enderror
+                            
+                            <div id="receipt_preview_container" class="mt-2 d-none">
+                                <p class="small text-muted mb-1 fw-bold">Preview:</p>
+                                <img id="receipt_preview" src="" alt="Receipt Preview" class="img-thumbnail shadow-sm" style="max-height: 150px; object-fit: cover;">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="payment_screenshot" class="form-label fw-bold">Payment Screenshot (Optional)</label>
+                            <input class="form-control" type="file" id="payment_screenshot" name="payment_screenshot" accept="image/*">
+                            <small class="text-muted d-block mb-2">Max size: 2MB. Format: JPG, PNG.</small>
+                            @error('payment_screenshot') <span class="text-danger d-block small mt-1">{{ $message }}</span> @enderror
+                            
+                            <div id="screenshot_preview_container" class="mt-2 d-none">
+                                <p class="small text-muted mb-1 fw-bold">Preview:</p>
+                                <img id="screenshot_preview" src="" alt="Screenshot Preview" class="img-thumbnail shadow-sm" style="max-height: 150px; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="mb-4">
                         <label for="status" class="form-label fw-bold">Initial Status <span
                                 class="text-danger">*</span></label>
@@ -82,18 +108,46 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-
         document.addEventListener("DOMContentLoaded", function () {
+            // 1. Initialize Select2
             if (jQuery().select2) {
                 $('.select2-user').select2({
                     placeholder: "Search by Name, Email, or Kesariya ID...",
                     allowClear: true,
                     width: '100%',
-                    theme: 'bootstrap-5' // Assumes you have the Select2 Bootstrap 5 theme loaded
+                    theme: 'bootstrap-5'
                 });
             } else {
                 console.warn("Select2 is not loaded. The dropdown will function as a standard select box.");
             }
+
+            // 2. Image Preview Logic
+            function setupImagePreview(inputId, previewImgId, containerId) {
+                const input = document.getElementById(inputId);
+                const previewImg = document.getElementById(previewImgId);
+                const container = document.getElementById(containerId);
+
+                input.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            previewImg.setAttribute('src', e.target.result);
+                            container.classList.remove('d-none'); // Reveal the preview
+                        }
+                        
+                        reader.readAsDataURL(this.files[0]);
+                    } else {
+                        // Hide if the user cancels file selection
+                        previewImg.setAttribute('src', '');
+                        container.classList.add('d-none');
+                    }
+                });
+            }
+
+            // Bind the previews to the inputs
+            setupImagePreview('receipt_image', 'receipt_preview', 'receipt_preview_container');
+            setupImagePreview('payment_screenshot', 'screenshot_preview', 'screenshot_preview_container');
         });
     </script>
 @endsection

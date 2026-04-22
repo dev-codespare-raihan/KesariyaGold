@@ -97,6 +97,7 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::post('/{investment}/AdminPendingInvestmentReject', [AdminInvestmentController::class, 'AdminPendingInvestmentReject'])->name('AdminPendingInvestmentReject');
         Route::get('/AdminNewInvestment', [AdminInvestmentController::class, 'AdminNewInvestment'])->name('AdminNewInvestment');
         Route::post('/AdminNewInvestmentStore', [AdminInvestmentController::class, 'AdminNewInvestmentStore'])->name('AdminNewInvestmentStore');
+        Route::post('/{investment_id}/AdminRemark', [AdminInvestmentController::class, 'storeRemark'])->name('AdminRemark');
 
         Route::get('AdminWithdrawProcess', [AdminWithdrawal::class, 'AdminWithdrawProcess'])->name('AdminWithdrawProcess');
         Route::post('AdminGenerateWithdraw', [AdminWithdrawal::class, 'massGenerate'])->name('AdminGenerateWithdraw');    

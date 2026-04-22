@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Investment;
+use App\Models\InvestmentRemark;
 use App\Models\InvestmentWallet;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -46,7 +47,8 @@ class AdminInvestmentController extends Controller
 
     public function AdminSpecificInvestment(Investment $investment)
     {
-        $investment->load('user');
+        // $investment->load('user');
+        $investment->load(['user', 'remarks']);
         $earnings = $investment->earnings()->latest()->paginate(15);
         return view('Admin.AdminDashboard.AdminSpecificInvestment', compact('investment', 'earnings'));
     }
@@ -130,7 +132,9 @@ class AdminInvestmentController extends Controller
             'user_id' => 'required|exists:users,id',
             'amount' => 'required|numeric|min:1000',
             'transaction_id' => 'required|string',
-            'status' => 'required|in:pending,active'
+            'status' => 'required|in:pending,active',
+            'receipt_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'payment_screenshot' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         // THE CHECKER: Prevent new investment if an active or expired booking exists
@@ -148,11 +152,26 @@ class AdminInvestmentController extends Controller
         }
 
         try {
+            $receiptPath = null;
+            $screenshotPath = null;
+
+            // Handle Receipt Image Upload
+            if ($request->hasFile('receipt_image')) {
+                $receiptPath = $request->file('receipt_image')->store('investments/receipts', 'public');
+            }
+
+            // Handle Payment Screenshot Upload
+            if ($request->hasFile('payment_screenshot')) {
+                $screenshotPath = $request->file('payment_screenshot')->store('investments/screenshots', 'public');
+            }
+
             $investment = Investment::create([
                 'user_id' => $request->user_id,
                 'amount' => $request->amount,
                 'tnx_id' => $request->transaction_id,
                 'status' => $request->status,
+                'receipt_image' => $receiptPath,
+                'payment_screenshot' => $screenshotPath,
             ]);
 
             $investment->load('user');
@@ -161,10 +180,70 @@ class AdminInvestmentController extends Controller
                 ->with('notify', ['type' => 'success', 'message' => 'Investment manually created and user notified!']);
 
         } catch (\Throwable $th) {
-
             return redirect()->back()
                 ->withInput()
                 ->with('notify', ['type' => 'error', 'message' => 'Server Error: Investment could not be created!']);
         }
+    }
+
+    // public function AdminNewInvestmentStore(Request $request)
+    // {
+    //     $request->validate([
+    //         'user_id' => 'required|exists:users,id',
+    //         'amount' => 'required|numeric|min:1000',
+    //         'transaction_id' => 'required|string',
+    //         'status' => 'required|in:pending,active'
+    //     ]);
+
+    //     // THE CHECKER: Prevent new investment if an active or expired booking exists
+    //     $existingBooking = Booking::where('user_id', $request->user_id)
+    //         ->whereIn('status', ['active', 'expired'])
+    //         ->first();
+
+    //     if ($existingBooking) {
+    //         return redirect()->back()
+    //             ->withInput() // Keeps the data the admin already typed
+    //             ->with('notify', [
+    //                 'type' => 'error',
+    //                 'message' => "This user already has an {$existingBooking->status} booking. Please use the 'Upgrade Booking' feature instead of creating a new investment."
+    //             ]);
+    //     }
+
+    //     try {
+    //         $investment = Investment::create([
+    //             'user_id' => $request->user_id,
+    //             'amount' => $request->amount,
+    //             'tnx_id' => $request->transaction_id,
+    //             'status' => $request->status,
+    //         ]);
+
+    //         $investment->load('user');
+
+    //         return redirect()->route('Admin.AdminNewInvestment')
+    //             ->with('notify', ['type' => 'success', 'message' => 'Investment manually created and user notified!']);
+
+    //     } catch (\Throwable $th) {
+
+    //         return redirect()->back()
+    //             ->withInput()
+    //             ->with('notify', ['type' => 'error', 'message' => 'Server Error: Investment could not be created!']);
+    //     }
+    // }
+
+    public function storeRemark(Request $request, $investment_id)
+    {
+        $request->validate([
+            'remark' => 'required|string|max:1000'
+        ]);
+
+        InvestmentRemark::create([
+            'investment_id' => $investment_id,
+            'remark' => $request->remark
+        ]);
+
+        return back()->with('notify', [
+            'type' => 'success',
+            'message' => 'Remark securely attached to investment timeline.'
+        ]);
     }
 }

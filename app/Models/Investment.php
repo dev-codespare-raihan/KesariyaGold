@@ -70,4 +70,10 @@ class Investment extends Model
     {
         return $this->hasMany(InvestmentEarning::class);
     }
+
+    public function remarks()
+    {
+        // latest() ensures the newest remarks show up at the top of the timeline
+        return $this->hasMany(InvestmentRemark::class)->latest(); 
+    }
 }

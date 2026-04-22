@@ -8,7 +8,7 @@
     <div class="d-block mb-4 mb-md-0">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
-                <li class="breadcrumb-item"><a href="]#">Investments</a></li>
+                <li class="breadcrumb-item"><a href="#">Investments</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Contract Details</li>
             </ol>
         </nav>
@@ -121,6 +121,43 @@
                 </div>
             @endif
         </div>
+
+        <div class="card border-0 shadow mb-4">
+            <div class="card-header border-bottom">
+                <h2 class="fs-5 fw-bold mb-0">Investment Remarks & Notes</h2>
+            </div>
+            <div class="card-body">
+                
+                @if($investment->remarks && $investment->remarks->isNotEmpty())
+                    <div class="timeline mb-4">
+                        @foreach($investment->remarks as $note)
+                            <div class="border-start border-3 border-info ps-3 mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-bold text-dark">Admin Note</span>
+                                    <span class="text-muted small">{{ $note->created_at->format('d M Y, h:i A') }}</span>
+                                </div>
+                                <p class="mb-0 text-gray-700 mt-1">{{ $note->remark }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-muted fst-italic mb-4">No remarks have been added to this investment yet.</p>
+                @endif
+
+                <hr class="mb-4">
+
+                <form action="{{ route('Admin.AdminRemark', $investment->id) }}" method="POST">
+                    @csrf
+                    <div class="form-group mb-3">
+                        <label for="remark" class="fw-bold">Add New Remark</label>
+                        <textarea class="form-control" name="remark" id="remark" rows="3" placeholder="Enter internal note here... (User cannot see this)" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Remark</button>
+                </form>
+
+            </div>
+        </div>
+
     </div>
 
     <div class="col-12 col-xl-4">
@@ -158,6 +195,44 @@
         </div>
 
         <div class="card card-body border-0 shadow mb-4">
+            <h2 class="h5 mb-3">Payment Proofs</h2>
+            
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <span class="small fw-bold text-muted d-block mb-2">Receipt Image</span>
+                    @if($investment->receipt_image)
+                        <img src="{{ asset('storage/' . $investment->receipt_image) }}" 
+                             alt="Receipt Image" 
+                             class="img-fluid rounded shadow-sm border border-2 border-gray-200" 
+                             style="cursor: pointer; object-fit: cover; height: 100px; width: 100%;"
+                             data-bs-toggle="modal" 
+                             data-bs-target="#receiptModal">
+                    @else
+                        <div class="bg-gray-100 rounded d-flex align-items-center justify-content-center text-muted small" style="height: 100px;">
+                            No Receipt
+                        </div>
+                    @endif
+                </div>
+
+                <div class="col-6 mb-3">
+                    <span class="small fw-bold text-muted d-block mb-2">Screenshot</span>
+                    @if($investment->payment_screenshot)
+                        <img src="{{ asset('storage/' . $investment->payment_screenshot) }}" 
+                             alt="Payment Screenshot" 
+                             class="img-fluid rounded shadow-sm border border-2 border-gray-200" 
+                             style="cursor: pointer; object-fit: cover; height: 100px; width: 100%;"
+                             data-bs-toggle="modal" 
+                             data-bs-target="#screenshotModal">
+                    @else
+                        <div class="bg-gray-100 rounded d-flex align-items-center justify-content-center text-muted small" style="height: 100px;">
+                            No Screenshot
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-body border-0 shadow mb-4">
             <h2 class="h5 mb-3">Manage Contract</h2>
             <p class="small text-muted mb-4">Manually override the status of this investment contract. This action will be logged.</p>
             
@@ -179,4 +254,35 @@
 
     </div>
 </div>
+
+@if($investment->receipt_image)
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center pt-0">
+                <img src="{{ asset('storage/' . $investment->receipt_image) }}" class="img-fluid rounded" alt="Full Receipt">
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
+@if($investment->payment_screenshot)
+<div class="modal fade" id="screenshotModal" tabindex="-1" aria-labelledby="screenshotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center pt-0">
+                <img src="{{ asset('storage/' . $investment->payment_screenshot) }}" class="img-fluid rounded" alt="Full Screenshot">
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 @endsection
