@@ -53,7 +53,7 @@ class DownlineMemberController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('users.name', 'like', "%{$search}%")
                     ->orWhere('users.email', 'like', "%{$search}%")
-                    ->orWhere('users.id', $search);
+                    ->orWhere('users.referral_code', $search);
             });
         }
 
