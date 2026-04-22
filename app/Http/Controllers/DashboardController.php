@@ -17,7 +17,7 @@ class DashboardController extends Controller
     public function ManageDashboard()
     {
         $user = auth()->user();
-                $user->load(['investments', 'bookings', 'account', 'salaries.salaryRank']);
+        $user->load(['investments', 'bookings', 'account', 'salaries.salaryRank']);
 
         // 2. State & Warning Logic
         $hasActivePackage = $user->hasActivePackage();
@@ -63,6 +63,9 @@ class DashboardController extends Controller
 
         // 5. Fetch Latest Announcements (Placeholder logic, assuming you have an Announcement model)
         // $announcements = \App\Models\Announcement::latest()->take(3)->get();
+
+        $lifetimeWithdrawn = $user->getTotalWithdrawnAmount() ?? 0;
+
         $announcements = collect([
             (object)['title' => 'Welcome to Kesariya Gold!', 'date' => now()->subDays(2)->format('d M Y'), 'type' => 'info'],
             (object)['title' => 'New Regional Salary Ranks Added', 'date' => now()->subDays(5)->format('d M Y'), 'type' => 'success'],
@@ -81,7 +84,7 @@ class DashboardController extends Controller
             'totalDirects',
             'totalTeamBusiness',
             'totalInvestments',
-            // 'lifetimeWithdrawn',
+            'lifetimeWithdrawn',
             'announcements'
         ));
     }

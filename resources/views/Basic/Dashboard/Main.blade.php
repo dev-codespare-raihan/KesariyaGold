@@ -251,7 +251,7 @@
                 
                 <div class="col-12 col-md-4 py-3 border-bottom border-md-bottom-0 border-md-end border-gray-200">
                     <div class="h6 text-muted fw-bold mb-1">Total Withdrawn</div>
-                    <div class="h3 fw-extrabold text-gray-400 mb-0 text-center">₹0</div>
+                    <div class="h3 fw-extrabold text-success mb-0 text-center">₹{{ number_format($lifetimeWithdrawn, 2) }}</div>
                 </div>
             </div>
 

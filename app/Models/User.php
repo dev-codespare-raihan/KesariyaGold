@@ -171,4 +171,32 @@ class User extends Authenticatable
 
         return $hasActiveInvestment || $hasActiveBooking;
     }
+
+    public function withdrawals()
+    {
+        return $this->hasMany(Withdrawal::class);
+    }
+
+    /**
+     * Relationship: Salary Settlements
+     */
+    public function salarySettlements()
+    {
+        return $this->hasMany(SalarySettlement::class);
+    }
+
+    public function getTotalWithdrawnAmount()
+    {
+        // Sum approved standard withdrawals (Actual money sent to bank)
+        $standardWithdrawals = $this->withdrawals()
+            ->where('status', 'approved')
+            ->sum('net_payable'); // Changed from gross_amount to net_payable
+
+        // Sum approved salary settlements
+        $salaryWithdrawals = $this->salarySettlements()
+            ->where('status', 'approved')
+            ->sum('amount');
+
+        return $standardWithdrawals + $salaryWithdrawals;
+    }
 }
