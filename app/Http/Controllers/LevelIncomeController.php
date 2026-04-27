@@ -13,7 +13,7 @@ class LevelIncomeController extends Controller
         // 1. Build the Query with Eager Loading to prevent N+1 crashes
         $query = ReferralCommission::with(['fromUser' => function($q) {
             // Only pull the columns we actually need for the view
-            $q->select('id', 'name', 'email');
+            $q->select('id', 'name', 'email', 'referral_code');
         }])
         ->where('user_id', $userId);
 

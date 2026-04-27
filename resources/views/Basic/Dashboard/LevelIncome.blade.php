@@ -133,6 +133,7 @@
                                     </div>
                                     <div>
                                         <span class="d-block h6 mb-0">{{ $income->fromUser->name ?? 'Unknown User' }}</span>
+                                        <span class="d-block text-muted mb-0">{{ $income->fromUser->referral_code ?? 'NaN' }}</span>
                                         <span class="d-block small text-muted">Started:
                                             {{ \Carbon\Carbon::parse($income->start_date)->format('d M Y') }}</span>
                                     </div>
@@ -163,12 +164,14 @@
                             </td>
 
                             <td>
-                                @if($income->status === 'active')
+                                @if($income->investment->status === 'active')
                                     <span class="badge bg-success">Active</span>
-                                @elseif($income->status === 'completed')
+                                @elseif($income->investment->status === 'completed')
                                     <span class="badge bg-info">Completed</span>
+                                @elseif($income->investment->status === 'pending')
+                                    <span class="badge bg-warning">Completed</span>
                                 @else
-                                    <span class="badge bg-danger">{{ ucfirst($income->status) }}</span>
+                                    <span class="badge bg-danger">{{ ucfirst($income->investment->status) }}</span>
                                 @endif
                                 @if($income->last_paid_at)
                                     <div class="small text-muted mt-1">Paid:

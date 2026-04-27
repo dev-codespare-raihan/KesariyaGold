@@ -39,6 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <style>
         .momo-signature-regular {
             font-family: "Momo Signature", cursive;
@@ -75,11 +76,149 @@
             background-color: #f8f9fa;
             color: #1F2937;
         }
+
+        /* Deep Executive Navy for backgrounds */
+        .bg-navy {
+            background-color: #010048 !important;
+            /* A deep, rich sapphire navy */
+        }
+
+        /* Sophisticated Solid Gold for text */
+        .text-gold {
+            color: #D4AF37 !important;
+            /* "Metallic Gold" hex - more refined than bright yellow */
+        }
+
+        /* Bright Gold for high-contrast accents (buttons/links) */
+        .text-gold-bright {
+            color: #FFD700 !important;
+            /* Standard "Gold" - best for readability on dark navy */
+        }
+
+        .sidebar .nav-item.active>.nav-link {
+            color: #111827;
+            background-color: #f3c78e;
+        }
+
+        .premium-dashboard-bg {
+            /* Your base texture image */
+            background-image: url('your-texture-image.png');
+
+            /* The "Golden Touch" Overlay */
+            background-color: #010048;
+            /* Your Navy base */
+            background-blend-mode: overlay;
+
+            /* Adds a subtle golden shimmer across the texture */
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, 0.1) 0%,
+                    /* Subtle Metallic Gold */
+                    rgba(255, 215, 0, 0.05) 50%,
+                    /* Soft Bright Gold */
+                    transparent 100%);
+        }
+
+        .bg-gold-dash-light {
+            /* A very subtle warm off-white base */
+            background-color: #fdfcf9;
+
+            /* Layer 1: The center spotlight effect (vignette)
+       Layer 2: Inline SVG for perfect, crisp hollow circles 
+    */
+            background-image:
+                radial-gradient(circle at center, transparent 20%, rgba(212, 175, 55, 0.08) 100%),
+                url("data:image/svg+xml,%3Csvg width='22' height='22' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='1.5' fill='none' stroke='%23d4af37' stroke-width='0.8' stroke-opacity='0.25'/%3E%3C/svg%3E");
+
+            /* Ensures the pattern tiles perfectly and the vignette stretches to the screen */
+            background-size: 100% 100%, 22px 22px;
+            background-position: center center, 0 0;
+            background-attachment: fixed;
+        }
+
+        .card-luminous {
+            background-color: #010048;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 16px;
+
+            /* A subtle golden ambient glow */
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-luminous:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+
+        /* Enhanced Luminous Card */
+        .card-luminous-v2 {
+            background-color: #010048;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            /* Clips the background watermark */
+            transition: all 0.3s ease;
+        }
+
+        /* The "Gold Watermark" - A subtle icon in the background */
+        .card-luminous-v2::after {
+            content: '₹';
+            /* You can use a FontAwesome icon hex here too */
+            position: absolute;
+            right: -10px;
+            bottom: -20px;
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.05);
+            /* Extremely faint */
+            font-weight: 900;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        /* Left Accent Bar */
+        .card-luminous-v2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 4px;
+            background: linear-gradient(to bottom, #D4AF37, #FFD700);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Refined Typography */
+        .text-label-gold {
+            color: rgba(212, 175, 55, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .amount-display {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Inter', sans-serif;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .status-badge-gold {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #FFD700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-dark navbar-theme-primary px-4 col-12 d-lg-none">
+    <nav class="navbar navbar-dark navbar-theme-primary bg-navy px-4 col-12 d-lg-none">
         <a class="navbar-brand me-lg-5" href="#">
             <img class="navbar-brand-dark" src="{{ asset('app/assets/img/brand/light.png') }}" alt="Kesariya logo" />
             <img class="navbar-brand-light" src="{{ asset('app/assets/img/brand/dark.png') }}" alt="Kesariya logo" />
@@ -93,7 +232,7 @@
         </div>
     </nav>
 
-    <nav id="sidebarMenu" class="sidebar d-lg-block bg-gray-800 text-white collapse" data-simplebar>
+    <nav id="sidebarMenu" class="sidebar d-lg-block bg-navy collapse" data-simplebar>
         <div class="sidebar-inner px-4 pt-3">
             <div
                 class="user-card d-flex d-md-none align-items-center justify-content-between justify-content-md-center pb-4">
@@ -103,7 +242,7 @@
                             class="card-img-top rounded-circle border-white" alt="{{ auth()->user()->name }}">
                     </div>
                     <div class="d-block">
-                        <h2 class="h5 mb-3">Hi, {{ auth()->user()->name }}</h2>
+                        <h2 class="h5 mb-3 text-white">Hi, {{ auth()->user()->name }}</h2>
                         <a href="{{ route('logout') }}"
                             class="btn btn-secondary btn-sm d-inline-flex align-items-center">
                             <svg class="icon icon-xxs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -131,29 +270,29 @@
             <ul class="nav flex-column pt-3 pt-md-0">
                 <li class="nav-item">
                     <a href="{{ route('dashboard') }}" class="nav-link d-flex align-items-center">
-                        <span class="sidebar-icon">
+                        <span class="">
                             <img src="{{ asset('app/assets/img/brand/dark.png') }}" height="40" width="40"
                                 alt="Volt Logo">
                         </span>
-                        <span class="mt-1 ms-1 sidebar-text momo-signature-regular">Kesariya Gold</span>
+                        <span class="mt-1 ms-1  momo-signature-regular">Kesariya Gold</span>
                     </a>
                 </li>
                 <li role="separator" class="dropdown-divider mt-4 mb-3 border-gray-700"></li>
                 <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}" class="nav-link">
-                        <span class="sidebar-icon">
+                        <span class="">
                             <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
                                 <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
                             </svg>
                         </span>
-                        <span class="sidebar-text">Dashboard</span>
+                        <span class="">Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item {{ request()->routeIs('BookingManage') ? 'active' : '' }}">
                     <a href="{{ route('BookingManage') }}" class="nav-link">
-                        <span class="sidebar-icon">
+                        <span class="">
                             <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path clip-rule="evenodd" fill-rule="evenodd"
@@ -161,14 +300,14 @@
                                 </path>
                             </svg>
                         </span>
-                        <span class="sidebar-text">Gold Booking</span>
+                        <span class="">Gold Booking</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <span class="nav-link  collapsed  d-flex justify-content-between align-items-center"
                         data-bs-toggle="collapse" data-bs-target="#submenu-pages">
                         <span>
-                            <span class="sidebar-icon">
+                            <span class="">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path clip-rule="evenodd" fill-rule="evenodd"
@@ -176,7 +315,7 @@
                                     </path>
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Investment</span>
+                            <span class="">Investment</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
@@ -191,12 +330,12 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('InvestmentOverview') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('InvestmentOverview') }}">
-                                    <span class="sidebar-text">Investment Overview</span>
+                                    <span class="">Investment Overview</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('CreateInvestment') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('CreateInvestment') }}">
-                                    <span class="sidebar-text">Create Investment</span>
+                                    <span class="">Create Investment</span>
                                 </a>
                             </li>
                         </ul>
@@ -206,7 +345,7 @@
                     <span class="nav-link collapsed d-flex justify-content-between align-items-center"
                         data-bs-toggle="collapse" data-bs-target="#submenu-referrals">
                         <span>
-                            <span class="sidebar-icon">
+                            <span class="">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
@@ -214,7 +353,7 @@
                                     </path>
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Referral</span>
+                            <span class="">Referral</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
@@ -230,22 +369,22 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('ReferralOverview') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('ReferralOverview') }}">
-                                    <span class="sidebar-text">Referral Overview</span>
+                                    <span class="">Referral Overview</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('DownlineMember') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('DownlineMember') }}">
-                                    <span class="sidebar-text">Downline Members</span>
+                                    <span class="">Downline Members</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('LevelIncome') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('LevelIncome') }}">
-                                    <span class="sidebar-text">Level Income</span>
+                                    <span class="">Level Income</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('MemberView') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('MemberView') }}">
-                                    <span class="sidebar-text">Member View</span>
+                                    <span class="">Member View</span>
                                 </a>
                             </li>
                         </ul>
@@ -255,7 +394,7 @@
                     <span class="nav-link collapsed d-flex justify-content-between align-items-center"
                         data-bs-toggle="collapse" data-bs-target="#submenu-salary">
                         <span>
-                            <span class="sidebar-icon">
+                            <span class="">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path clip-rule="evenodd" fill-rule="evenodd"
@@ -263,7 +402,7 @@
                                     </path>
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Achhivements</span>
+                            <span class="">Achhivements</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
@@ -279,12 +418,12 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('SalaryOverview') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('SalaryOverview') }}">
-                                    <span class="sidebar-text">Salary Overview</span>
+                                    <span class="">Salary Overview</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('SalaryContracts') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('SalaryContracts') }}">
-                                    <span class="sidebar-text">Salary Contracts</span>
+                                    <span class="">Salary Contracts</span>
                                 </a>
                             </li>
                         </ul>
@@ -294,7 +433,7 @@
                     <span class="nav-link collapsed d-flex justify-content-between align-items-center"
                         data-bs-toggle="collapse" data-bs-target="#submenu-sattlements">
                         <span>
-                            <span class="sidebar-icon">
+                            <span class="">
                                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path clip-rule="evenodd" fill-rule="evenodd"
@@ -303,7 +442,7 @@
 
                                 </svg>
                             </span>
-                            <span class="sidebar-text">Settlements</span>
+                            <span class="">Settlements</span>
                         </span>
                         <span class="link-arrow">
                             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
@@ -319,12 +458,12 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('ManageWithdrawal') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('ManageWithdrawal') }}">
-                                    <span class="sidebar-text">Withdraw Settlements</span>
+                                    <span class="">Withdraw Settlements</span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->routeIs('ManageSalarySettlements') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('ManageSalarySettlements') }}">
-                                    <span class="sidebar-text">Salary Settlements</span>
+                                    <span class="">Salary Settlements</span>
                                 </a>
                             </li>
                         </ul>
@@ -332,7 +471,7 @@
                 </li>
                 <li class="nav-item {{ request()->routeIs('SettingsManage') ? 'active' : '' }}">
                     <a href="{{ route('SettingsManage') }}" class="nav-link">
-                        <span class="sidebar-icon">
+                        <span class="">
                             <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path clip-rule="evenodd" fill-rule="evenodd"
@@ -340,7 +479,7 @@
                                 </path>
                             </svg>
                         </span>
-                        <span class="sidebar-text">Settings</span>
+                        <span class="">Settings</span>
                     </a>
                 </li>
 
@@ -348,7 +487,7 @@
                 <li class="nav-item">
                     <a href="#"
                         class="btn btn-secondary d-flex align-items-center justify-content-center btn-upgrade-pro">
-                        <span class="sidebar-icon d-inline-flex align-items-center justify-content-center">
+                        <span class=" d-inline-flex align-items-center justify-content-center">
                             <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path clip-rule="evenodd" fill-rule="evenodd"
@@ -363,7 +502,7 @@
         </div>
     </nav>
 
-    <main class="content d-flex flex-column min-vh-100">
+    <main class="content d-flex flex-column min-vh-100 bg-gold-dash-light">
 
         <nav class="navbar navbar-top navbar-expand navbar-dashboard navbar-dark ps-0 pe-2 pb-0">
             <div class="container-fluid px-0">
@@ -420,13 +559,13 @@
 
         @yield('content')
 
-        <footer class="bg-white rounded shadow p-3 mb-4 mt-auto">
+        <footer class="card-luminous-v2 text-white rounded shadow p-3 mb-4 mt-auto">
             <div class="row align-items-center">
                 <div class="d-flex flex-column flex-md-row align-items-center justify-content-between small">
-                    <div class="text-muted mb-2 mb-md-0">
+                    <div class="mb-2 mb-md-0">
                         &copy; {{ date('Y') }} Kesariya Gold. All rights reserved.
                     </div>
-                    <div class="text-muted">
+                    <div class="">
                         Engineered by <a href="https://codespare.in" target="_blank"
                             class="text-decoration-none fw-bold text-dark">Codespare.in</a>
                         <span class="mx-1">&middot;</span>
