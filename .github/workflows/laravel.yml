@@ -45,7 +45,14 @@ jobs:
             git pull origin ${{env.BRANCH}}
 
             echo "📦 Installing Composer dependencies..."
-            php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+            # 1. Download the latest stable composer locally to the project root
+            wget -qO composer.phar https://getcomposer.org/composer-stable.phar
+            
+            # 2. Run it using your custom PHP 8.4 alias
+            php composer.phar install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+            
+            # 3. Clean up the downloaded composer file
+            rm composer.phar
 
             echo "🔧 Running Laravel setup commands..."
 
