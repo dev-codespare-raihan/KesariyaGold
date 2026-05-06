@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Admin\AdminInvestmentController;
 use App\Http\Controllers\Admin\AdminLegacyImport;
+use App\Http\Controllers\Admin\AdminNoticeController;
 use App\Http\Controllers\Admin\AdminSalarySettlementController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWithdrawal;
@@ -123,5 +124,11 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::get('users/{id}/network-tree', [AdminUserController::class, 'showNetworkTreeView'])->name('NetworkTree');
         Route::get('users/{id}/tree-data', [AdminUserController::class, 'getTreeRootData'])->name('TreeData');
         Route::get('users/{id}/tree-children', [AdminUserController::class, 'getTreeChildrenData']);
+
+        Route::get('AdminAllNotices', [AdminNoticeController::class, "AdminAllNotices"])->name("AdminAllNotices");
+        Route::get('AdminNewNoticeCreateForm', [AdminNoticeController::class, "AdminNewNoticeCreateForm"])->name("AdminNewNoticeCreateForm");
+        Route::post('AdminNoticeStore', [AdminNoticeController::class, "AdminNoticeStore"])->name("AdminNoticeStore");
+        Route::post('EditorImageUpload', [AdminNoticeController::class, "EditorImageUpload"])->name("EditorImageUpload");
+        Route::get('AdminNoticeEditForm', [AdminNoticeController::class, "AdminNoticeEditForm"])->name("AdminNoticeEditForm");
     });
 });
