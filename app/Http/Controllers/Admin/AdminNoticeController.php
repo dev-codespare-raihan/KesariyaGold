@@ -58,4 +58,8 @@ class AdminNoticeController extends Controller
     {
         return view('Admin.AdminDashboard.AdminNoticeUpdate', compact('notice'));
     }
+
+    public function nothing () {
+        return true;
+    }
 }
