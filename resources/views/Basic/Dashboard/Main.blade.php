@@ -15,7 +15,7 @@
             <div>
                 <h4 class="alert-heading h5 fw-bolder mb-1">Account Inactive - Earnings Disabled</h4>
                 <p class="mb-0 fw-bold">You currently have no active investment or booking. You will NOT receive any Referral
-                    Commissions, daily ROI, or Salary payouts from your downline. <a href="{{ route('CreateInvestment') }}"
+                    Commissions, daily Cashback, or Salary payouts from your downline. <a href="{{ route('CreateInvestment') }}"
                         class="text-underline text-danger fw-bolder">Activate a package now</a> to unlock your earnings.</p>
             </div>
         </div>
@@ -32,7 +32,7 @@
                     <span class="badge bg-danger text-white fs-6 border">{{ $bookingDaysRemaining }} Days Left</span>
                 </div>
                 <p class="mb-0 text-dark">You are currently holding a ₹1,000 Network Position. This secures your referrals, but
-                    generates no ROI. It will expire on
+                    generates no Cashback. It will expire on
                     <b>{{ \Carbon\Carbon::parse($activeBooking->expires_at)->format('d M Y') }}</b>. If you do not upgrade to a
                     full investment by then, your account will be blocked and your downline will be lost.
                 </p>
@@ -64,7 +64,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="text-label-gold mb-1">ROI Wallet (Lifetime)</p>
+                            <p class="text-label-gold mb-1">Cashback Wallet (Lifetime)</p>
 
                             <h2 class="fw-bold amount-display mb-3">
                                 ₹{{ number_format($roiWallet->locked_balance, 2) }}
@@ -145,7 +145,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="text-label-gold mb-1">ROI Wallet</p>
+                            <p class="text-label-gold mb-1">Cashback Wallet</p>
 
                             <h2 class="fw-bold amount-display mb-3">
                                 ₹{{ number_format($roiWallet->balance, 2) }}

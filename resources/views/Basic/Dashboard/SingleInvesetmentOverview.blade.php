@@ -52,7 +52,7 @@
                                 </svg>
                             </div>
                             <div class="d-sm-none">
-                                <h2 class="h5">Expected ROI</h2>
+                                <h2 class="h5">Expected Cashback</h2>
                                 <h3 class="fw-extrabold mb-1">
                                     {{ \Illuminate\Support\Number::currency($expectedTotalRoi, 'INR') }}
                                 </h3>
@@ -60,7 +60,7 @@
                         </div>
                         <div class="col-12 col-xl-7 px-xl-0">
                             <div class="d-none d-sm-block">
-                                <h2 class="h6 text-gray-400 mb-0">Expected ROI</h2>
+                                <h2 class="h6 text-gray-400 mb-0">Expected Cashback</h2>
                                 <h3 class="fw-extrabold mb-2">
                                     {{ \Illuminate\Support\Number::currency($expectedTotalRoi, 'INR') }}
                                 </h3>
@@ -85,7 +85,7 @@
                                 </svg>
                             </div>
                             <div class="d-sm-none">
-                                <h2 class="h5">Recived ROI</h2>
+                                <h2 class="h5">Recived Cashback</h2>
                                 <h3 class="fw-extrabold mb-1">
                                     {{ \Illuminate\Support\Number::currency($generatedRoi, 'INR') }}
                                 </h3>
@@ -93,7 +93,7 @@
                         </div>
                         <div class="col-12 col-xl-7 px-xl-0">
                             <div class="d-none d-sm-block">
-                                <h2 class="h6 text-gray-400 mb-0">Recived ROI</h2>
+                                <h2 class="h6 text-gray-400 mb-0">Recived Cashback</h2>
                                 <h3 class="fw-extrabold mb-2">
                                     {{ \Illuminate\Support\Number::currency($generatedRoi, 'INR') }}
                                 </h3>
