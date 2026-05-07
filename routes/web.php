@@ -129,6 +129,8 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::get('AdminNewNoticeCreateForm', [AdminNoticeController::class, "AdminNewNoticeCreateForm"])->name("AdminNewNoticeCreateForm");
         Route::post('AdminNoticeStore', [AdminNoticeController::class, "AdminNoticeStore"])->name("AdminNoticeStore");
         Route::post('EditorImageUpload', [AdminNoticeController::class, "EditorImageUpload"])->name("EditorImageUpload");
-        Route::get('AdminNoticeEditForm', [AdminNoticeController::class, "AdminNoticeEditForm"])->name("AdminNoticeEditForm");
+        Route::get('{notice}/AdminNoticeEditForm', [AdminNoticeController::class, "AdminNoticeEditForm"])->name("AdminNoticeEditForm");
+        Route::put('AdminNoticeUpdate/{notice}', [AdminNoticeController::class, "AdminNoticeUpdate"])->name("AdminNoticeUpdate");
+        Route::delete('AdminNoticeDelete/{notice}', [AdminNoticeController::class, "AdminNoticeDelete"])->name("AdminNoticeDelete");
     });
 });

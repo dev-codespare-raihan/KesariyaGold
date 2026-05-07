@@ -5,16 +5,16 @@
 <div class="card border-0 shadow mb-4 mt-4">
     <div class="card-header border-bottom d-flex justify-content-between align-items-center">
         <h2 class="fs-5 fw-bold mb-0">Edit Notice</h2>
-        <a href="{{ route('Admin.AdminAllNotices') }}" class="btn btn-sm btn-gray-200">Back to List</a>
+        <a href="#" class="btn btn-sm btn-gray-200">Back to List</a>
     </div>
     <div class="card-body">
-        <form action="#" method="POST">
+        <form action="{{ route('Admin.AdminNoticeUpdate', $notice) }}" method="POST">
             @csrf
             @method('PUT')
             
             <div class="mb-3">
                 <label for="title" class="fw-bold">Notice Title</label>
-                <input type="text" name="title" id="title" class="form-control" value="{{ old('title', $notice->title) }}" required>
+                <input type="text" name="title" id="title" class="form-control" value="{{ $notice->title }}" required>
             </div>
 
             <div class="row mb-3">
@@ -44,7 +44,6 @@
     </div>
 </div>
 
-<!-- Include CKEditor 5 Script -->
 <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
 
 <script>

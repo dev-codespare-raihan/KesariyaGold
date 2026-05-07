@@ -334,4 +334,63 @@
             </div>
         </div>
     </div>
+
+    @if(isset($activeNotices) && $activeNotices->isNotEmpty())
+    <div class="modal fade" id="autoNoticeModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg">
+                
+                <div class="modal-header bg-navy text-white border-0">
+                    <h5 class="modal-title text-gold fw-bold">
+                        <i class="fas fa-bell me-2"></i> Important Announcements
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body p-4 bg-light">
+                    @foreach($activeNotices as $notice)
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                <h4 class="h5 fw-bold text-dark mb-1">{{ $notice->title }}</h4>
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i> {{ $notice->created_at->format('d M, Y') }}
+                                </small>
+                            </div>
+                            <div class="card-body" style="font-size: 1.05rem; line-height: 1.6;">
+                                {!! $notice->content !!}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                
+                <div class="modal-footer border-top-0 bg-white d-flex justify-content-center">
+                    <button type="button" class="btn btn-warning px-5 fw-bold" data-bs-dismiss="modal">
+                        I Understand, Close Window
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    @endif
+
+    @if(isset($activeNotices) && $activeNotices->isNotEmpty())
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Check if the notice has already been seen in this session
+                if (!sessionStorage.getItem('notices_seen')) {
+                    
+                    // Initialize and show the Bootstrap modal
+                    var noticeModal = new bootstrap.Modal(document.getElementById('autoNoticeModal'));
+                    noticeModal.show();
+
+                    // Listen for when the user manually closes the modal
+                    document.getElementById('autoNoticeModal').addEventListener('hidden.bs.modal', function () {
+                        // Save a flag in session storage so it doesn't pop up again on page refresh
+                        sessionStorage.setItem('notices_seen', 'true');
+                    });
+                }
+            });
+        </script>
+    @endif
 @endsection

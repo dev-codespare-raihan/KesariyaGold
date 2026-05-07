@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Investment;
 use App\Models\InvestmentWallet;
+use App\Models\Notice;
 use App\Models\UserSalary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -71,6 +72,15 @@ class DashboardController extends Controller
             (object)['title' => 'New Regional Salary Ranks Added', 'date' => now()->subDays(5)->format('d M Y'), 'type' => 'success'],
         ]);
 
+        // Fetch all active notices that haven't expired
+        $activeNotices = Notice::where('status', 'active')
+            ->where(function ($query) {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            })
+            ->latest()
+            ->get();
+
         return view('Basic.Dashboard.Main', compact(
             'user', 
             'hasActivePackage', 
@@ -85,7 +95,8 @@ class DashboardController extends Controller
             'totalTeamBusiness',
             'totalInvestments',
             'lifetimeWithdrawn',
-            'announcements'
+            'announcements',
+            'activeNotices'
         ));
     }
 }

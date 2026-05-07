@@ -39,17 +39,17 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item d-flex align-items-center" href="">
+                                <a class="dropdown-item d-flex align-items-center" href="{{ route('Admin.AdminNoticeEditForm', $notice) }}">
                                     <i class="fas fa-edit text-warning me-3"></i> Edit Notice
                                 </a>
                             </li>
                             <li><hr class="dropdown-divider my-2"></li>
                             <li>
-                                <form action="#" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this notice?');">
+                                <form action="{{ route('Admin.AdminNoticeDelete', $notice) }}" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this notice?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="dropdown-item d-flex align-items-center text-danger">
-                                        <i class="fas fa-trash-alt me-3"></i> Delete
+                                        <i class="fas fa-tr ash-alt me-3"></i> Delete
                                     </button>
                                 </form>
                             </li>

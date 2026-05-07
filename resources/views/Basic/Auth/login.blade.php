@@ -134,6 +134,8 @@
                 });
             @endif
             });
+
+            sessionStorage.removeItem('notices_seen');
     </script>
 
 @endsection
