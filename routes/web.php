@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBookingController;
+use App\Http\Controllers\Admin\AdminDashboard;
 use App\Http\Controllers\Admin\AdminInvestmentController;
 use App\Http\Controllers\Admin\AdminLegacyImport;
 use App\Http\Controllers\Admin\AdminNoticeController;
@@ -76,10 +77,8 @@ Route::prefix('admin')->name('Admin.')->group(function () {
     Route::post('/login', [AdminAuthController::class, 'admin_login_process'])->name('LoginProcess');
     Route::middleware('auth:admin')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-        
-        Route::get('/AdminDashboard', function () {
-            return view('Admin.AdminDashboard.AdminMain');
-        })->name('AdminDashboard');
+
+        Route::get('/AdminDashboard', [AdminDashboard::class, 'AdminDashboard'])->name('AdminDashboard');
 
         Route::get('/AdminDisplayAllBookings', [AdminBookingController::class, 'AdminDisplayAllBookings'])->name('AdminDisplayAllBookings');
         Route::get('/AdminDisplayPendingBookings', [AdminBookingController::class, 'AdminDisplayPendingBookings'])->name('AdminDisplayPendingBookings');
