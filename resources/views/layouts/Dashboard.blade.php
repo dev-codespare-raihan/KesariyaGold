@@ -461,11 +461,11 @@
                                     <span class="">Withdraw Settlements</span>
                                 </a>
                             </li>
-                            <li class="nav-item {{ request()->routeIs('ManageSalarySettlements') ? 'active' : '' }}">
+                            {{-- <li class="nav-item {{ request()->routeIs('ManageSalarySettlements') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('ManageSalarySettlements') }}">
                                     <span class="">Salary Settlements</span>
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </div>
                 </li>

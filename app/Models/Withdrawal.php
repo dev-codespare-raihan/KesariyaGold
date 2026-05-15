@@ -13,6 +13,7 @@ class Withdrawal extends Model
         'user_id',
         'investment_amount',
         'commission_amount',
+        'salary_amount',
         'gross_amount',
         'admin_fee',
         'net_payable',

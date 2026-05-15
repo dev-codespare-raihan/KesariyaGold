@@ -314,7 +314,7 @@
                         <ul class="flex-column nav">
                             <li class="nav-item {{ request()->routeIs('Admin.AdminWithdrawProcess') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminWithdrawProcess') }}">
-                                    <span class="sidebar-text">ROI & Commision</span>
+                                    <span class="sidebar-text">Settle Wallets</span>
                                 </a>
                             </li>
                             <li
@@ -323,7 +323,7 @@
                                     <span class="sidebar-text">Withdrawal History</span>
                                 </a>
                             </li>
-                            <li
+                            {{-- <li
                                 class="nav-item {{ request()->routeIs('Admin.AdminSalarySettlement') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('Admin.AdminSalarySettlement') }}">
                                     <span class="sidebar-text">Salary Ledger</span>
@@ -334,7 +334,7 @@
                                 <a class="nav-link" href="{{ route('Admin.AdminSalarySettlementHistory') }}">
                                     <span class="sidebar-text">Salary History</span>
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </div>
                 </li>

@@ -93,10 +93,13 @@
                     <td>
                         <div class="small">
                             @if($withdrawal->investment_amount > 0)
-                                <span class="d-block text-dark">ROI: ₹{{ number_format($withdrawal->investment_amount, 2) }}</span>
+                                <span class="d-block text-dark">Cashback: ₹{{ number_format($withdrawal->investment_amount, 2) }}</span>
                             @endif
                             @if($withdrawal->commission_amount > 0)
-                                <span class="d-block" style="color: #4f46e5;">Com: ₹{{ number_format($withdrawal->commission_amount, 2) }}</span>
+                                <span class="d-block" style="color: #4f46e5;">Ref Com. : ₹{{ number_format($withdrawal->commission_amount, 2) }}</span>
+                            @endif
+                            @if($withdrawal->salary_amount > 0)
+                                <span class="d-block" style="color: #4f46e5;">Salary: ₹{{ number_format($withdrawal->salary_amount, 2) }}</span>
                             @endif
                             <span class="d-block mt-1 text-muted" style="font-size: 11px;">Fee: ₹{{ number_format($withdrawal->admin_fee, 2) }}</span>
                         </div>

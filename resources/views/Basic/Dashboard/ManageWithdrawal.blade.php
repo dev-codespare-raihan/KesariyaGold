@@ -70,10 +70,13 @@
                     <td>
                         <div class="small">
                             @if($withdrawal->investment_amount > 0)
-                                <span class="d-block text-dark">ROI Wallet: <span class="fw-bold">₹{{ number_format($withdrawal->investment_amount, 2) }}</span></span>
+                                <span class="d-block text-dark">Cashback Wallet: <span class="fw-bold">₹{{ number_format($withdrawal->investment_amount, 2) }}</span></span>
                             @endif
                             @if($withdrawal->commission_amount > 0)
-                                <span class="d-block" style="color: #4f46e5;">Commission: <span class="fw-bold">₹{{ number_format($withdrawal->commission_amount, 2) }}</span></span>
+                                <span class="d-block" style="color: #4f46e5;">Ref. Comm : <span class="fw-bold">₹{{ number_format($withdrawal->commission_amount, 2) }}</span></span>
+                            @endif
+                            @if($withdrawal->salary_amount > 0)
+                                <span class="d-block" style="color: #4f46e5;">Salary: <span class="fw-bold">₹{{ number_format($withdrawal->salary_amount, 2) }}</span></span>
                             @endif
                         </div>
                     </td>
