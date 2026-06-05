@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminNoticeController;
 use App\Http\Controllers\Admin\AdminSalarySettlementController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWithdrawal;
+use App\Http\Controllers\Admin\LeaderReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -131,5 +132,8 @@ Route::prefix('admin')->name('Admin.')->group(function () {
         Route::get('{notice}/AdminNoticeEditForm', [AdminNoticeController::class, "AdminNoticeEditForm"])->name("AdminNoticeEditForm");
         Route::put('AdminNoticeUpdate/{notice}', [AdminNoticeController::class, "AdminNoticeUpdate"])->name("AdminNoticeUpdate");
         Route::delete('AdminNoticeDelete/{notice}', [AdminNoticeController::class, "AdminNoticeDelete"])->name("AdminNoticeDelete");
+
+        Route::get('AdminLeaderIndex', [LeaderReportController::class, 'index'])->name('AdminLeaderIndex');
+        Route::get('AdminLeaderShow/{id}', [LeaderReportController::class, 'show'])->name('AdminLeaderShow');
     });
 });
