@@ -34,7 +34,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="submitForm()" class="btn btn-dark w-100">Generate A-Z Report</button>
+                    <button type="button" onclick="submitForm()" class="btn btn-primary w-100">Generate A-Z Report</button>
                 </form>
             </div>
         </div>
