@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Investment extends Model
 {
     use HasFactory;
+
+    public const STATUS_PENDING   = 'pending';
+    public const STATUS_ACTIVE    = 'active';
+    public const STATUS_COMPLETED = 'completed';
+    public const STATUS_REJECT    = 'reject';
+    public const STATUS_STOP      = 'stop';
+    
     protected $table = 'investments';
     protected $fillable = [
         'user_id',
