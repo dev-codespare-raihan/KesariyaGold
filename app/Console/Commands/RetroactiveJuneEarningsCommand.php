@@ -111,10 +111,6 @@ class RetroactiveJuneEarningsCommand extends Command
 
         $this->line("   - Commission Rollback Complete.");
     }
-
-    /**
-     * Simulate the daily Midnight Cron Job for every missing day
-     */
     /**
      * Simulate the daily Midnight Cron Job for every missing day
      */
@@ -138,14 +134,13 @@ class RetroactiveJuneEarningsCommand extends Command
                 $roiAmount = round(($inv->amount * $inv->daily_rate) / 100, 2);
 
                 if ($roiAmount > 0) {
-                    // FIX: Use insert() and format() to force Laravel to accept historical timestamps
-                    InvestmentEarning::insert([
+                    InvestmentEarning::create([
                         'investment_id' => $inv->id,
                         'user_id'       => $inv->user_id,
                         'amount'        => $roiAmount,
                         'date'          => $date->format('Y-m-d'),
-                        'created_at'    => $date->copy()->setHour(0)->setMinute(1)->format('Y-m-d H:i:s'),
-                        'updated_at'    => $date->copy()->setHour(0)->setMinute(1)->format('Y-m-d H:i:s')
+                        'created_at'    => $date->copy()->setHour(0)->setMinute(1), // Fake the timestamp to look like a midnight cron
+                        'updated_at'    => $date->copy()->setHour(0)->setMinute(1)
                     ]);
 
                     InvestmentWallet::where('user_id', $inv->user_id)->increment('balance', $roiAmount);
@@ -166,15 +161,14 @@ class RetroactiveJuneEarningsCommand extends Command
                 if ($comm->paid_amount < $comm->total_amount) {
                     $payoutAmount = $comm->daily_amount;
 
-                    // FIX: Use insert() and format() to force Laravel to accept historical timestamps
-                    CommissionEarning::insert([
+                    CommissionEarning::create([
                         'user_id'      => $comm->user_id,
                         'amount'       => $payoutAmount,
-                        'type'         => 'credit', 
+                        'type'         => 'credit', // <--- THE FIX: Changed to the standard MLM ENUM
                         'source'       => 'Level ' . $comm->level . ' Drip', 
                         'reference_id' => $comm->id,
-                        'created_at'   => $date->copy()->setHour(0)->setMinute(1)->format('Y-m-d H:i:s'),
-                        'updated_at'   => $date->copy()->setHour(0)->setMinute(1)->format('Y-m-d H:i:s')
+                        'created_at'   => $date->copy()->setHour(0)->setMinute(1),
+                        'updated_at'   => $date->copy()->setHour(0)->setMinute(1)
                     ]);
 
                     CommissionWallet::where('user_id', $comm->user_id)->increment('balance', $payoutAmount);
