@@ -9,8 +9,10 @@ use App\Models\Withdrawal;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+
 
 class AdminWithdrawal extends Controller
 {
@@ -777,7 +779,7 @@ public function AdminBulkApprove(Request $request)
                                 )
                             );
                         } catch (\Throwable $th) {
-                            \Log::error("Approval Email failed for User ID: {$w->user->id}. Error: " . $th->getMessage());
+                            Log::error("Approval Email failed for User ID: {$w->user->id}. Error: " . $th->getMessage());
                             $mailErrors = true; // Track that an error occurred, but DO NOT stop the transaction
                         }
                     }
@@ -800,7 +802,7 @@ public function AdminBulkApprove(Request $request)
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('Bulk Approval Error: ' . $e->getMessage());
+            Log::error('Bulk Approval Error: ' . $e->getMessage());
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
                 'type'    => 'error',
                 'message' => 'An error occurred during approval: ' . $e->getMessage()
@@ -874,7 +876,7 @@ public function AdminBulkApprove(Request $request)
                                     )
                                 );
                             } catch (\Throwable $th) {
-                                \Log::error("Reject Email failed for User ID: {$w->user->id}. Error: " . $th->getMessage());
+                                Log::error("Reject Email failed for User ID: {$w->user->id}. Error: " . $th->getMessage());
                                 $mailErrors = true;
                             }
                         }
@@ -898,7 +900,7 @@ public function AdminBulkApprove(Request $request)
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('Bulk Reject Error: ' . $e->getMessage());
+            Log::error('Bulk Reject Error: ' . $e->getMessage());
             return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
                 'type'    => 'error',
                 'message' => 'Error during refund: ' . $e->getMessage()

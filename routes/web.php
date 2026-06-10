@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\AdminSalarySettlementController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminWithdrawal;
 use App\Http\Controllers\Admin\LeaderReportController;
+use App\Http\Controllers\Admin\NetworkPayoutController;
+use App\Http\Controllers\Admin\PayoutReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -135,5 +137,11 @@ Route::prefix('admin')->name('Admin.')->group(function () {
 
         Route::get('AdminLeaderIndex', [LeaderReportController::class, 'index'])->name('AdminLeaderIndex');
         Route::get('AdminLeaderShow/{id}', [LeaderReportController::class, 'show'])->name('AdminLeaderShow');
+
+        Route::get('AdminPayout', [PayoutReportController::class, 'index'])->name('AdminPayout');
+        Route::get('AdminPayoutExport', [PayoutReportController::class, 'exportCsv'])->name('AdminPayoutReportExport');
+
+        Route::get('AdminNetworkPayout', [NetworkPayoutController::class, 'index'])->name('AdminNetworkPayout');
+        Route::get('AdminNetworkPayout/export', [NetworkPayoutController::class, 'exportCsv'])->name('NetworkPayoutExport');
     });
 });

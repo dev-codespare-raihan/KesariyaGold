@@ -68,6 +68,7 @@ class User extends Authenticatable
         } while (self::where('referral_code', $code)->exists());
         return $code;
     }
+    
 
     /**
      * Get the user who referred this person.
