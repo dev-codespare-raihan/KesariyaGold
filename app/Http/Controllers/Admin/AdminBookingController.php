@@ -95,7 +95,7 @@ class AdminBookingController extends Controller
     {
         $request->validate([
             'user_id' => 'required|exists:users,id',
-            'amount' => 'required|numeric|min:9000', // Set to your minimum gold package amount
+            'amount' => 'required|numeric', // Set to your minimum gold package amount
             'tranx_id' => 'nullable|string|max:255',
         ]);
 
