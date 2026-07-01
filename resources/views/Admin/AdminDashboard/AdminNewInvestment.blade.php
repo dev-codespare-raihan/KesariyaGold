@@ -98,7 +98,7 @@
 
                     <div class="d-flex justify-content-end gap-2 mt-3">
                         <a href="{{ route('Admin.AdminAllInvestments') }}" class="btn btn-gray-200 text-gray-800">Cancel</a>
-                        <button type="submit" class="btn btn-dark">Create Investment</button>
+                        <button type="submit" class="btn btn-primary">Create Investment</button>
                     </div>
                 </form>
             </div>

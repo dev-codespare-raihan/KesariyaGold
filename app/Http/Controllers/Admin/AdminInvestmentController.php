@@ -138,18 +138,18 @@ class AdminInvestmentController extends Controller
         ]);
 
         // THE CHECKER: Prevent new investment if an active or expired booking exists
-        $existingBooking = Booking::where('user_id', $request->user_id)
-            ->whereIn('status', ['active', 'expired'])
-            ->first();
+        // $existingBooking = Booking::where('user_id', $request->user_id)
+        //     ->whereIn('status', ['active', 'expired'])
+        //     ->first();
 
-        if ($existingBooking) {
-            return redirect()->back()
-                ->withInput() // Keeps the data the admin already typed
-                ->with('notify', [
-                    'type' => 'error',
-                    'message' => "This user already has an {$existingBooking->status} booking. Please use the 'Upgrade Booking' feature instead of creating a new investment."
-                ]);
-        }
+        // if ($existingBooking) {
+        //     return redirect()->back()
+        //         ->withInput() // Keeps the data the admin already typed
+        //         ->with('notify', [
+        //             'type' => 'error',
+        //             'message' => "This user already has an {$existingBooking->status} booking. Please use the 'Upgrade Booking' feature instead of creating a new investment."
+        //         ]);
+        // }
 
         try {
             $receiptPath = null;
