@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Withdrawal;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -16,32 +17,32 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminWithdrawal extends Controller
 {
-    public function AdminWithdrawProcess(Request $request)
-    {
-        $query = Withdrawal::with('user')->where('status', 'pending')
-            ->whereHas('user', function ($query) {
-                $query->where('is_blocked', false);
-            });
+    // public function AdminWithdrawProcess(Request $request)
+    // {
+    //     $query = Withdrawal::with('user')->where('status', 'pending')
+    //         ->whereHas('user', function ($query) {
+    //             $query->where('is_blocked', false);
+    //         });
 
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->whereHas('user', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('referral_code', 'like', "%{$search}%");
-            });
-        }
-        if ($request->filled('start_date')) {
-            $query->whereDate('created_at', '>=', $request->start_date);
-        }
-        if ($request->filled('end_date')) {
-            $query->whereDate('created_at', '<=', $request->end_date);
-        }
-        $withdrawals = $query->oldest()->paginate(50);
-        $withdrawals->appends($request->all());
-        $alreadyRunToday = Withdrawal::whereDate('created_at', now()->toDateString())->exists();
-        return view('Admin.AdminDashboard.AdminWithdrawProcess', compact('withdrawals', 'alreadyRunToday'));
-    }
+    //     if ($request->filled('search')) {
+    //         $search = $request->search;
+    //         $query->whereHas('user', function ($q) use ($search) {
+    //             $q->where('name', 'like', "%{$search}%")
+    //                 ->orWhere('email', 'like', "%{$search}%")
+    //                 ->orWhere('referral_code', 'like', "%{$search}%");
+    //         });
+    //     }
+    //     if ($request->filled('start_date')) {
+    //         $query->whereDate('created_at', '>=', $request->start_date);
+    //     }
+    //     if ($request->filled('end_date')) {
+    //         $query->whereDate('created_at', '<=', $request->end_date);
+    //     }
+    //     $withdrawals = $query->oldest()->paginate(50);
+    //     $withdrawals->appends($request->all());
+    //     $alreadyRunToday = Withdrawal::whereDate('created_at', now()->toDateString())->exists();
+    //     return view('Admin.AdminDashboard.AdminWithdrawProcess', compact('withdrawals', 'alreadyRunToday'));
+    // }
 
     // public function massGenerate(Request $request)
     // {
@@ -128,114 +129,286 @@ class AdminWithdrawal extends Controller
     //     return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', ['type' => 'success', 'message' => 'All accounts settled and payouts generated successfully!']);
     // }
 
+    // public function massGenerate(Request $request)
+    // {
+    //     // 1. Database-backed Daily Lock check
+    //     if (Withdrawal::whereDate('created_at', now()->toDateString())->exists()) {
+    //         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //             'type' => 'error', 
+    //             'message' => 'Mass withdrawals have already been generated today.'
+    //         ]);
+    //     }
+
+    //     // 2. Fetch and process users in chunks directly
+    //     // SECURITY FIX: Grouped the wallet checks so `is_blocked` applies strictly to ALL conditions.
+    //     $query = User::with(['investment_wallet', 'commissionWallet', 'salaryWallet'])
+    //         ->where('is_blocked', false)
+    //         ->where(function ($query) {
+    //             $query->whereHas('investment_wallet', function ($q) {
+    //                 $q->where('balance', '>', 0);
+    //             })
+    //             ->orWhereHas('commissionWallet', function ($q) {
+    //                 $q->where('balance', '>', 0);
+    //             })
+    //             ->orWhereHas('salaryWallet', function ($q) {
+    //                 $q->where('balance', '>', 0);
+    //             });
+    //         });
+
+    //     $query->chunkById(500, function ($users) {
+    //         $withdrawalsData     = [];
+    //         $investmentWalletIds = [];
+    //         $commissionWalletIds = [];
+    //         $salaryWalletIds     = []; // Added array for salary tracking
+    //         $emailsToSend        = [];
+    //         $now                 = now();
+
+    //         foreach ($users as $user) {
+    //             // Safely cast to float to ensure accurate math
+    //             $invBal = $user->investment_wallet ? (float) $user->investment_wallet->balance : 0;
+    //             $comBal = $user->commissionWallet ? (float) $user->commissionWallet->balance : 0;
+    //             $salBal = $user->salaryWallet ? (float) $user->salaryWallet->balance : 0; // Added Salary
+
+    //             $totalGross = $invBal + $comBal + $salBal;
+
+    //             if ($totalGross > 0) {
+    //                 $fee = round($totalGross * 0.10, 2);
+
+    //                 $withdrawalsData[] = [
+    //                     'user_id'           => $user->id,
+    //                     'investment_amount' => $invBal,
+    //                     'commission_amount' => $comBal,
+    //                     'salary_amount'     => $salBal, // Important: Tracks exactly where the money came from
+    //                     'gross_amount'      => $totalGross,
+    //                     'admin_fee'         => $fee,
+    //                     'net_payable'       => $totalGross - $fee,
+    //                     'status'            => 'pending',
+    //                     'created_at'        => $now,
+    //                     'updated_at'        => $now,
+    //                 ];
+
+    //                 // Map which specific wallets need to be zeroed out
+    //                 if ($invBal > 0) $investmentWalletIds[] = $user->investment_wallet->id;
+    //                 if ($comBal > 0) $commissionWalletIds[] = $user->commissionWallet->id;
+    //                 if ($salBal > 0) $salaryWalletIds[]     = $user->salaryWallet->id;
+
+    //                 $emailsToSend[] = [
+    //                     'user'  => $user,
+    //                     'gross' => $totalGross,
+    //                     'fee'   => $fee,
+    //                     'net'   => $totalGross - $fee
+    //                 ];
+    //             }
+    //         }
+
+    //         // 3. Execute the bulk database transactions instantly
+    //         DB::transaction(function () use ($withdrawalsData, $investmentWalletIds, $commissionWalletIds, $salaryWalletIds) {
+    //             if (!empty($withdrawalsData)) {
+    //                 Withdrawal::insert($withdrawalsData);
+    //             }
+    //             if (!empty($investmentWalletIds)) {
+    //                 DB::table('investment_wallets')->whereIn('id', $investmentWalletIds)->update(['balance' => 0]);
+    //             }
+    //             if (!empty($commissionWalletIds)) {
+    //                 DB::table('commission_wallets')->whereIn('id', $commissionWalletIds)->update(['balance' => 0]);
+    //             }
+    //             if (!empty($salaryWalletIds)) {
+    //                 DB::table('salary_wallets')->whereIn('id', $salaryWalletIds)->update(['balance' => 0]); // Zero out salary wallets
+    //             }
+    //         });
+
+    //         // 4. Dispatch Emails
+    //         // Placed try/catch INSIDE the loop so if one email dispatch fails, it doesn't break the entire chunk of 500 emails
+    //         // foreach ($emailsToSend as $mailData) {
+    //         //     try {
+    //         //         Mail::to($mailData['user']->email)->queue(new WithdrawalNotificationMail(
+    //         //             $mailData['user'],
+    //         //             $mailData['gross'],
+    //         //             $mailData['fee'],
+    //         //             $mailData['net'],
+    //         //             'pending'
+    //         //         ));
+    //         //     } catch (\Throwable $th) {
+    //         //         \Log::error("Withdrawal Email failed for User ID: {$mailData['user']->id}. Error: " . $th->getMessage());
+    //         //     }
+    //         // }
+    //     });
+
+    //     return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
+    //         'type' => 'success', 
+    //         'message' => 'All accounts settled and payouts generated successfully!'
+    //     ]);
+    // }
+
+    public function AdminWithdrawProcess(Request $request)
+    {
+        $query = Withdrawal::with('user')->where('status', 'pending')
+            ->whereHas('user', function ($query) {
+                $query->where('is_blocked', false);
+            });
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('referral_code', 'like', "%{$search}%");
+            });
+        }
+        if ($request->filled('start_date')) {
+            $query->whereDate('created_at', '>=', $request->start_date);
+        }
+        if ($request->filled('end_date')) {
+            $query->whereDate('created_at', '<=', $request->end_date);
+        }
+
+        $withdrawals = $query->oldest()->paginate(50);
+        $withdrawals->appends($request->all());
+
+        return view('Admin.AdminDashboard.AdminWithdrawProcess', compact('withdrawals'));
+    }
+
+    /**
+     * Advanced Parameterized Mass Settlement Engine
+     */
     public function massGenerate(Request $request)
     {
-        // 1. Database-backed Daily Lock check
-        if (Withdrawal::whereDate('created_at', now()->toDateString())->exists()) {
-            return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-                'type' => 'error', 
-                'message' => 'Mass withdrawals have already been generated today.'
+        // 1. Strict Validation of Admin Parameters
+        $request->validate([
+            'start_date'   => 'required|date',
+            'end_date'     => 'required|date|after_or_equal:start_date',
+            'admin_fee'    => 'required|numeric|min:0|max:100',
+            'include_roi'  => 'nullable',
+            'include_comm' => 'nullable',
+            'include_salary' => 'nullable',
+        ]);
+
+        if (!$request->has('include_roi') && !$request->has('include_comm') && !$request->has('include_salary')) {
+            return back()->with('notify', [
+                'type' => 'error',
+                'message' => 'You must select at least one wallet source (ROI, Commission, or Salary) to settle.'
             ]);
         }
 
-        // 2. Fetch and process users in chunks directly
-        // SECURITY FIX: Grouped the wallet checks so `is_blocked` applies strictly to ALL conditions.
-        $query = User::with(['investment_wallet', 'commissionWallet', 'salaryWallet'])
-            ->where('is_blocked', false)
-            ->where(function ($query) {
-                $query->whereHas('investment_wallet', function ($q) {
-                    $q->where('balance', '>', 0);
-                })
-                ->orWhereHas('commissionWallet', function ($q) {
-                    $q->where('balance', '>', 0);
-                })
-                ->orWhereHas('salaryWallet', function ($q) {
-                    $q->where('balance', '>', 0);
-                });
-            });
+        $startDate = Carbon::parse($request->start_date)->startOfDay();
+        $endDate   = Carbon::parse($request->end_date)->endOfDay();
+        $feePercentage = (float) $request->admin_fee;
 
-        $query->chunkById(500, function ($users) {
-            $withdrawalsData     = [];
-            $investmentWalletIds = [];
-            $commissionWalletIds = [];
-            $salaryWalletIds     = []; // Added array for salary tracking
-            $emailsToSend        = [];
-            $now                 = now();
+        $includeRoi  = $request->has('include_roi');
+        $includeComm = $request->has('include_comm');
+        $includeSal  = $request->has('include_salary');
+
+        // 2. Base Query: Only active users with loaded wallets
+        $query = User::with(['investment_wallet', 'commissionWallet', 'salaryWallet'])
+            ->where('is_blocked', false);
+
+        // 3. Dynamically Aggregate Date-Bounded Earnings
+        if ($includeRoi) {
+            $query->withSum(['investmentEarnings as roi_generated' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('created_at', [$startDate, $endDate]);
+            }], 'amount');
+        }
+        if ($includeComm) {
+            $query->withSum(['commissionEarnings as comm_generated' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('created_at', [$startDate, $endDate]);
+            }], 'amount');
+        }
+        if ($includeSal) {
+            $query->withSum(['salaryTransactions as sal_generated' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('created_at', [$startDate, $endDate]);
+            }], 'amount');
+        }
+
+        $processedCount = 0;
+
+        // 4. Memory-Safe Processing
+        $query->chunkById(500, function ($users) use (&$processedCount, $feePercentage, $includeRoi, $includeComm, $includeSal) {
+
+            $withdrawalsData = [];
+            $invDeductions   = [];
+            $commDeductions  = [];
+            $salDeductions   = [];
+            $now = now();
 
             foreach ($users as $user) {
-                // Safely cast to float to ensure accurate math
-                $invBal = $user->investment_wallet ? (float) $user->investment_wallet->balance : 0;
-                $comBal = $user->commissionWallet ? (float) $user->commissionWallet->balance : 0;
-                $salBal = $user->salaryWallet ? (float) $user->salaryWallet->balance : 0; // Added Salary
+                $calcRoi  = 0;
+                $calcComm = 0;
+                $calcSal  = 0;
 
-                $totalGross = $invBal + $comBal + $salBal;
+                // =====================================================================
+                // FINTECH SAFETY MATRIX: Min(Generated in Period, Current Wallet Balance)
+                // Ensures we NEVER deduct money the user doesn't currently have.
+                // =====================================================================
+                if ($includeRoi) {
+                    $generated = (float) ($user->roi_generated ?? 0);
+                    $balance   = (float) ($user->investment_wallet->balance ?? 0);
+                    $calcRoi   = max(0, min($generated, $balance));
+                }
 
-                if ($totalGross > 0) {
-                    $fee = round($totalGross * 0.10, 2);
+                if ($includeComm) {
+                    $generated = (float) ($user->comm_generated ?? 0);
+                    $balance   = (float) ($user->commissionWallet->balance ?? 0);
+                    $calcComm  = max(0, min($generated, $balance));
+                }
+
+                if ($includeSal) {
+                    $generated = (float) ($user->sal_generated ?? 0);
+                    $balance   = (float) ($user->salaryWallet->balance ?? 0);
+                    $calcSal   = max(0, min($generated, $balance));
+                }
+
+                $gross = $calcRoi + $calcComm + $calcSal;
+
+                if ($gross > 0) {
+                    // Dynamic Percentage Calculation
+                    $fee = round($gross * ($feePercentage / 100), 2);
 
                     $withdrawalsData[] = [
                         'user_id'           => $user->id,
-                        'investment_amount' => $invBal,
-                        'commission_amount' => $comBal,
-                        'salary_amount'     => $salBal, // Important: Tracks exactly where the money came from
-                        'gross_amount'      => $totalGross,
+                        'investment_amount' => $calcRoi,
+                        'commission_amount' => $calcComm,
+                        'salary_amount'     => $calcSal,
+                        'gross_amount'      => $gross,
                         'admin_fee'         => $fee,
-                        'net_payable'       => $totalGross - $fee,
+                        'net_payable'       => $gross - $fee,
                         'status'            => 'pending',
                         'created_at'        => $now,
                         'updated_at'        => $now,
                     ];
 
-                    // Map which specific wallets need to be zeroed out
-                    if ($invBal > 0) $investmentWalletIds[] = $user->investment_wallet->id;
-                    if ($comBal > 0) $commissionWalletIds[] = $user->commissionWallet->id;
-                    if ($salBal > 0) $salaryWalletIds[]     = $user->salaryWallet->id;
+                    // Track specific deductions for safe bulk updating
+                    if ($calcRoi > 0)  $invDeductions[$user->investment_wallet->id]  = $calcRoi;
+                    if ($calcComm > 0) $commDeductions[$user->commissionWallet->id] = $calcComm;
+                    if ($calcSal > 0)  $salDeductions[$user->salaryWallet->id]       = $calcSal;
 
-                    $emailsToSend[] = [
-                        'user'  => $user,
-                        'gross' => $totalGross,
-                        'fee'   => $fee,
-                        'net'   => $totalGross - $fee
-                    ];
+                    $processedCount++;
                 }
             }
 
-            // 3. Execute the bulk database transactions instantly
-            DB::transaction(function () use ($withdrawalsData, $investmentWalletIds, $commissionWalletIds, $salaryWalletIds) {
+            // 5. Execute Highly Optimized Database Transactions
+            DB::transaction(function () use ($withdrawalsData, $invDeductions, $commDeductions, $salDeductions) {
+
+                // Batch Insert Withdrawals
                 if (!empty($withdrawalsData)) {
                     Withdrawal::insert($withdrawalsData);
                 }
-                if (!empty($investmentWalletIds)) {
-                    DB::table('investment_wallets')->whereIn('id', $investmentWalletIds)->update(['balance' => 0]);
+
+                // Safely Decrement Exact Amounts
+                foreach ($invDeductions as $id => $amount) {
+                    DB::table('investment_wallets')->where('id', $id)->decrement('balance', $amount);
                 }
-                if (!empty($commissionWalletIds)) {
-                    DB::table('commission_wallets')->whereIn('id', $commissionWalletIds)->update(['balance' => 0]);
+                foreach ($commDeductions as $id => $amount) {
+                    DB::table('commission_wallets')->where('id', $id)->decrement('balance', $amount);
                 }
-                if (!empty($salaryWalletIds)) {
-                    DB::table('salary_wallets')->whereIn('id', $salaryWalletIds)->update(['balance' => 0]); // Zero out salary wallets
+                foreach ($salDeductions as $id => $amount) {
+                    DB::table('salary_wallets')->where('id', $id)->decrement('balance', $amount);
                 }
             });
-
-            // 4. Dispatch Emails
-            // Placed try/catch INSIDE the loop so if one email dispatch fails, it doesn't break the entire chunk of 500 emails
-            // foreach ($emailsToSend as $mailData) {
-            //     try {
-            //         Mail::to($mailData['user']->email)->queue(new WithdrawalNotificationMail(
-            //             $mailData['user'],
-            //             $mailData['gross'],
-            //             $mailData['fee'],
-            //             $mailData['net'],
-            //             'pending'
-            //         ));
-            //     } catch (\Throwable $th) {
-            //         \Log::error("Withdrawal Email failed for User ID: {$mailData['user']->id}. Error: " . $th->getMessage());
-            //     }
-            // }
         });
 
         return redirect()->route('Admin.AdminWithdrawProcess')->with('notify', [
-            'type' => 'success', 
-            'message' => 'All accounts settled and payouts generated successfully!'
+            'type'    => 'success',
+            'message' => "Settlement Complete! {$processedCount} accounts were successfully processed based on your parameters."
         ]);
     }
 
@@ -446,31 +619,31 @@ class AdminWithdrawal extends Controller
     //     return $response;
     // }
 
-    public function exportPdf(Request $request)
-    {
-        // 1. Fetch pending withdrawals and eager-load the user's bank details
-        $withdrawals = Withdrawal::with(['user', 'user.account'])
-            ->whereHas('user', function ($q) {
-                $q->where('is_blocked', false);
-            })
-            ->where('status', 'pending')
-            ->oldest()
-            ->get();
+    // public function exportPdf(Request $request)
+    // {
+    //     // 1. Fetch pending withdrawals and eager-load the user's bank details
+    //     $withdrawals = Withdrawal::with(['user', 'user.account'])
+    //         ->whereHas('user', function ($q) {
+    //             $q->where('is_blocked', false);
+    //         })
+    //         ->where('status', 'pending')
+    //         ->oldest()
+    //         ->get();
 
-        // 2. Calculate totals for the footer
-        $totalGross = $withdrawals->sum('gross_amount');
-        $totalFee = $withdrawals->sum('admin_fee');
-        $totalNet = $withdrawals->sum('net_payable');
+    //     // 2. Calculate totals for the footer
+    //     $totalGross = $withdrawals->sum('gross_amount');
+    //     $totalFee = $withdrawals->sum('admin_fee');
+    //     $totalNet = $withdrawals->sum('net_payable');
 
-        // 3. Load the view in LANDSCAPE mode so all columns fit perfectly
-        $pdf = Pdf::loadView(
-            'Admin.AdminDashboard.PDF.AdminWithdrawlReport',
-            compact('withdrawals', 'totalGross', 'totalFee', 'totalNet')
-        )->setPaper('a4', 'landscape');
+    //     // 3. Load the view in LANDSCAPE mode so all columns fit perfectly
+    //     $pdf = Pdf::loadView(
+    //         'Admin.AdminDashboard.PDF.AdminWithdrawlReport',
+    //         compact('withdrawals', 'totalGross', 'totalFee', 'totalNet')
+    //     )->setPaper('a4', 'landscape');
 
-        // 4. Download
-        return $pdf->download('Master_Withdrawal_Report_' . now()->format('Y-m-d') . '.pdf');
-    }
+    //     // 4. Download
+    //     return $pdf->download('Master_Withdrawal_Report_' . now()->format('Y-m-d') . '.pdf');
+    // }
 
     // public function AdminBulkApprove(Request $request)
     // {

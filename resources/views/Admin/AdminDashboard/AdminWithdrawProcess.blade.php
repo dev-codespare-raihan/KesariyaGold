@@ -1,36 +1,72 @@
 @extends('layouts.AdminDashboard')
-@section('title')
-    Kesariya Admin - Withdrawal Process
-@endsection
+@section('title', 'Kesariya Admin - Withdrawal Process')
 
 @section('content')
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4 gap-3">
     <div class="d-block mb-4 mb-md-0">
-        <h2 class="h4 fw-bolder text-dark mb-0">Pending Payouts</h2>
-        <p class="text-muted small mb-0">Generate, filter, and bulk-process pending bank transfers.</p>
-        
-        <div class="mt-3">
-            <a href="{{ route('Admin.AdminGenerateWithdrawalPDF') }}" class="btn btn-sm btn-success d-inline-flex align-items-center shadow-sm me-2">
-                <i class="fas fa-file-csv me-2"></i> Export Mass CSV
-            </a>
-        </div>
+        <h2 class="h4 fw-bolder text-dark mb-0">Withdrawal Management</h2>
+        <p class="text-muted small mb-0">Generate mass settlements, process pending payouts, and export bank data.</p>
     </div>
+    <div class="mt-3">
+        <a href="{{ route('Admin.AdminGenerateWithdrawalPDF') }}" class="btn btn-sm btn-success shadow-sm">
+            <i class="fas fa-file-csv me-2"></i> Export Pending CSV
+        </a>
+    </div>
+</div>
 
-    <div class="btn-toolbar mb-2 mb-md-0">
-        @if($alreadyRunToday)
-            <div class="d-flex align-items-center bg-success text-white px-4 py-2 rounded shadow-sm">
-                <i class="fas fa-check-circle me-2"></i>
-                <span class="fw-bold fs-6">Settled for Today</span>
+<div class="card border-0 shadow mb-5">
+    <div class="card-header bg-dark text-white py-3">
+        <h6 class="mb-0 fw-bold"><i class="fas fa-cogs me-2"></i> Mass Settlement Engine</h6>
+    </div>
+    <div class="card-body p-4 bg-light">
+        <form id="generate-form" action="{{ route('Admin.AdminGenerateWithdraw') }}" method="POST">
+            @csrf
+            <div class="row g-4 align-items-end">
+                
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-bold text-dark">Settlement Period Start</label>
+                    <input type="date" name="start_date" class="form-control" required>
+                </div>
+                
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-bold text-dark">Settlement Period End</label>
+                    <input type="date" name="end_date" class="form-control" required>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-bold text-dark">Admin Charge Cut (%)</label>
+                    <div class="input-group">
+                        <input type="number" name="admin_fee" class="form-control fw-bold text-danger" value="10" min="0" max="100" step="0.1" required>
+                        <span class="input-group-text bg-white text-danger"><i class="fas fa-percent"></i></span>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-bold text-dark d-block">Wallets to Sweep</label>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_roi" id="chk_roi" checked>
+                            <label class="form-check-label fw-medium" for="chk_roi">ROI</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_comm" id="chk_comm" checked>
+                            <label class="form-check-label fw-medium" for="chk_comm">Comm</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_salary" id="chk_sal" checked>
+                            <label class="form-check-label fw-medium" for="chk_sal">Salary</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 text-end border-top pt-3">
+                    <button type="submit" id="generate-btn" class="btn btn-primary fw-bold shadow-sm px-5" onclick="return confirm('Proceed with generating mass withdrawals based on these parameters?');">
+                        <i class="fas fa-bolt me-2" id="btn-icon"></i> <span id="btn-text">Execute Master Settlement</span>
+                    </button>
+                </div>
+
             </div>
-        @else
-            <form id="generate-form" action="{{ route('Admin.AdminGenerateWithdraw') }}" method="POST">
-                @csrf
-                <button type="submit" id="generate-btn" class="btn btn-warning text-dark fw-bold d-inline-flex align-items-center shadow-sm px-4" onclick="return confirm('WARNING: This will sweep all user wallets and generate pending payouts. Proceed?');">
-                    <i class="fas fa-broom me-2" id="btn-icon"></i>
-                    <span id="btn-text">Settle All Accounts</span>
-                </button>
-            </form>
-        @endif
+        </form>
     </div>
 </div>
 
