@@ -63,8 +63,8 @@
             @forelse($withdrawals as $withdrawal)
                 <tr>
                     <td>
-                        <span class="fw-bold d-block">{{ $withdrawal->updated_at->format('d M Y') }}</span>
-                        <span class="small text-muted">{{ $withdrawal->updated_at->format('h:i A') }}</span>
+                        <span class="fw-bold d-block">{{ $withdrawal->created_at->format('d M Y') }}</span>
+                        <span class="small text-muted">{{ $withdrawal->created_at->format('h:i A') }}</span>
                     </td>
 
                     <td>
