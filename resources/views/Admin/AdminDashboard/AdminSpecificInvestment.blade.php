@@ -54,14 +54,20 @@
             <hr class="my-3">
             
             <div class="row">
-                <div class="col-sm-6">
+                <div class="col-sm-4">
                     <div class="text-muted small mb-1">Total ROI Generated (Lifetime)</div>
                     <div class="h6 fw-bold">₹{{ number_format($investment->earnings->sum('amount') ?? 0) }}</div> 
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-4">
                     <div class="text-muted small mb-1">Contract End Date (Estimated)</div>
                     <div class="h6 fw-bold">
                         {{ $investment->end_date ?? 'N/A' }}
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="text-muted small mb-1">Holding(Monthly) %</div>
+                    <div class="h6 fw-bold">
+                        {{ $investment->monthly_rate ?? 'N/A' }}
                     </div>
                 </div>
             </div>

@@ -5,7 +5,7 @@ return [
     'plans' => [
 
         [
-            'min' => 10000,
+            'min' => 0,
             'max' => 199999,
             'monthly_rate' => 2,
             'duration_months' => 50,

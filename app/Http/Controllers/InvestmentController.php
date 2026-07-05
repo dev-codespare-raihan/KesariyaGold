@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Investment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use App\Services\ReferralCommissionService;
 
 class InvestmentController extends Controller
@@ -16,9 +17,10 @@ class InvestmentController extends Controller
 
     public function InvestmentOverview(){
         try {
-            $user = auth()->user();
-            $totalAllInvestment = $user->investments()->where('status', 'active')->sum('amount');
-            $allInvestments = $user->investments()->latest()->paginate(5);
+            $user = Auth::user();
+            // Use Investment model queries instead of a missing investments() relation on User
+            $totalAllInvestment = Investment::where('user_id', $user->id)->where('status', 'active')->sum('amount');
+            $allInvestments = Investment::where('user_id', $user->id)->latest()->paginate(5);
             $totalInvestmentWalletIncome = $user->investment_wallet->locked_balance;
             return view('Basic.Dashboard.InvestmentOverview', ['totalAllInvestment'=>$totalAllInvestment, 
             'allInvestments'=>$allInvestments, 'totalInvestmentWalletIncome'=>$totalInvestmentWalletIncome]);
@@ -43,7 +45,7 @@ class InvestmentController extends Controller
         DB::beginTransaction();
 
         try {
-            $user = auth()->user();
+            $user = Auth::user();
 
             $activeBooking = Booking::where('user_id', $user->id)
             ->where('status', 'active')
